@@ -1,0 +1,223 @@
+
+Pendahuluan
+Bab ini memberikan gambaran awal mengenai pengembangan sistem yang akan dilaksanakan. Pembahasan dimulai dengan kondisi dan permasalahan yang menjadi dasar pengembangan, kemudian dilanjutkan dengan batasan pengembangan, tujuan, manfaat, dan sistematika penulisan. Isi Bab I harus menunjukkan keterkaitan yang jelas antara permasalahan, kebutuhan, tujuan pengembangan, dan solusi sistem yang akan dibangun.
+Latar Belakang
+Bagian ini menjelaskan kondisi dan alasan yang mendasari pengembangan sistem. Latar belakang disusun secara sistematis dari kondisi umum menuju permasalahan yang lebih spesifik sehingga dapat menunjukkan kebutuhan terhadap sistem atau aplikasi yang akan dikembangkan. Latar belakang sekurang-kurangnya menjelaskan: 
+Kondisi, fenomena, atau konteks yang berkaitan dengan bidang atau proses yang menjadi objek pengembangan;
+Kondisi proses bisnis atau sistem yang saat ini digunakan;
+Permasalahan atau kendala yang ditemukan;
+Dampak yang ditimbulkan oleh permasalahan tersebut;
+Kebutuhan organisasi atau pengguna terhadap solusi;
+Gambaran umum solusi sistem yang akan dikembangkan; dan
+Keterkaitan solusi yang dikembangkan dengan bidang keilmuan sistem informasi.
+Permasalahan dan kondisi yang disampaikan harus didukung oleh data, fakta, hasil observasi, wawancara, dokumen, atau sumber relevan lainnya apabila diperlukan. Latar belakang harus mengarahkan pembaca secara logis dari kondisi saat ini, permasalahan, kebutuhan, hingga alasan pengembangan sistem. Solusi yang ditawarkan tidak perlu dijelaskan secara teknis secara mendalam pada bagian ini karena rancangan sistem akan dijelaskan pada Bab 2.
+Perumusan Masalah
+Bagian ini memuat permasalahan yang menjadi dasar pengembangan sistem. Rumusan masalah harus menunjukkan permasalahan yang akan diselesaikan melalui sistem atau aplikasi yang dikembangkan. Rumusan masalah harus
+Berhubungan langsung dengan permasalahan yang dijelaskan pada latar belakang;
+Dirumuskan secara jelas dan spesifik;
+Dapat diselesaikan melalui pengembangan sistem;
+Sesuai dengan batasan pengembangan; dan
+Memiliki keterkaitan langsung dengan tujuan pengembangan.
+Rumusan masalah dapat disajikan dalam bentuk pertanyaan atau pernyataan permasalahan. Rumusan masalah sebaiknya tidak langsung berupa pertanyaan mengenai teknologi yang akan digunakan, misalnya "Bagaimana menggunakan Laravel untuk membuat aplikasi?". Rumusan masalah harus berangkat dari kebutuhan atau permasalahan organisasi dan pengguna, sedangkan teknologi merupakan bagian dari pendekatan untuk menghasilkan solusi.
+Batasan
+Bagian ini menjelaskan ruang lingkup pengembangan sistem agar proses pengembangan dapat dilaksanakan secara terarah dan sesuai dengan waktu serta sumber daya yang tersedia. Batasan pengembangan dapat mencakup:
+Objek atau organisasi yang menjadi mitra;
+Unit kerja atau proses bisnis yang didukung;
+Pengguna sistem;
+Jenis dan sumber data;
+Fungsi atau fitur yang dikembangkan;
+Platform sistem;
+Teknologi yang digunakan;
+Integrasi dengan sistem lain;
+Metode atau pendekatan pengembangan; dan
+Batasan lain yang relevan dengan sistem yang akan dibangun.
+Batasan pengembangan harus konsisten dengan rumusan masalah dan tujuan pengembangan. Batasan juga harus menunjukkan apa yang termasuk dan tidak termasuk dalam ruang lingkup aplikasi yang akan dikembangkan. Batasan tidak dimaksudkan untuk mengurangi kualitas sistem, tetapi untuk memastikan bahwa pengembangan memiliki ruang lingkup yang jelas dan dapat diselesaikan secara realistis.
+Tujuan 
+Bagian ini menjelaskan hasil yang ingin dicapai melalui pengembangan sistem. Tujuan harus dirumuskan berdasarkan permasalahan dan kebutuhan yang telah dijelaskan pada bagian sebelumnya, memiliki keterkaitan langsung dengan rumusan masalah, dapat dicapai melalui sistem yang akan dikembangkan, dirumuskan secara jelas dan spesifik, sesuai dengan batasan pengembangan, serta menggambarkan hasil atau kemampuan sistem yang diharapkan. Tujuan dapat mencakup pengembangan aplikasi untuk:
+Mendukung proses bisnis tertentu;
+Mengotomatisasi proses yang sebelumnya dilakukan secara manual;
+Mengintegrasikan data atau proses;
+Menyediakan informasi bagi pengguna;
+Meningkatkan efektivitas atau efisiensi proses;
+Membantu pengguna dalam menjalankan tugas tertentu; atau
+Memenuhi kebutuhan organisasi lainnya.
+Tujuan harus berorientasi pada hasil yang ingin diwujudkan melalui sistem, bukan hanya pada aktivitas pengembangan. Misalnya, "mengembangkan aplikasi pengelolaan transaksi" lebih tepat daripada hanya "membuat aplikasi menggunakan Laravel".
+Manfaat 
+Bagian ini menjelaskan manfaat yang diharapkan dari sistem yang dikembangkan bagi pihak-pihak yang berkaitan dengan sistem maupun bagi pengembangan kompetensi di bidang Sistem Informasi. Manfaat dapat mencakup:
+Manfaat bagi mitra/organisasi, seperti membantu meningkatkan efektivitas proses, mengurangi pekerjaan manual, mengintegrasikan informasi, atau menyediakan informasi yang dibutuhkan.
+Manfaat bagi pengguna, seperti mempermudah pelaksanaan pekerjaan, mempercepat akses informasi, atau mengurangi kesalahan dalam proses.
+Manfaat bagi pengembangan keilmuan, berupa penerapan konsep, metode, dan teknologi Sistem Informasi dalam menyelesaikan permasalahan nyata.
+Manfaat bagi pengembangan sistem selanjutnya, apabila sistem yang dihasilkan dapat dikembangkan lebih lanjut sesuai kebutuhan organisasi.
+Manfaat harus ditulis secara realistis dan berkaitan dengan kemampuan sistem yang akan dikembangkan. Manfaat tidak perlu berupa pernyataan umum mengenai pentingnya teknologi informasi, tetapi harus menunjukkan nilai yang diharapkan dari sistem yang dibangun.
+Penelitian Terdahulu
+Bagian ini menjelaskan sistem, aplikasi, atau solusi sejenis yang telah dikembangkan sebelumnya dan memiliki keterkaitan dengan sistem yang akan dikembangkan. Pembahasan digunakan untuk memahami solusi yang telah tersedia, pendekatan yang digunakan, serta hasil yang telah dicapai sebagai bahan pertimbangan dalam menentukan sistem yang akan dikembangkan.
+Mahasiswa dapat menggunakan beberapa sumber yang relevan, seperti artikel jurnal, prosiding konferensi, skripsi, tesis, buku, atau sumber akademik lainnya. Sumber yang dipilih harus memiliki keterkaitan dengan permasalahan, proses bisnis, fungsi sistem, teknologi, atau pendekatan pengembangan yang digunakan. Pembahasan penelitian terdahulu dapat diawali dengan Tabel 1.1 yang merangkum sumber-sumber yang digunakan.
+Tabel 1.1 Contoh penyajian penelitian terdahulu menggunakan tabel
+
+Kolom pada tabel dapat disesuaikan dengan karakteristik sistem yang dikembangkan. Tidak semua kolom harus digunakan apabila tidak relevan. Setelah tabel, mahasiswa perlu memberikan pembahasan singkat mengenai persamaan dan perbedaan antara sistem atau solusi terdahulu dengan sistem yang akan dikembangkan. Pembahasan dapat mencakup perbedaan objek, proses bisnis, fungsi, teknologi, pengguna, atau pendekatan yang digunakan.
+Pembahasan tersebut juga perlu menunjukkan state of the art, yaitu gambaran mengenai perkembangan solusi yang telah tersedia dan posisi sistem yang akan dikembangkan dibandingkan dengan solusi tersebut. Pada skripsi pengembangan sistem, state of the art tidak harus berupa penemuan metode atau teknologi baru. Posisi pengembangan dapat berupa penerapan, penyesuaian, pengembangan fungsi, integrasi, atau penyempurnaan solusi sesuai dengan kebutuhan pengguna dan kondisi objek yang dikembangkan.
+Pada bagian akhir, mahasiswa menyimpulkan hasil pembahasan penelitian terdahulu dan menjelaskan posisi sistem yang akan dikembangkan serta alasan mengapa sistem tersebut diperlukan.
+Sistematika Penulisan
+Bagian ini memberikan gambaran mengenai susunan Proposal Skripsi dan isi setiap bab. Sistematika penulisan harus menunjukkan alur pembahasan dari permasalahan hingga rancangan sistem yang akan dikembangkan.
+
+
+Dasar Teori, Metodologi dan Perancangan
+Teori Umum
+Bagian ini memuat konsep, teori, prinsip, metode, dan teknologi yang menjadi dasar dalam pengembangan sistem. Landasan teori digunakan untuk memberikan dasar akademik bagi pemahaman terhadap permasalahan, analisis kebutuhan, perancangan, pengembangan, serta pengujian sistem. Materi yang dicantumkan harus dipilih berdasarkan kebutuhan sistem yang akan dikembangkan. Mahasiswa tidak perlu memasukkan seluruh teori yang berkaitan dengan Sistem Informasi, tetapi hanya konsep yang benar-benar memiliki keterkaitan dengan pengembangan sistem. Landasan teori dapat mencakup beberapa kelompok pembahasan berikut.
+Konsep utama yang berkaitan dengan sistem
+Menjelaskan konsep atau bidang yang menjadi dasar sistem yang dikembangkan, misalnya Sistem Informasi, sistem informasi penjualan, sistem informasi akademik, Business Intelligence, Enterprise Database, atau konsep lain yang relevan dengan objek pengembangan.
+Konsep yang berkaitan dengan proses bisnis atau objek pengembangan
+Menjelaskan konsep dan istilah yang diperlukan untuk memahami proses bisnis yang akan didukung oleh sistem. Pembahasan disesuaikan dengan karakteristik organisasi atau bidang yang menjadi objek pengembangan.
+Konsep analisis dan perancangan sistem
+Menjelaskan konsep yang digunakan untuk melakukan analisis kebutuhan dan merancang sistem, seperti analisis kebutuhan, pemodelan proses, perancangan basis data, perancangan antarmuka, atau konsep lain yang relevan.
+Metodologi pengembangan perangkat lunak
+Menjelaskan metodologi pengembangan perangkat lunak yang digunakan, apabila diperlukan. Penjelasan mengenai metode pengembangan secara lebih khusus ditempatkan pada Subbab 3.1.
+Teknologi yang digunakan
+Menjelaskan konsep dan karakteristik teknologi yang memiliki peran penting dalam sistem, seperti bahasa pemrograman, framework, DBMS, API, platform, cloud computing, atau teknologi lainnya.
+Konsep pengujian dan evaluasi
+Menjelaskan konsep yang menjadi dasar metode pengujian atau evaluasi yang digunakan, seperti pengujian fungsional, usability, performa, keamanan, atau aspek lainnya sesuai dengan karakteristik sistem.
+Penyusunan Subbab Landasan Teori
+Subbab 2.1 dapat dibagi menjadi beberapa sub-sub bab sesuai dengan kebutuhan sistem. Contoh susunan subbab dapat dilihat pada Gambar 2.1.
+
+Struktur tersebut tidak bersifat wajib. Mahasiswa dapat menambah, mengurangi, atau menggabungkan sub-sub bab sesuai dengan karakteristik sistem yang dikembangkan. Setiap konsep harus dijelaskan secara sistematis dan didukung oleh sumber yang relevan. Pembahasan dapat mencakup pengertian, karakteristik, komponen, prinsip, mekanisme, atau aspek lain yang diperlukan untuk mendukung pengembangan sistem.
+Mahasiswa juga harus menjelaskan relevansi konsep yang dibahas dengan sistem yang akan dikembangkan. Dengan demikian, landasan teori tidak menjadi kumpulan definisi, tetapi menjadi dasar yang membantu mahasiswa menentukan pendekatan dalam analisis, perancangan, pengembangan, dan pengujian sistem. 
+Sumber yang digunakan untuk landasan teori harus dapat dipertanggungjawabkan secara akademik. Sumber dapat berasal dari:
+Buku teks atau buku referensi akademik;
+Artikel jurnal ilmiah;
+Prosiding konferensi;
+Standar atau dokumentasi resmi;
+Dokumentasi resmi teknologi yang digunakan; dan
+Sumber akademik atau profesional lain yang relevan.
+Mahasiswa harus mengutamakan sumber yang relevan dan mutakhir, terutama untuk konsep dan teknologi yang berkembang cepat. Berikut ini adalah hal-hal yang harus dihindari dalam penulisan landasan teori, antara lain:
+Teori yang tidak digunakan dalam pengembangan;
+Definisi umum yang tidak memiliki hubungan dengan sistem;
+Penjelasan seluruh fitur dari perangkat lunak yang digunakan;
+Tutorial penggunaan bahasa pemrograman atau framework;
+Materi yang seharusnya ditempatkan pada bagian rancangan sistem; atau
+Salinan definisi dari sumber tanpa sintesis dan pemahaman terhadap konteks pengembangan.
+Sebagai prinsip sederhana, mahasiswa dapat menggunakan pertanyaan berikut untuk menentukan apakah suatu konsep perlu dimasukkan: “Apakah konsep ini diperlukan untuk memahami, merancang, mengembangkan, atau menguji sistem yang akan dibangun?”. Jika jawabannya tidak, konsep tersebut sebaiknya tidak dimasukkan dalam Landasan Teori.
+Objek dan Kondisi Eksisting
+Bagian ini menjelaskan lingkungan dan kondisi tempat sistem akan dikembangkan dan diterapkan. Pembahasan dimulai dengan memperkenalkan mitra atau organisasi yang menjadi objek pengembangan, kemudian dilanjutkan dengan penjelasan mengenai proses dan sistem yang saat ini digunakan.
+Informasi pada bagian ini harus memberikan pemahaman yang cukup mengenai siapa yang terlibat, proses apa yang berlangsung, bagaimana proses tersebut dilaksanakan, serta sistem atau teknologi apa yang saat ini digunakan. Uraian kondisi eksisting menjadi dasar dalam menentukan kebutuhan dan rancangan sistem yang dibahas pada bagian selanjutnya.
+Profil Mitra
+Bagian ini menjelaskan profil organisasi, unit kerja, atau pihak yang menjadi mitra dan tempat penerapan sistem yang akan dikembangkan. Informasi yang disajikan harus relevan dengan sistem yang dikembangkan dan tidak perlu memuat seluruh informasi mengenai organisasi. Profil mitra mencakup hal-hal berikut ini.
+Nama dan bidang kegiatan organisasi;
+Gambaran singkat organisasi;
+Struktur atau unit kerja yang berkaitan dengan sistem;
+Tugas dan fungsi unit kerja yang terlibat;
+Produk atau layanan yang berkaitan dengan sistem;
+Pihak atau pengguna yang akan berinteraksi dengan sistem; dan
+Informasi lain yang diperlukan untuk memahami konteks pengembangan sistem.
+Informasi profil mitra dapat diperoleh dari sumber resmi mitra, seperti situs web resmi, profil perusahaan/organisasi, dokumen resmi, laporan tahunan, atau dokumen lain yang diterbitkan oleh mitra. Sumber resmi yang digunakan harus dicantumkan sebagai referensi sesuai dengan ketentuan sitasi dan daftar pustaka.
+Informasi yang tidak tersedia pada sumber resmi dapat diperoleh melalui wawancara dengan pihak mitra yang relevan. Apabila wawancara digunakan sebagai sumber informasi, mahasiswa harus mencatat identitas narasumber, tanggal dan tempat/media wawancara, serta pokok informasi yang diperoleh. Transkrip wawancara dan dokumentasi pelaksanaan wawancara wajib disertakan pada bagian lampiran sebagai bukti pendukung. Nomor lampiran dapat disesuaikan dengan sistem penomoran lampiran yang digunakan dalam pedoman.
+Apabila sistem dikembangkan untuk mendukung unit atau proses tertentu, mahasiswa perlu menjelaskan posisi unit tersebut dalam organisasi dan keterkaitannya dengan sistem yang akan dikembangkan. Informasi yang bersifat rahasia, sensitif, atau tidak memiliki keterkaitan dengan pengembangan sistem tidak perlu dicantumkan. Apabila terdapat informasi mitra yang tidak dapat dipublikasikan, mahasiswa harus memperoleh persetujuan dari pihak mitra mengenai informasi yang dapat dicantumkan dalam naskah skripsi. Sumber informasi dalam bagian ini harus dapat ditelusuri, baik melalui referensi resmi maupun melalui dokumen pendukung yang disertakan dalam lampiran.
+Proses dan Sistem Berjalan
+Bagian ini menjelaskan bagaimana proses yang menjadi ruang lingkup pengembangan saat ini dilaksanakan, termasuk sistem, aplikasi, atau media yang digunakan untuk mendukung proses tersebut. Pembahasan dapat mencakup:
+Alur proses bisnis yang sedang berjalan;
+Pihak yang terlibat pada setiap proses;
+Input dan output dari setiap proses;
+Data yang digunakan dan dihasilkan;
+Aplikasi atau sistem yang saat ini digunakan;
+Perpindahan atau pertukaran data antarbagian atau sistem;
+Prosedur yang masih dilakukan secara manual; dan
+Kendala atau kondisi yang perlu diperhatikan dalam proses berjalan.
+Proses dan sistem berjalan disarankan disajikan dalam bentuk diagram atau bagan agar kondisi eksisting dapat dipahami dengan lebih jelas. Diagram yang digunakan dapat berupa flowchart, BPMN, atau bentuk pemodelan proses lainnya yang sesuai dengan karakteristik proses. Pemilihan diagram harus mempertimbangkan informasi yang ingin disampaikan dan tidak dimaksudkan untuk menentukan metode atau notasi perancangan sistem yang akan digunakan.
+Mahasiswa tidak diwajibkan menggunakan seluruh jenis diagram tersebut. Diagram yang dipilih harus mampu memberikan gambaran yang cukup mengenai kondisi eksisting dan mendukung analisis kebutuhan sistem pada Subbab 3.2. Apabila diperlukan, lebih dari satu jenis diagram dapat digunakan untuk menggambarkan aspek proses yang berbeda. Apabila proses masih dilakukan secara manual, mahasiswa tetap perlu menggambarkan proses tersebut secara sistematis. Apabila telah tersedia aplikasi atau sistem, mahasiswa perlu menjelaskan fungsi yang tersedia, penggunaannya, serta hubungan sistem tersebut dengan proses bisnis yang berjalan.
+Pembahasan pada bagian ini berfokus pada kondisi yang benar-benar terjadi saat ini, bukan pada solusi yang akan dikembangkan. Rancangan atau perubahan terhadap proses berjalan dibahas pada bagian selanjutnya, terutama pada Subbab 3.2 Analisis Kebutuhan Sistem dan Subbab 3.3 Rancangan Sistem. Diagram dan informasi mengenai proses berjalan harus didasarkan pada hasil observasi, wawancara, dokumentasi dari mitra, atau sumber lain yang dapat dipertanggungjawabkan. Apabila wawancara digunakan sebagai sumber utama, transkrip dan dokumentasi wawancara dapat dicantumkan pada bagian lampiran sebagai dokumen pendukung.
+Perancangan Proses
+Bagian ini menjelaskan rancangan proses dan fungsi sistem yang akan dikembangkan berdasarkan kebutuhan pengguna dan kondisi sistem berjalan. Perancangan proses menggambarkan bagaimana pengguna berinteraksi dengan sistem, bagaimana suatu fungsi dijalankan, serta bagaimana data mengalir atau diproses untuk menghasilkan keluaran yang diperlukan.
+Diagram atau model yang digunakan harus disesuaikan dengan pendekatan perancangan sistem yang dipilih. Mahasiswa tidak diwajibkan menggunakan seluruh diagram, tetapi memilih diagram yang paling sesuai untuk menjelaskan proses dan fungsi sistem. Secara umum, pendekatan yang dapat digunakan dibedakan menjadi Object-Oriented Design dan Structured Design.
+Object-Oriented Design
+Apabila menggunakan pendekatan Object-Oriented Design, mahasiswa dapat menggunakan UML (Unified Modeling Language) untuk menggambarkan rancangan sistem. Diagram yang dapat digunakan antara lain:
+Use Case Diagram, untuk menggambarkan aktor dan fungsi sistem;
+Activity Diagram, untuk menggambarkan alur aktivitas suatu fungsi;
+Sequence Diagram, untuk menggambarkan urutan interaksi antara aktor dan objek/komponen sistem;
+Class Diagram, untuk menggambarkan struktur kelas, atribut, operasi, dan hubungan antarkelas.
+
+Structured Design
+Pendekatan ini dapat digunakan apabila sistem dirancang menggunakan pendekatan terstruktur dan tidak menggunakan pemodelan berbasis objek. Model yang digunakan di pendekatan ini antara lain:
+Context Diagram, untuk menggambarkan batas sistem dan hubungan dengan entitas eksternal;
+Data Flow Diagram (DFD), untuk menggambarkan aliran data melalui proses dan penyimpanan data;
+Flowchart, untuk menggambarkan alur logika proses;
+Structure Chart, apabila diperlukan untuk menggambarkan struktur modul sistem.
+
+Pemilihan pendekatan dan diagram harus dilakukan secara konsisten. Mahasiswa tidak diperbolehkan mencampurkan berbagai model secara tidak terarah hanya untuk memperbanyak diagram. Diagram yang digunakan harus saling mendukung dan menggambarkan rancangan sistem yang sama.
+Setiap diagram yang disajikan harus disertai penjelasan dalam bentuk narasi mengenai proses, fungsi, aktor, data, atau hubungan yang digambarkan. Diagram tidak cukup hanya ditampilkan tanpa penjelasan. Rancangan proses juga harus konsisten dengan rancangan basis data pada Subbab 2.4, rancangan antarmuka pada Subbab 2.5, dan rancangan implementasi kode pada Subbab 2.6.
+Perancangan Basis Data
+Bagian ini menjelaskan rancangan basis data yang akan digunakan oleh sistem yang dikembangkan. Perancangan basis data dilakukan secara bertahap mulai dari conceptual data design, logical data design, hingga physical data design, sehingga kebutuhan data yang telah diidentifikasi dapat diterjemahkan menjadi struktur basis data yang dapat diimplementasikan.
+Conceptual Data Design menjelaskan struktur data pada tingkat konseptual tanpa bergantung pada teknologi atau DBMS tertentu. Pada tahap ini mahasiswa mengidentifikasi entitas, atribut utama, serta hubungan antarentitas yang diperlukan untuk mendukung proses dan fungsi sistem. Hasil perancangan dapat digambarkan menggunakan Entity Relationship Diagram (ERD) atau model konseptual lain yang sesuai. ERD harus menunjukkan hubungan antarentitas beserta kardinalitasnya apabila diperlukan.
+Logical Data Design menerjemahkan rancangan konseptual menjadi struktur data yang lebih terperinci sesuai dengan model basis data yang digunakan, misalnya model relasional. Pada tahap ini mahasiswa menentukan tabel, atribut, primary key, foreign key, serta hubungan antar tabel. Mahasiswa juga perlu memperhatikan integritas data dan melakukan normalisasi apabila diperlukan untuk mengurangi redundansi dan menjaga konsistensi data. Hasil tahap ini dapat disajikan dalam bentuk relational schema, logical ERD, atau struktur tabel.
+Physical Data Design menjelaskan bagaimana rancangan logical tersebut akan direalisasikan pada DBMS yang digunakan. Mahasiswa dapat menjelaskan nama tabel, nama dan tipe data atribut, ukuran field, primary key, foreign key, constraint, index, serta konfigurasi lain yang diperlukan untuk implementasi basis data. Apabila relevan, mahasiswa juga dapat menjelaskan aspek seperti view, stored procedure, atau mekanisme basis data lainnya yang digunakan oleh sistem.
+Ketiga tahapan tersebut harus memiliki keterkaitan dan konsistensi. Entitas dan hubungan pada conceptual data design harus dapat ditelusuri ke tabel dan atribut pada logical data design, kemudian diterjemahkan ke struktur basis data pada physical data design. Rancangan basis data juga harus konsisten dengan proses yang dijelaskan pada Subbab 2.3 Perancangan Proses, sehingga data yang dirancang benar-benar mendukung fungsi dan transaksi yang akan dijalankan oleh sistem.
+Penyajian subbab ini dapat dibagi menjadi beberapa sub-subbab (header 3), dengan penamaan sub-subbab tersebut berdasarkan tingkatan rancangan data.
+Perancangan Antar Muka Sistem
+Bagian ini menjelaskan rancangan antarmuka sistem yang akan dikembangkan sebagai media interaksi antara pengguna dengan sistem. Perancangan antarmuka perlu disusun berdasarkan kebutuhan pengguna dan fungsi sistem yang telah dirancang pada bagian sebelumnya. Rancangan dapat disajikan dalam bentuk wireframe, mockup, prototype, atau rancangan tampilan lainnya yang sesuai dengan sistem yang dikembangkan. Rancangan perlu menunjukkan struktur halaman, navigasi, komponen input dan output, serta elemen antarmuka yang diperlukan untuk menjalankan fungsi sistem.
+Setiap rancangan antarmuka yang ditampilkan perlu diberikan penjelasan singkat mengenai fungsi halaman, pengguna yang mengaksesnya, serta keterkaitannya dengan proses atau fungsi sistem. Rancangan antarmuka juga harus konsisten dengan rancangan proses pada Subbab 2.3 dan rancangan basis data pada Subbab 2.4. Apabila sistem memiliki beberapa jenis pengguna, rancangan antarmuka perlu memperhatikan hak akses dan kebutuhan masing-masing pengguna. Tidak semua halaman harus dibuat apabila memiliki struktur yang sama; mahasiswa dapat menampilkan halaman utama dan halaman yang memiliki karakteristik atau fungsi berbeda.
+Perancangan Implementasi Kode
+Bagian ini menjelaskan rancangan teknis yang akan digunakan untuk menerjemahkan rancangan sistem menjadi kode program. Perancangan mencakup teknologi pemrograman, framework atau library yang digunakan, struktur program, pembagian modul atau komponen, serta cara setiap bagian program akan mendukung fungsi sistem yang telah dirancang.
+Mahasiswa perlu menjelaskan pendekatan pemrograman yang digunakan, misalnya OOP atau procedural programming, serta konsistensinya dengan pendekatan perancangan pada Subbab 2.3. Apabila menggunakan OOP, rancangan dapat mengacu pada kelas, objek, method, dan hubungan antarkomponen yang telah digambarkan. Apabila menggunakan pendekatan terstruktur, mahasiswa dapat menjelaskan pembagian program menjadi modul, fungsi, atau prosedur sesuai dengan rancangan proses.
+Perancangan juga dapat menjelaskan struktur modul atau komponen program, hubungan antarbagian program, pengelolaan input dan output, akses ke basis data, serta integrasi dengan komponen atau layanan lain apabila diperlukan. Mahasiswa dapat menggunakan diagram atau tabel untuk membantu menjelaskan struktur tersebut apabila dianggap diperlukan. Bagian ini bukan tempat untuk menampilkan seluruh source code. Fokus pembahasan adalah menjelaskan bagaimana rancangan sistem, proses, dan basis data akan diterjemahkan menjadi program yang dapat diimplementasikan.
+
+
+Rencana Implementasi
+Tata Laksana Pengembangan Sistem
+Bagian ini menjelaskan tahapan pengembangan sistem yang akan dilakukan, mulai dari persiapan dan analisis kebutuhan hingga sistem selesai dikembangkan dan diuji. Tata laksana harus mengikuti metodologi pengembangan sistem yang dipilih serta menunjukkan urutan kegiatan yang akan dilakukan selama proses pengembangan. Mahasiswa perlu menjelaskan tahapan pengembangan secara ringkas dan sistematis, termasuk kegiatan utama, hasil yang diharapkan dari setiap tahap, serta hubungan antar tahap. Metodologi yang digunakan dapat disesuaikan dengan karakteristik sistem, misalnya Waterfall, Prototyping, Agile, RAD, atau pendekatan pengembangan lainnya yang relevan.
+Tata laksana pengembangan dapat disajikan dalam bentuk flowchart atau diagram alur agar tahapan pengembangan lebih mudah dipahami. Diagram tersebut perlu disertai penjelasan mengenai setiap tahapan dan tidak hanya ditampilkan sebagai gambar. Sebagai contoh, gambaran penjelasan apabila menggunakan pendekatan Waterfall dapat dilihat pada Gambar 3.1.
+Tahapan dan istilah yang digunakan harus disesuaikan dengan metodologi yang benar-benar dipilih oleh mahasiswa. Mahasiswa tidak perlu memaksakan seluruh tahapan apabila metodologi yang digunakan memiliki struktur yang berbeda. Penting pula untuk memastikan bahwa tata laksana yang dijelaskan pada bagian ini konsisten dengan rancangan proses, basis data, antarmuka, dan implementasi kode yang telah dijelaskan pada Bab 2. Bagian ini berfungsi sebagai rencana kerja pengembangan sistem, sehingga pembahasannya tidak perlu menjelaskan hasil implementasi secara rinci. Hasil pelaksanaan setiap tahap akan dijelaskan pada naskah skripsi akhir.
+Kebutuhan Implementasi Sistem
+Bagian ini menjelaskan kebutuhan teknis yang diperlukan untuk mengimplementasikan dan menjalankan sistem yang dikembangkan. Kebutuhan implementasi harus disesuaikan dengan karakteristik sistem, teknologi yang digunakan, serta lingkungan tempat sistem akan dikembangkan, diuji, dan apabila relevan, dioperasikan. Mahasiswa perlu menjelaskan kebutuhan yang benar-benar digunakan dalam pengembangan sistem, baik berupa infrastruktur jaringan, perangkat keras, maupun perangkat lunak. Spesifikasi yang dicantumkan harus realistis dan sesuai dengan kebutuhan sistem, bukan sekadar mencantumkan spesifikasi perangkat secara umum.
+Infrastruktur Jaringan
+Bagian ini menjelaskan kebutuhan jaringan yang diperlukan agar sistem dapat dikembangkan, diuji, dan/atau digunakan. Pembahasan dapat mencakup jenis jaringan, koneksi internet, topologi jaringan, server, alamat atau mekanisme koneksi, serta kebutuhan komunikasi antara pengguna, aplikasi, dan database apabila diperlukan. Apabila sistem tidak membutuhkan infrastruktur jaringan khusus, mahasiswa dapat menjelaskan kondisi jaringan yang digunakan secara singkat. Jika sistem berbasis client-server, web, cloud, atau membutuhkan akses antarperangkat, mahasiswa dapat menyertakan diagram sederhana arsitektur jaringan untuk menunjukkan hubungan antar komponen. Contoh diagram dapat dilihat pada Gambar 3.2.
+
+Gambar 3.2 Topologi kebutuhan infrastruktur jaringan untuk Sistem Penjualan Baju
+Perangkat Keras
+Bagian ini menjelaskan perangkat keras yang digunakan dalam proses pengembangan, pengujian, dan/atau implementasi sistem. Perangkat dapat mencakup komputer/laptop pengembang, server, perangkat pengguna, perangkat jaringan, maupun perangkat khusus lainnya sesuai kebutuhan sistem. Spesifikasi perangkat keras dapat disajikan dalam bentuk tabel yang mencantumkan jenis perangkat, spesifikasi utama, jumlah, dan fungsi penggunaannya, seperti pada Tabel 3.1.
+
+Tabel 3.1 Daftar Perangkat keras yang digunakan sebagai lingkungan pengembangan
+
+Perangkat Lunak
+Bagian ini menjelaskan perangkat lunak dan teknologi yang digunakan untuk mengembangkan, menguji, dan menjalankan sistem. Perangkat lunak dapat mencakup sistem operasi, bahasa pemrograman, framework, DBMS, web server, IDE atau code editor, library, tools pengujian, serta perangkat lunak pendukung lainnya. Daftar perangkat lunak dapat disajikan dalam bentuk tabel seperti yang terlihat pada Tabel 3.2.
+Tabel 3.2 Daftar perangkat lunak yang digunakan sebagai lingkungan pengembangan
+
+Rencana Implementasi dan Pengembangan
+Bagian ini menjelaskan rencana untuk merealisasikan rancangan sistem menjadi perangkat lunak yang dapat digunakan sesuai dengan kebutuhan yang telah ditetapkan. Pembahasan mencakup teknologi dan lingkungan yang akan digunakan, tahapan implementasi sistem, serta rencana waktu pengembangan. Rencana implementasi dan pengembangan harus disusun berdasarkan rancangan sistem pada Bab 2 dan metodologi pengembangan yang dipilih pada Subbab 3.1. Rencana yang disusun harus realistis dan sesuai dengan ruang lingkup pengembangan, sumber daya, serta waktu yang tersedia.
+Rencana Implementasi Sistem
+Bagian ini menjelaskan tahapan yang akan dilakukan untuk merealisasikan rancangan sistem menjadi perangkat lunak. Tahapan implementasi harus mengacu pada metodologi pengembangan yang telah dipilih dan rancangan sistem yang telah dibuat. Rencana implementasi dapat mencakup penyiapan lingkungan pengembangan, pembuatan dan konfigurasi basis data, pengembangan modul atau fungsi sistem, pengembangan antarmuka, implementasi integrasi dengan sistem atau layanan lain, integrasi antar-komponen, migrasi atau pemuatan data awal apabila diperlukan, konfigurasi sistem, deployment, serta persiapan sistem untuk pengujian.
+Mahasiswa perlu menjelaskan urutan atau hubungan antar-tahapan tersebut sesuai dengan metodologi pengembangan yang digunakan. Apabila pengembangan dilakukan secara iteratif, tahapan dapat dilakukan berulang untuk beberapa modul atau fungsi. Rencana implementasi tidak perlu menjelaskan kode program secara rinci karena fokus bagian ini adalah bagaimana rancangan sistem akan direalisasikan menjadi perangkat lunak.
+Rencana Waktu Pengembangan
+Bagian ini menjelaskan rencana waktu pelaksanaan pengembangan sistem dari tahap awal hingga sistem siap diuji dan diselesaikan. Jadwal harus disusun berdasarkan metodologi pengembangan, tahapan implementasi, ruang lingkup sistem, serta waktu yang tersedia. Rencana waktu dapat mencakup kegiatan analisis kebutuhan, perancangan sistem, implementasi, integrasi, pengujian, perbaikan, dokumentasi, penyelesaian sistem, dan kegiatan lain yang relevan. Kegiatan yang dicantumkan harus memiliki hubungan dengan tahapan pengembangan yang telah dijelaskan pada bagian sebelumnya. Rencana waktu dapat disajikan dalam bentuk tabel atau Gantt Chart. Jadwal harus realistis dan menunjukkan hubungan antar-kegiatan. Apabila metodologi yang digunakan memiliki proses iteratif, kegiatan dapat muncul pada beberapa periode dan tidak harus dilakukan secara berurutan.
+
+Gambar 3.3 Rencana waktu pelaksanaan pengembangan sistem
+
+DAFTAR PUSTAKA
+Daftar pustaka harus disusun menggunakan gaya sitasi IEEE. Setiap sumber yang dikutip dalam naskah harus dicantumkan dalam daftar pustaka dan setiap sumber yang tercantum dalam daftar pustaka harus dirujuk dalam naskah. Penomoran sumber mengikuti urutan pertama kali sumber tersebut dikutip dalam naskah.
+
+LAMPIRAN
+Lampiran memuat dokumen, data, bukti, atau informasi pendukung yang relevan dengan proses pengembangan sistem. Lampiran dapat berupa transkrip dan dokumentasi wawancara, hasil observasi, dokumen dari mitra, contoh data, instrumen pengujian dan evaluasi, rancangan atau diagram yang terlalu rinci untuk ditempatkan pada naskah utama, dokumentasi implementasi, user manual, serta dokumen pendukung lainnya. Setiap lampiran harus memiliki keterkaitan dengan pembahasan dalam naskah dan dirujuk pada bagian yang relevan.
+Lampiran diberi nomor secara berurutan berdasarkan urutan kemunculannya atau rujukannya dalam naskah. Penomoran lampiran menggunakan format “LAMPIRAN 1”, “LAMPIRAN 2”, “LAMPIRAN 3”, dan seterusnya. Setiap lampiran harus memiliki judul yang menjelaskan isi dokumen atau informasi yang disertakan. Contoh:
+LAMPIRAN 1 
+TRANSKRIP WAWANCARA DENGAN MITRA
+LAMPIRAN 2
+CONTOH DATA
+LAMPIRAN 3
+INSTRUMEN PENGUJIAN
+Nomor lampiran tidak mengikuti nomor bab, sehingga tidak menggunakan format seperti Lampiran 3.1 atau Lampiran 3.2. Setiap lampiran memiliki satu nomor yang bersifat berurutan untuk seluruh dokumen. Setiap lampiran harus dirujuk dalam bagian naskah yang relevan. Misalnya, apabila mahasiswa menggunakan hasil wawancara sebagai dasar identifikasi kebutuhan, dapat dituliskan:
+“Hasil wawancara dengan pihak mitra digunakan sebagai salah satu dasar dalam mengidentifikasi kebutuhan sistem (lihat Lampiran 2).”
+
+No. | Penulis dan Tahun | Sistem/Topik | Objek | Pendekatan/Metode | Teknologi | Hasil/Keluaran
+1 | ... | ... | ... | ... | ... | ...
+2 | ... | ... | ... | ... | ... | ...
+3 | ... | ... | ... | ... | ... | ...
+No. | Perangkat | Spesifikasi | Fungsi
+1 | Laptop/PC Pengembang | Prosesor: Intel Core i5;  RAM: 16 GB;  Penyimpanan: SSD 512 GB;  OS: Windows 11 | Pengembangan dan pengujian sistem
+2 | Server | Prosesor: Intel Xeon;  RAM: 16 GB;  Penyimpanan: SSD 512 GB;  OS: Ubuntu Server 22.04 | Menjalankan aplikasi dan basis data
+3 | Smartphone | Prosesor: Snapdragon 8 Gen 2;  RAM: 8 GB;  Penyimpanan: 256 GB;  OS: Android 14 | Pengujian aplikasi mobile
+No. | Jenis | Nama Perangkat Lunak/Teknologi | Versi | Fungsi
+1 | Sistem Operasi | Windows 11 | 24H2 | Lingkungan pengembangan
+2 | IDE/Code Editor | Visual Studio Code | 1.103 | Penulisan dan pengelolaan kode
+3 | Bahasa Pemrograman | PHP | 8.3 | Pengembangan aplikasi
+4 | Framework | Laravel | 12 | Pengembangan aplikasi web
+5 | DBMS | MySQL | 8.4 | Pengelolaan basis data
+6 | Web Server | Apache | 2.4 | Menjalankan aplikasi web
+7 | Database Management Tool | MySQL Workbench | 8.0 | Perancangan dan pengelolaan basis data
+8 | Version Control | Git | 2.50 | Pengelolaan versi kode program

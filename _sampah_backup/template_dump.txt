@@ -1,0 +1,99 @@
+[0] (Title): Judul dalam bahasa Indonesia, tidak mengandung nama tempat, nama lembaga, ataupun singkatan (max.12 kata)
+[3] (Normal): http://dx.doi.org/10.28932/jutisi.vXiX.X
+[4] (IEEE Author Name): Riwayat Artikel
+[5] (Normal): Received: xx Bulan 20xx | Final Revision: xx Bulan 20xx | Accepted: xx Bulan 20xx
+[7] (Normal): Creative Commons License 4.0 (CC BY – NC)
+[8] (IEEE Author Name): Nama penulis ditulis lengkap (tidak disingkat) Nama Penulis1 #1, Nama Penulis2*2, Nama Penulis3#3
+[9] (IEEE Author Affiliation): # Program studi Penulis 1 dan 3, Nama Universitas Penulis 1 dan 3
+Alamat, Kota, Kode-pos, Negara
+[10] (IEEE Author Email): 1email.penulis1@domain.ekstensi
+[11] (IEEE Author Email): 3email.penulis3@domain.ekstensi
+[12] (IEEE Author Affiliation): *Program studi Penulis 2, Nama Universitas Penulis 2
+Alamat, Kota, Kode-pos, Negara
+[13] (IEEE Author Email): 2email.penulis2@domain.ekstensi
+[14] (IEEE Author Affiliation): Corresponding author: email.penulis-corr@domain.extensi
+[18] (IEEE Abtract): Abstrak — Abstrak dalam bahasa Indonesia. Instruksi berikut merupakan panduan mempersiapkan makalah untuk Jurnal Teknik Informatika dan Sistem Informasi (JuTISI). Gunakan dokumen ini sebagai template jika anda menggunakan Microsoft Word. Jika anda tidak menggunakan Microsoft Word, gunakan dokumen ini untuk petunjuk penyusunan. Setelah makalah diterima, dan perbaikan terakhir dikirimkan kepada kami, dokumen elektronik ini akan diformat lebih lanjut oleh redaksi JuTISI. Dalam abstrak, tidak ada rujukan ke pustaka. Abstract mengandung tujuan, metode, temuan penting, dan simpulan. Maksimum 250 kata.
+[20] (IEEE Abtract): Kata kunci— kata kunci1; kata kunci2; kata kunci3 (minimum 3, maksimum 5 kata kunci, diurutkan abjad).
+[22] (Title): Title in English (maximum 12 words)
+[25] (IEEE Abtract): Abstract — Abstract is written in English. Abstract contains up to 250 words.
+[27] (IEEE Abtract): Keywords— keyword1; keyword2; keyword3 (minimum 3, maximum 5 keywords, sorted).
+[29] (IEEE Heading 1): Pendahuluan
+[30] (IEEE Paragraph): Sistematika pemaparan dalam makalah terdiri dari Pendahuluan, Metode penelitian, Hasil dan pembahasan, Simpulan, dan daftar pustaka.
+[31] (IEEE Paragraph): Pendahuluan menjelaskan latar belakang masalah, identifikasi persoalan, pustaka relevan terkait subjek penelitian, tujuan penelitian, serta kebaruan hasil penelitian.  Bagian Pendahuluan tidak mempunyai sub bab.
+[32] (IEEE Paragraph): Metode menjelaskan rancangan penelitian, prosedur penelitian (dapat dilengkapi dengan diagram), data penelitian serta pengujian atau eksperimen yang dilakukan.
+[33] (IEEE Paragraph): Hasil dan pembahasan menjelaskan hasil penelitian yang disertai dengan pembahasan atau diskusi yang bersifat komprehensif. Hasil penelitian dapat disajikan dalam bentuk tabel, gambar atau grafik atau bentuk visualisasi yang dapat dipahami pembaca dengan lebih baik.
+[34] (IEEE Paragraph): Simpulan merupakan pernyataan yang merujuk pada tujuan penelitian yang dihubungkan dengan hasil dan pembahasan dari penelitian. Rencana penelitian lanjutan juga dapat disebutkan dalam bagian ini.
+[35] (IEEE Paragraph): Paragraf dimulai menjorok ke dalam seperti dalam contoh paragraf ini.  Huruf yang digunakan adalah Times New Roman, 10 pt, spasi tunggal, dengan paragraf yang diratakan kiri dan kanan (justified).
+[36] (IEEE Paragraph): Paragraf selanjutnya mengikuti format seperti dalam dokumen ini. Antar alinea dalam satu bab tidak ada spasi. Antar bab dapat diberi satu spasi seperti contoh.
+[37] (IEEE Paragraph): Naskah tidak menggunakan kata di atas, di bawah, dst dalam merujuk gambar atau tabel. Tidak mengandung kata penulis atau saya.
+[39] (IEEE Paragraph): Perubahan yang mendasar untuk sistematika makalah dalam template adalah :
+[40] (IEEE Paragraph): Landasan teori atau tinjauan pustaka tidak dibahas dalam satu bab tersendiri, tapi menyatu dengan pembahasan dalam sistematika.
+[41] (IEEE Heading 1): Format Halaman
+[42] (IEEE Paragraph): Cara termudah untuk mengikuti aturan format halaman paper ini adalah menggunakan format dalam dokumen ini.  Simpanlah file ini dengan nama lainnya, lalu ketikkan isi makalah anda ke dalamnya.
+[43] (IEEE Heading 2): Layout Halaman
+[44] (IEEE Paragraph): Makalah anda harus menggunakan kertas ukuran A4 yaitu berukuran lebar 21 cm dan panjang 29,7 cm.  Margin halaman perlu diatur sebagai berikut:
+[45] (IEEE Paragraph): Atas = 1,9 cm
+[46] (IEEE Paragraph): Bawah = 4,3 cm (lebar ini untuk pemasangan logo)
+[47] (IEEE Paragraph): Kiri = 2 cm
+[48] (IEEE Paragraph): Kanan =  1,43 cm
+[49] (IEEE Paragraph): Makalah anda harus dituliskan dalam format satu kolom.
+[50] (IEEE Heading 1): Format Paragraf
+[51] (IEEE Paragraph): Semua baris pertama pada permulaan paragraf harus diformat menjorok ke dalam, dengan format rata kiri dan kanan (justified).
+[52] (IEEE Heading 2): Format Teks
+[53] (IEEE Paragraph): Seluruh dokumen harus diketik dalam font Times New Roman, dengan acuan ukuran teks terlihat pada Tabel 1.
+[55] (IEEE Table Caption): TABEL 1
+Acuan Ukuran Teks
+[56] (IEEE Heading 2): Judul Makalah dan Detil Penulis
+[57] (IEEE Paragraph): Judul makalah harus berukuran 24 pt, Times New Roman, rata tengah, seperti contoh.  Nama penulis harus dalam ukuran 11 pt.  Nama institusi penulis harus dalam ukuran 10 pt dan cetak miring (italic). Alamat email harus dalam ukuran 9 pt dengan teks Courier.
+[58] (IEEE Paragraph): Setiap huruf pertama pada setiap kata pada judul diketik dalam huruf besar kecuali kata - kata penghubung seperti “di”, “dan”, “atau”, “dengan”, “ke”, “yang”, “untuk”, “dari”, “jika”, atau “dari”.
+[59] (IEEE Paragraph): Gelar akademis (seperti Dr., Ir., atau ST.) maupun gelar profesional (seperti Direktur atau Manajer) tidak boleh dicantumkan dalam nama penulis. Untuk menghindari kebingungan, nama belakang atau nama keluarga penulis harus dituliskan di akhir. Contohnya Widodo Wahyu. Nama penulis tidak disingkat.
+[60] (IEEE Paragraph): Setiap penulis harus mencantumkan informasi afiliasi mereka, minimum nama institusi dan alamat di mana penulis bekerja.  Apabila tidak bekerja di institusi perguruan tinggi, penulis juga tetap perlu mencantumkan nama dan alamat perusahaan tempat kerja.
+[61] (IEEE Paragraph): Alamat email wajib dicantumkan sebagai informasi kontak pengarang.
+[62] (IEEE Heading 2): Sub-Bab
+[63] (IEEE Paragraph): Sub-bab tidak boleh lebih dari 3 tingkatan. Semua judul sub-bab harus diketik dalam teks 10 pt. Setiap huruf pertama pada setiap kata pada judul diketik dalam huruf besar kecuali kata-kata penghubung seperti “di”, “dan”, “atau”, “dengan”, “ke”, “yang”, “untuk”, “dari”, “jika”, atau “dari”.
+[64] (IEEE Heading 3): Judul Bab tingkat 1: Judul Bab tingkat 1 harus disusun dalam Small Caps, rata tengah dan dinomori dengan nomor romawi (I, II, III, dst).  Contohnya lihat Bab I Pendahuluan.
+[65] (IEEE Heading 3): Judul Bab tingkat II: Judul Bab tingkat 2 harus dibuat cetak miring (italic) dan diberi nomor A, B, C, D, dan seterusnya, diikuti titik.  Untuk judul, setiap huruf pertama pada setiap kata pada judul diketik dalam huruf besar kecuali kata-kata penghubung seperti “di”, “dan”, “atau”, “dengan”, “ke”, “yang”, “untuk”, “dari”, “jika”, atau “dari”.
+[66] (IEEE Heading 3): Judul Bab tingkat III: Judul Bab tingkat 3 harus diketik menjorok ke dalam. Kata-kata dalam cetak miring (italic) dan diberi nomor urut 1,2,3, dst.  Judul Bab tingkat 3 diikuti dengan titik dua (:) seperti pada contoh di file ini.   Isi dari Bab tingkat 3 harus langsung mengikuti tanda titik dua di paragraf yang sama.  Contohnya, paragraf ini adalah isi untuk bab tingkat 3.
+[67] (IEEE Heading 2): Gambar dan Tabel
+[68] (IEEE Paragraph): Gambar-gambar dan tabel-tabel harus dibuat rata tengah. Jika gambar dan tabelnya sangat besar, dapat dibuat sepanjang lebar halaman makalah. Gambar dapat disajikan berwarna, minimal resolusi gambar 300 dpi.  Pilihlah warna yang memberikan kontras yang baik dalam bentuk warna (jurnal versi elektronik) maupun hitam putih (jurnal versi cetak). Hanya gunakan SOLID FILL (isi warna yang padat, bukan gradasi) yang akan memberikan kontras yang baik seperti pada contoh Gambar 1.
+[71] (IEEE Figure Caption Multi-Lines): Gambar 1.Contoh di atas adalah contoh grafik garis menggunakan warna yang berbeda yang dapat memberikan kontras yang baik di layar maupun di proceeding cetakan.
+[72] (Normal): Gambar 2 menunjukkan contoh gambar yang memiliki resolusi rendah yang tidak akan diterima, sedangkan Gambar 3 menunjukkan gambar dengan resolusi yang cukup.  Pastikan bahwa resolusi gambar sudah mencukupi untuk mendapatkan detil yang diperlukan.
+[73] (IEEE Paragraph): Harap periksa semua gambar dalam makalah anda, baik di layar maupun dalam cetakan hitam putih.  Pada saat anda memeriksa cetakan hitam putih, harap periksa:
+[74] (IEEE Paragraph): warna-warna yang digunakan memberikan kontras yang baik dalam bentuk warna (dalam prosiding versi CDROM) maupun hitam putih (dalam prosiding cetak),
+[75] (IEEE Paragraph): gambar yang dipakai sudah jelas,
+[76] (IEEE Paragraph): semua tulisan yang ada pada gambar sudah dapat terbaca.
+[77] (IEEE Heading 2): Judul Gambar
+[78] (IEEE Paragraph): Gambar-gambar harus diberi nomor urut 1, 2, 3, .... dst. dalam font Times new Roman, 8 pt.  Judul yang hanya 1 baris harus dibuat rata tengah (contoh Gambar 2 dan 3), sementara judul yang lebih dari 1 baris (contoh Gambar 1) harus dibuat rata kiri kanan (justified).  Penyebutan rujukan pada gambar harus segera ditempatkan setelah gambar yang bersangkutan contohnya pada Gambar 1.
+[81] (IEEE Figure Caption Single-Line): Gambar 2. Contoh gambar dengan resolusi yang tidak dapat diterima
+[84] (IEEE Figure Caption Single-Line): Gambar 3. Contoh gambar dengan resolusi yang dapat diterima
+[85] (IEEE Heading 2): Judul Tabel
+[86] (IEEE Paragraph): Tabel-tabel harus diberi nomor dengan angka Arab 1, 2, 3, ..dst. Judul Tabel ditempatkan di tengah, dengan Times New Roman, 8 pt, Small Caps.  Setiap kata pada tabel harus dibuat dalam huruf besar, kecuali kata-kata sambung seperti “di”, “dan”, “atau”, “dengan”, “ke”, “yang”, “untuk”, “dari”, “jika”, atau “dari”.  Penyebutan yang merujuk pada tabel bersangkutan harus ditempatkan sebelum Tabel tersebut seperti terlihat pada Tabel 1.
+[87] (IEEE Heading 2): Penulisan Rumus
+[88] (IEEE Paragraph): Rumus dituliskan dengan notasi standar yang biasa digunakan untuk formula dan diberi nomor 1, 2, 3, dst. Rumus harus dirujuk dalam naskah dengan menyebutkan nomornya.
+[89] (IEEE Paragraph): Contoh rumus :
+[91] (Normal): (1)
+[93] (IEEE Heading 2): Nomor Halaman, Header, dan Footer
+[94] (IEEE Paragraph): Tidak boleh ada penomoran halaman, header, maupun footer. Editor akan menambahkan bagian ini sebelum jurnal dicetak.
+[95] (IEEE Heading 2): Tautan dan Bookmarks
+[96] (IEEE Paragraph): Semua tautan ke alamat internet dan bookmarks akan dihapuskan dari makalah pada saat pemrosesan makalah untuk publikasi.  Jika anda perlu memberikan referensi pada alamat email tertentu di makalah anda, anda harus mengetikkan alamat email maupun tautan dengan menggunakan teks tanpa menggunakan format links.
+[97] (IEEE Heading 2): Daftar Pustaka dan Sitasi Pustaka
+[98] (IEEE Paragraph): Judul Daftar Pustaka tidak boleh diberi nomor. Semua pustaka harus dibuat dalam Times New Roman 8 pt. Gunakan teks cetak biasa (Regular) dan cetak miring (Italic) untuk membedakan bagian tertentu pada Daftar Pustaka. Nomor pustaka harus berurut di dalam kurung kotak (contoh: [1]).
+[99] (IEEE Paragraph): Daftar pustaka minimal 12 pustaka, diusahakan 10 tahun terakhir, menggunakan format IEEE.
+[100] (IEEE Paragraph): Jika mensitasi satu pustaka dalam daftar pustaka, gunakan nomornya saja. Contohnya menurut Mateydan Veiko [1]. Rujukan berganda diberi nomor dalam kurung yang terpisah (contohnya [2], [3], [4]–[6]).
+[101] (IEEE Heading 2): Jumlah Halaman Paper
+[102] (IEEE Paragraph): Jumlah halaman antara 7-15 halaman (3500 – 7500 kata) untuk setiap artikel, sudah termasuk daftar pustaka[7], [8],[9],[10].
+[103] (IEEE Heading 1): Simpulan
+[104] (IEEE Paragraph): Simpulan tidak mengandung butir-butir, tapi dituliskan dlm satu alinea. Simpulan berisi pernyataan yang merujuk pada tujuan penelitian yang dihubungkan dengan hasil dan pembahasan dari penelitian. Rencana penelitian lanjutan juga dapat disebutkan dalam bagian ini.
+[106] (IEEE Heading 1): Ucapan Terima Kasih
+[107] (IEEE Paragraph): Judul untuk bagian ucapan terima kasih dan daftar pustaka tidak perlu dinomori dan dibuat rata tengah.  Ucapan terima kasih biasanya diberikan pada institusi atau perusahaan yang mendanai riset anda.
+[108] (IEEE Heading 1): Daftar Pustaka
+[109] (IEEE Reference Item): G. Eason, B. Noble, and I. N. Sneddon, “On certain integrals of Lipschitz-Hankel type involving products of Bessel functions,” Phil. Trans. Roy. Soc. London, vol. A247, pp. 529–551, April 1955. (references)
+[110] (IEEE Reference Item): J. Clerk Maxwell, A Treatise on Electricity and Magnetism, 3rd ed., vol. 2. Oxford: Clarendon, 1892, pp.68–73.
+[111] (IEEE Reference Item): I. S. Jacobs and C. P. Bean, “Fine particles, thin films and exchange anisotropy,” in Magnetism, vol. III, G. T. Rado and H. Suhl, Eds. New York: Academic, 1963, pp. 271–350.
+[112] (IEEE Reference Item): K. Elissa, “Title of paper if known,” unpublished.
+[113] (IEEE Reference Item): R. Nicole, “Title of paper with only first word capitalized,” J. Name Stand. Abbrev., in press.
+[114] (IEEE Reference Item): Y. Yorozu, M. Hirano, K. Oka, and Y. Tagawa, “Electron spectroscopy studies on magneto-optical media and plastic substrate interface,” IEEE Transl. J. Magn. Japan, vol. 2, pp. 740–741, August 1987 [Digests 9th Annual Conf. Magnetics Japan, p. 301, 1982].
+[115] (IEEE Reference Item): M. Young, The Technical Writer’s Handbook. Mill Valley, CA: University Science, 1989.
+[116] (IEEE Reference Item): L. Bass, P. Clements, and R. Kazman, Software Architecture in Practice, 2nd ed. Reading, MA: Addison Wesley, 2003. [E-book] Available: Safari e-book.
+[117] (IEEE Reference Item): M. T. Kimour and D. Meslati, “Deriving objects from use cases in real-time embedded systems,” Information and Software Technology, vol. 47, no. 8, p. 533, June 2005. [Abstract]. Available: ProQuest, http://www.umi.com/proquest/. [Accessed November 12, 2007].
+[118] (IEEE Reference Item): J. Smith, R. Jones, and K. Trello, “Adaptive filtering in data communications with self improved error reference,” In Proc. IEEE International Conference on  Wireless Communications ’04, 2004, pp. 65-68.

@@ -1,0 +1,106 @@
+[0] (Heading 1): Perancangan Dashboard Kinerja Menu Berbasis Rekayasa Menu dan Analisis Keranjang Belanja
+[2] (Normal): DOI: http://dx.doi.org/10.35889/jutisi.vxxix.xxx
+[3] (Normal): Creative Commons License 4.0 (CC BY – NC)
+[5] (Normal): Leny Marshalina*, Jap Tji Beng2, Novario Jaya Perdana3
+[6] (Normal): 1Program Studi Sistem Informasi, Universitas Tarumanagara, Jakarta Barat, Indonesia
+[7] (Normal): 2Program Studi Sistem Informasi, Universitas Tarumanagara, Jakarta Barat, Indonesia
+[8] (Normal): 3Program Studi Sistem Informasi, Universitas Tarumanagara, Jakarta Barat, Indonesia
+[9] (Normal): leny.825230127@stu.untar.ac.id, e-mail penulis Kedua, dan seterusnya
+[10] (Normal): *e-mail Corresponding Author: xxx@yyy.com
+[12] (Normal): Abstrak
+[13] (Normal): Usaha mikro, kecil, dan menengah pada sektor makanan dan minuman menghadapi persaingan yang kian ketat sehingga memerlukan evaluasi kinerja menu secara objektif berbasis data transaksi kasir riil. Sistem kasir Point of Sale konvensional umumnya hanya menyajikan rekapitulasi penjualan agregat dan rentan terhadap anomali pencatatan manual, tanpa menyediakan kapabilitas analitik diagnostik maupun preskriptif portofolio produk. Penelitian ini bertujuan merancang arsitektur dashboard Business Intelligence terintegrasi yang menggabungkan model Rekayasa Menu (Menu Engineering Matrix) Kasavana-Smith dan Analisis Keranjang Belanja (Market Basket Analysis) menggunakan algoritma Apriori. Metode pengembangan yang diterapkan mengacu pada model Prototyping yang mencakup tahapan komunikasi, perencanaan cepat, dan pemodelan desain cepat. Analisis data historis terhadap 10.882 baris rincian transaksi dari 7.933 nota pesanan unik selama satu tahun kalender berhasil memetakan kebutuhan lima indikator kinerja utama (KPI) dan merumuskan solusi rekonsiliasi terhadap 1.650 baris label manual (15,2%) serta 648 baris disparitas harga satuan. Hasil perancangan sistem mencakup pipeline Extract, Transform, Load (ETL) otomatis berbasis Python, repositori basis data dimensional skema bintang (Star Schema) pada PostgreSQL, formulasi matematis matriks empat kuadran menu, serta desain antarmuka interaktif empat modul visualisasi berbasis Streamlit (Overview, Menu Performance, Market Basket Analysis, dan Data Management). Cetak biru perancangan ini menghasilkan rancangan sistem analitik terpadu yang siap diimplementasikan pada tahap konstruksi dan pengujian berikutnya guna mendukung pengambilan keputusan strategis manajerial.
+[14] (Normal): Kata kunci: analisis keranjang belanja; dashboard; rekayasa menu; skema bintang; sistem informasi.
+[17] (Normal): 1. Pendahuluan
+[18] (Normal): Manuskrip paper dapat diketik dalam bahasa Indonesia ataupun bahasa Inggris. Format tulisan adalah Rata Kiri dan Kanan pada kertas A4 (quarto). Batas margin kiri, kanan, atas dan bawah adalah 3 cm. Pengetikan menggunakan Microsoft Word, spasi tunggal, dengan huruf Arial 10pt (sangat disarankan untuk langsung menggunakan Template ini). Jumlah halaman ideal sekitar 12 halaman.
+[19] (Normal): Pendahuluan secara runut dan jelas memuat paragraf-paragraf:  Pentingnya tema; analisis situasi yang memunculkan Gap/ permasalahan, yang didasari oleh literatur atau data yang relevan dari Penelitian Pendahuluan; Konsep solusi yang ditawarkan, yang didukung oleh literatur/referensi (Primer dan sekunder); tujuan penulisan
+[20] (Normal): Pendahuluan juga dapat berisi Riset-Riset Relevan/terdahulu (referensi berupa artikel Jurnal) yang telah berusaha menyelesaikan permasalahan yang ada; serta menyajikan State of the art (tertera dengan jelas arah riset/tulisan yang dilakukan saat ini dan perbedaannya (terutama perbedaan konsep) dengan riset-riset terdahulu yang telah ditinjau). State of the art akan memunculkan Kebaruan (novelty) tulisan/riset saat ini.
+[21] (Normal): Pastikan paragraf-paragraf pendahuluan didukung oleh referensi dalam jumlah yang memadai, serta tetap logis dan valid (tidak sekedar mencantumkan referensi).
+[24] (Normal): Jika Riset-riset relevan/terdahulu tidak diletakkan pada bab Pendahuluan, maka dapat diletakkan secara tersendiri pada bab Tinjauan Pustaka.
+[25] (Normal): Model citation bibliography menggunakan IEEE Style (referensi bernomor), disajikan secara berurutan  [1], [2]…...[3] dan seterusnya dari awal naskah hingga akhir naskah, terkecuali jika terdapat referensi yang kemunculannya berulang.
+[27] (Normal): 2. Tinjauan Pustaka
+[28] (Normal): Riset-riset relevan/terdahulu menjadi bagian yang dibahas/dikaji secara tersendiri dalam Tinjauan Pustaka jika Riset-riset terdahulu/relevan tersebut sebelumnya tidak disajikan pada bab Pendahuluan (Sangat dianjurkan untuk diintegrasikan ke dalam Bab PENDAHULUAN, dengan mengikuti struktur penyajian isi Pendahuluan).
+[29] (Normal): Riset-Riset Relevan/terdahulu adalah riset-riset yang telah berupaya menyelesaikan permasalahan yang sejenis dengan permasalahan dalam naskah/riset yang dilakukan. Tinjauan riset-riset relevan/terdahulu minimal memuat Informasi:  siapa; meneliti tentang apa; bagaimana konsep (metode/algoritma/model/desain/framework/pendekatan) yang diusulkan dalam upaya penyelesaian maslah yang ada; apa gap/keterbatasan/kelemahannya dalam upaya penyelesaian maslah yang ada; apa/ di mana posisi (state of the art/Novelty/kebaruan) riset yang diusulkan oleh peneliti.
+[31] (Normal): 3. Metodologi
+[32] (Normal): Deskripsi metode tidak bersifat teoritis/normatif, namun menyajikan prosedur atau tahapan-tahapan ril yang dilalui dalam upaya pencapaian tujuan akhir yang diharapkan dalam riset/pengkajian.
+[34] (Normal): Untuk Jenis Riset R & D Yang Berfokus pada Pengembangan Produk Sistem Kontrol (alat):
+[35] (Normal): Bagian ini mendeskripsikan tahapan-tahapan Penelitian beserta luaran yang ditargetkan untuk setiap tahapan yang ada. Selanjutnya, menyajikan analisis persyaratan/kebutuhan fungsionalitas; mengemukakan Parameter-parameter eksperimen (parameter masukan dan parameter keluaran); Kebutuhan komponen sistem beserta spesifikasinya, serta deskripsi mengenai prosedur eksperimennya.
+[36] (Normal): Bagian ini juga menyajikan rancangan sistem, berupa: Arsitektur sistem secara terintegrasi beserta deskripsi setiap Blok Sistem dan mekanisme kerja sistem secara terintegrasi; Rancangan Antarmuka software (Jika ada); Rancangan Proses/logik Sistem untuk setiap fungsi-fungsi (fungsional) sistem; Rancangan lainnya yang relevan.
+[37] (Normal): Selanjutnya mendeskripsikan prosedur pengujian sistem, baik pengujian sub-sub komponen sistem maupun pengujian sistem secara terintegrasi. Prosedur eksperimen ditulis dalam kalimat berita, bukan perintah.
+[39] (Normal): Untuk Jenis Riset R & D Yang Berfokus pada Pengembangan Software Aplikasi (Sistem Cerdas / Sistem Informasi dalam berbagai platform):
+[40] (Normal): Bagian ini mendeskripsikan metode pengembangan yang digunakan (misal: Waterfall, Prototyping, metode lainnya) beserta tahapan-tahapannya, juga luaran yang ditargetkan untuk setiap tahapan yang ada.
+[41] (Normal): Untuk Fase Analisis Persyaratan Sistem, minimal mengemukan persyaratan fungsionalitas.
+[42] (Normal): Untuk Fase Desain Sistem, minimal mengemukakan: Model Bisnis Sistem (dalam bentuk deskripsi atau Diagram Alir); Model arsitektur sistem terintegrasi (memperlihatkan komponen-komponen pada layer Presentasi/User, Layer Aplikasi, dan Layer Data); Desain Logik sistem (terutama pada fungsi-fungsi yang mengandung unsur Algoritma).
+[44] (Normal): Untuk Jenis Riset Yang Berfokus pada Kajian Kinerja Algoritma/Model Komputasi:
+[45] (Normal): Bagian ini minimal menyajikan:
+[46] (Normal): Prosedur kerja Metode/Algoritma Komputasi yang sedang dikaji kinerjanya;
+[47] (Normal): Kebutuhan-kebutuhan untuk mendukung uji coba kinerja Metode Komputasi juga disajikan pada bagian ini, misalnya: data apa yang akan dijadikan objek pengujian, parameter-parameter input apa yang akan diproses, parameter-parameter output/target apa yang menjadi luaran proses, berapa besar sampel data yang akan digunakan dalam uji coba (termasuk komposisi sampel data untuk data training dan data testing pada jenis Algoritma Learning). Termasuk dalam bagian ini adalah menyajikan bagaimana mekanisme untuk memvalidasi/menguji performa akurasi kinerja metode komputasi yang sedang dikaji atau diuji coba, serta teknik analisis data hasil pengujian.
+[49] (Normal): Untuk Jenis Riset Yang Berfokus pada Analisis/Kajian atau jenis riset lainnya:
+[50] (Normal): Penyajian Metodologi disesuaikan dengan kaidah-kaidah yang secara umum berlaku pada bidang kajian tersebut, namun perlu dperhatikan keberadaan hal-hal berikut: Variabel-variabel analisis; Desain dan hipotesis penelitian; Instrumen Penelitian/analisis (minimal Dimensi dan Indiktor pengukuran/analisis); metode analisis data/hasil.
+[52] (Normal): 4. Hasil dan Pembahasan
+[53] (Normal): 4.1 Hasil
+[54] (Normal): Secara umum, bagian Hasil memaparkan hasil yang diperoleh dari setiap tahapan penelitian yang dilakukan. Termasuk dalam bagian ini adalah Pengujian penelitian (jika jenis risetnya adalah R & D, Kajian model/algoritma, termasuk pengujian Hipotesis pada riset-riset yang bertemakan Analisis).
+[55] (Normal): Penyajian Hasil dapat berbentuk deskripsi, dapat juga disajikan dalam bentuk Grafik atau Tabel (style tabel terbuka). Jika ada tabel atau gambar, penyajiannya harus dalam resolusi yang dapat dibaca dengan jelas (tajam) dan diletakkan rata tengah (seperti contoh pada Tabel 1):
+[58] (Normal): Gambar 1. DIBL trend untuk MOSFET
+[60] (Normal): Prosedur penomoran Objek Tabel dan Gambar menggunakan urutan angka (1... 2.... 3.... dan seterusnya) dari awal naskah hingga akhir naskah (tidak mengikuti penomoran Sub bab). Penulisan teks Tabel atau Gambar dicetak Tebal, sedang teks lain yang mengikutinya dicetak normal, baik jenis/style font maupun ukurannya (Lihat contoh pada Tabel 1 dan Gambar 1).
+[62] (Normal): Jika terdapat formula/persamaan matematis, formula mesti disertai nomor formula yang diposisikan rata kanan (Seperti pada formula 1.):
+[63] (Normal): Z = X + Y                                                                                                 (1)
+[64] (Normal): Y = 2L * R                                                                                                (2)
+[65] (Normal): Dimana:
+[66] (Normal): X: Nilai indeks...
+[67] (Normal): Y: Nilai variabel ...
+[68] (Normal): Z: nilai koefisien ....
+[70] (Normal): Secara spesifik, Hasil dan Pembahasan dapat memuat:
+[72] (Normal): Untuk Jenis Riset R & D Yang Berfokus pada Pengembangan Produk Sistem Kontrol (alat):
+[73] (Normal): Bagian ini dapat menyajikan beberapa tampilan antarmuka (interface) software dan atau Hardware, baik antarmuka masukan (input), antarmuka proses, maupun antarmuka luaran (output). Setiap gambar mesti disertai deskripsi yang memadai agar dapat dengan mudah dimaknai oleh para pembacanya.
+[74] (Normal): Bagian ini juga menyajikan proses pengujian/eksperimen operasi fungsionalitas produk, misalnya dengan menggunakan Tabel Eksperimen (yang memperlihatkan variabel-variabel yang diset dan variabel-variabel yang diamati), baik untuk modul tertentu maupun untuk sistem secara terintegrasi.
+[76] (Normal): Untuk Jenis Riset R & D Yang Berfokus pada Pengembangan Software Aplikasi (Sistem Cerdas / Sistem Informasi dalam berbagai platform):
+[77] (Normal): Bagian ini dapat mendeskripsikan prosedur/urutan operasi dari Aplikasi (Dalam bentuk Deskripsi Paragraf), mengikuti bisnis model/proses yang telah disusun pada fase Desain Model Bisnis. Beberapa Objek antarmuka tertentu yang dipandang perlu (baik antarmuka input maupun output) dapat disisipkan dalam deskripsi prosedur operasi, namun tidak perlu secara keseluruhan karena keterbatasan jumlah halaman naskah yang disyaratkan dalam panduan penulisan (objek antarmuka seperti LOGIN, atau antarmuka lain yang tidak terlalu penting untuk diketahui sebaiknya tidak perlu disajikan, namun deskripsi mengenai obek-objek antarmuka tersebut tetap disertakan dalam urutan-urutan logis ketika mendeskripsikan operasi aplikasi).
+[78] (Normal): Bagian ini juga menyajikan proses pengujian fungsionalitas dan atau pengujian User, atau jenis pengujian lainnya yang relevan, sesuai prinsip-prinsip pengembangan Software.
+[80] (Normal): Untuk Jenis Riset Yang Berfokus pada Kajian Kinerja Algoritma/Model Komputasi:
+[81] (Normal): Bagian ini menyajikan Sampel data yang akan diproses oleh Metode. Selanjutnya menyajikan tahap demi tahap sampel data tersebut diproses oleh metode yang digunakan, hingga memperoleh hasil akhir. Selanjutnya, menyajikan proses dan hasil pengujian Performa/akurasi algoritma.
+[82] (Normal): Bagian ini juga dapat menyajikan beberapa tampilan antarmuka/ interface software (Jika ada), baik antarmuka masukan (input), antarmuka proses, maupun antarmuka luaran (output). Setiap objek antarmuka mesti disertai deskripsi yang memadai agar dapat dengan mudah dimaknai oleh para pembacanya.
+[84] (Normal): Untuk Jenis Riset Yang Berfokus pada Analisis/Kajian atau jenis riset lainnya:
+[85] (Normal): Penyajian hasil disesuaikan dengan kaidah-kaidah yang secara umum berlaku pada bidang kajian tersebut. Hasil kajian/analisis mesti disertai dengan rekomendasi. Setiap butir rekomendasi mesti didukung oleh argumen-argumen dan diperkuat oleh dasar ilmiah berupa hasil-hasil riset (sebagai bencmark) dalam jumlah yang memadai, untuk memastikan rekomendasi tersebut dapat berlaku efektif.
+[87] (Normal): Untuk Jenis Artikel Konseptual/Gagasan:
+[88] (Normal): Khusus untuk artikel konseptual/gagasan, pemaparan tentang Hasil tidak perlu dilakukan (cukup berisi pembahasan saja). Dengan demikian, untuk artikel konseptual/gagasan, judul bab hanya bertuliskan ‘Pembahasan’
+[91] (Normal): Untuk Jenis Artikel Review:
+[92] (Normal): Penyajian hasil disesuaikan dengan kaidah-kaidah yang secara umum berlaku pada bidang kajian tersebut (Memiliki Template penulisan tersendiri)
+[94] (Normal): 4.2 Pembahasan
+[95] (Normal): Hasil yang diperoleh (dari validasi/pengujian sistem) selanjutnya dibahas secara mendalam (Porsi pembahasan minimal 15% dari keseluruhan isi naskah). Pembahasan minimal:
+[96] (annotation text): Menginterpretasikan hasil yang diperoleh dan bagaimana hasil tersebut menjawab tujuan yang telah di tetapkan di awal tulisan.
+[97] (annotation text): Rasionalisasi atau penjelasan faktor-faktor yang menyebabkan hasil penelitian seperti yang diperoleh.
+[98] (annotation text): Membandingkan hasil penelitian dengan Konsep Ilmiah yang menjadi landasan penelitian.
+[99] (annotation text): Membandingkan hasil penelitian dengan hasil penelitian sebelumnya, apakah mendukung, berbeda, atau memberikan temuan baru.
+[100] (annotation text): Mendiskusikan kontribusi hasil penelitian bagi pengembangan ilmu pengetahuan pada bidang yang sedang dikaji
+[101] (annotation text): Mengemukakan Keterbatasan dan Peluang Penelitian lebih lanjut
+[102] (annotation text): Setiap item-item pembahasan diperkuat/didukung oleh referensi. Untuk memperkaya referensi, Sebaiknya referensi yang dirujuk pada bagian pembahasan adalah juga referensi-referensi yang belum pernah dirujuk sebelumnya pada bagian lain dari naskah.
+[104] (Normal): 5. Simpulan
+[105] (Normal): Simpulan ditulis dalam bentuk paragraf (bukan berbentuk list). Simpulan menyediakan temuan utama, dan sebagai jawaban atas permasalahan/tujuan, atau menghasilkan teori/konsep baru berdasarkan fakta/analisis. Simpulan dapat juga memaparkan prospek/rekomendasi pengembangan ke depan. Tidak ada pemisahan (sub bab) antara simpulan dan rekomendasi
+[107] (Normal): Daftar Referensi
+[108] (Normal): Referensi yang dirujuk adalah referensi 10 tahun terakhir (sedapat mungkin 5 tahun terakhir). Minimal 80% dari total referensi yang dirujuk berbentuk artikel Jurnal dan atau artikel Prosiding (sedapat mungkin Jurnal Nasional terindeks SINTA / Jurnal Internasional). Jumlah referensi yang dirujuk minimal 20 referensi dengan menggunakan program pembuat sitasi seperti Mendeley, endnote, atau sejenisnya. Perlu diperhatikan Kelogisan dalam merujuk sebuah Referensi (tidak sekedar mencantumkan referensi tersebut dalam isi naskah). Referensi yang dirujuk mesti mengemukakan secara jelas konsep apa yang dirujuk di dalam referensi tersebut.
+[111] (Normal): Penulisan Daftar Referensi merujuk pada IEEE Style, seperti contoh berikut:
+[113] (No Spacing): Ref. Berupa Buku:
+[114] (Normal (Web)): [1] Penulis, Judul Buku. Edisi. Kota Terbit: Nama Penerbit, Tahun Terbit.
+[115] (Normal): [1] P.M. Morse and H. Feshback, Methods of Theoretical Physic. New York: McGraw Hill, 1953.
+[116] (Normal): Ref. berupa Artikel Jurnal:
+[117] (Normal (Web)): [2] Penulis, “Judul Artikel”, Nama Jurnal, Vol., No., halaman, Tahun. DOI (Jika ada)
+[118] (Normal): [2] R. E. Kalman, “New results in linear filtering and prediction theory,” J. Basic Eng., vol. 83, no. 3, pp.95-108, Juli 2018.
+[119] (Normal): Ref. berupa Artikel Proceeding Conference (Seminar):
+[120] (Normal (Web)): [3] Penulis, “Judul Artikel,” in Nama Seminar/Proceeding., Kota pelaksanaan seminar., Halaman, Taggal &Tahun pelaksanaan.
+[121] (Normal (Web)): [3] Utari, Setiya and Sarah, “Pengembangan Problem Based Instruction Untuk Meningkatkan Hasil Belajar Siswa” in Seminar Nasional Pendidikan IPA, Bandung, 12-23, 7 September, 2010
+[123] (Normal): Ref. dari Web / Online:
+[124] (Normal): [4] Pengarang, “Judul dokumen,” Judul website atau pemilik, Tanggal Publikasi. [Online]. URL [Diakses tanggal bulan tahun].
+[125] (Normal): [4] B. Paynter, “Robodinos: what could possibly go wrong?”, Wired, 20 Juli 2009, [Online]. Tersedia: http://www.wired.com/entertainment/magazine/17-08/st_robotdinos [Diakses: 25 Juli 2010].
+[126] (Normal): Ref. berupa Skripsi/Tesis/Disertasi:
+[127] (Normal): [5] Penulis, “Judul Skripsi/Tesis/Disertasi,” Skripsi, Prodi/Jurusan, Nama Universitas, Kota Universitas, Tahun.
+[128] (Normal): [5] R. Arianti, “Pengembangan Sistem Informasi Penanganan Bencana Alam”, Skripsi, Program Studi Teknik Informatika, Universitas XYZ, Banjarbaru, 2019.
+[129] (Normal): Ref. berupa Paten:
+[130] (Normal): [6] Penulis, “Judul patent,” Nama Negara. Patent x xxx xxx, Tgl/Bln/Tahun.
+[131] (No Spacing): [6] L.P. Ahmad, A. Hooper, “The Lower Switching Losses Method of Space Vector Modulation”, Indonesia, CN103045489 (Patent). 2007.
+[132] (Normal): Ref. berupa Standar:
+[133] (No Spacing): [7] Name of Standard Body/Institution, Standard number. “Title (this should be in italics)”, Place of publication: Publisher, Year of publication.
+[134] (No Spacing): [7] IEEE Standards Association, 1076.3-2009, IEEE Standard VHDL Synthesis Packages, New York: IEEE Press, 2009.
+[135] (Normal): Ref. berupa Laporan (Reports):
+[136] (No Spacing): [8] Author/Editor (if it is an editor/editors always put (ed./eds.) after the name)., Title (this should be in italics), Organisation, Report number: (this should be followed by the actual number in figures), Year of publication.
+[137] (No Spacing): [8] S. James, D. Whales, “The Framework of Electronic Government”, U.S. Dept. of Information Technology, Report number: 63, 2005.
+[139] (Normal): Bentuk Ref. Lainnya.

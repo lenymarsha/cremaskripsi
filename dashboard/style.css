@@ -1,0 +1,215 @@
+/* style.css — tema Crema Coffee (navy + cream + gold), dipakai lewat st.markdown(unsafe_allow_html=True) */
+
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --crema-navy: #211D5E;
+    --crema-navy-2: #2E2A7D;
+    --crema-cream: #F7F4EC;
+    --crema-white: #FFFFFF;
+    --crema-gold: #D9A15B;
+    --crema-gold-dark: #A8722F;
+    --text-dark: #1E1B4B;
+    --text-muted: #6B6A85;
+    --positive: #16a34a;
+    --negative: #dc2626;
+}
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+/* ---------------------------------------------------------------- */
+/* HALAMAN UTAMA                                                     */
+/* ---------------------------------------------------------------- */
+.stApp {
+    background-color: var(--crema-cream);
+}
+
+/* ---------------------------------------------------------------- */
+/* HEADER BAND ala poster "YOUR #1 SPORTS BUDDY"                     */
+/* ---------------------------------------------------------------- */
+.crema-header {
+    background: var(--crema-navy);
+    background: linear-gradient(135deg, var(--crema-navy) 0%, var(--crema-navy-2) 100%);
+    border-radius: 16px;
+    padding: 1.75rem 2rem 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.crema-header::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(217, 161, 91, 0.15);
+}
+
+.crema-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--crema-gold);
+    text-transform: uppercase;
+    margin: 0 0 4px 0;
+}
+
+.crema-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.9rem;
+    line-height: 1.15;
+    color: var(--crema-white);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.crema-subtitle {
+    color: #C9C7E8;
+    font-size: 0.95rem;
+    margin: 6px 0 0 0;
+    font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- */
+/* SIDEBAR (navy, ngikutin identitas brand)                          */
+/* ---------------------------------------------------------------- */
+[data-testid="stSidebar"] {
+    background-color: var(--crema-navy);
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--crema-white) !important;
+}
+
+[data-testid="stSidebar"] h2, [data-testid="stSidebar"] .stMarkdown p {
+    color: var(--crema-white) !important;
+}
+
+/* label widget (Periode, Kategori Menu, dst) */
+[data-testid="stSidebar"] label, [data-testid="stSidebar"] .stSelectbox label {
+    color: #C9C7E8 !important;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* kotak input (date picker, multiselect, dsb) */
+[data-testid="stSidebar"] [data-baseweb="select"] > div,
+[data-testid="stSidebar"] input {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    color: var(--crema-white) !important;
+}
+
+/* chip / tag hasil multiselect -> emas, bukan merah default */
+[data-testid="stSidebar"] span[data-baseweb="tag"] {
+    background-color: var(--crema-gold) !important;
+    color: var(--crema-navy) !important;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+[data-testid="stSidebar"] span[data-baseweb="tag"] svg {
+    fill: var(--crema-navy) !important;
+}
+
+/* checkbox & tombol reset di sidebar */
+[data-testid="stSidebar"] .stCheckbox label span {
+    color: var(--crema-white) !important;
+}
+
+[data-testid="stSidebar"] button {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: var(--crema-white) !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: 8px !important;
+}
+
+[data-testid="stSidebar"] button:hover {
+    background-color: var(--crema-gold) !important;
+    color: var(--crema-navy) !important;
+    border-color: var(--crema-gold) !important;
+}
+
+/* ---------------------------------------------------------------- */
+/* KPI CARD                                                           */
+/* ---------------------------------------------------------------- */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--crema-white);
+    border-radius: 14px !important;
+    border: 1px solid rgba(33, 29, 94, 0.08) !important;
+    box-shadow: 0 2px 10px rgba(33, 29, 94, 0.06);
+}
+
+.kpi-icon-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: rgba(217, 161, 91, 0.18);
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.kpi-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.kpi-value {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.55rem;
+    color: var(--crema-navy);
+    margin-bottom: 4px;
+    letter-spacing: 0.2px;
+}
+
+.kpi-growth-up {
+    background: rgba(22, 163, 74, 0.12);
+    color: var(--positive);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.kpi-growth-down {
+    background: rgba(220, 38, 38, 0.12);
+    color: var(--negative);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.kpi-growth-caption {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+    margin-left: 4px;
+}
+
+/* ---------------------------------------------------------------- */
+/* CAPTION / INFO BOX                                                 */
+/* ---------------------------------------------------------------- */
+.crema-caption {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+div[data-testid="stAlert"] {
+    background-color: rgba(217, 161, 91, 0.12);
+    border-radius: 10px;
+    border: 1px solid rgba(217, 161, 91, 0.35);
+}
