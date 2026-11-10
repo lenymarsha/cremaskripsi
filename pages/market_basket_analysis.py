@@ -72,7 +72,7 @@ if not mba_scope:
     mba_scope = "Semua Menu Aktif (Resmi + Add-on)"
 
 # Parameter resmi baku skripsi yang telah tervalidasi ilmiah:
-# Titik siku elbow support k >= 6 transaksi (0.30%), confidence minimal 5.0%, dan lift > 1.0
+# Titik siku elbow support k* >= 6 transaksi (0.37%), confidence minimal 5.0%, dan lift > 1.0
 active_min_pair_count = int(config.APRIORI_MIN_PAIR_COUNT)
 active_min_support = float(config.APRIORI_MIN_SUPPORT)
 active_min_confidence = float(config.APRIORI_MIN_CONFIDENCE)
