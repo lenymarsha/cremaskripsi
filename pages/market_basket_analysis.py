@@ -8,6 +8,9 @@ import streamlit as st
 import config
 importlib.reload(config)
 
+import basket_analysis
+importlib.reload(basket_analysis)
+
 from basket_analysis import (
     mine_association_rules,
     filter_rules_by_category,
