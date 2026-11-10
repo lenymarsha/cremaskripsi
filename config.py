@@ -113,8 +113,8 @@ QUADRANT_CONFIG = {
 # Ditentukan berbasis data riil:
 #   Support   : Titik siku optimum kurva Kneedle (Satopaa et al., 2011) -> k* >= 6 nota (0.37% dari N_multi=1641)
 #   Confidence: Ambang batas minimum celah alami rekomendasi kasir (5.0%)
-APRIORI_MIN_PAIR_COUNT = 5      # Frekuensi kemunculan bersama minimal (k >= 6 nota)
-APRIORI_MIN_SUPPORT = 0.0030    # 0.37% dari total transaksi multi-item (6 / 1641 = 0.003656)
+APRIORI_MIN_PAIR_COUNT = 6       # Frekuensi kemunculan bersama minimal (k >= 6 nota)
+APRIORI_MIN_SUPPORT = 6 / 1641   # Titik siku: 6 / 1641 = 0.003656 (0.37% dari N_multi=1641)
 APRIORI_MIN_CONFIDENCE = 0.05   # 5.00% kepastian pembelian
 APRIORI_MIN_LIFT = 1.0          # Syarat lift positif > 1.0
 

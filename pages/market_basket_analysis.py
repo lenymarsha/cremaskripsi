@@ -49,38 +49,12 @@ if filters["is_empty_state"]:
     st.info("Pilih minimal satu opsi pada filter di atas untuk menampilkan data.")
     st.stop()
 
-# Kontrol Filter Cakupan Menu: Pelacakan Menu Seasonal vs Reguler
-col_seasonal, _ = st.columns([2.5, 1.5])
-with col_seasonal:
-    seasonal_scope = st.segmented_control(
-        "Cakupan Menu:",
-        options=["Hanya Menu Reguler", "Semua Menu", "Hanya Menu Seasonal"],
-        default="Hanya Menu Reguler",
-        key="widget_mba_seasonal_scope",
-        help="Pilih cakupan menu: 'Hanya Menu Reguler' (standar operasional kedai), 'Semua Menu' (termasuk menu musiman), atau 'Hanya Menu Seasonal'."
-    )
-    if not seasonal_scope:
-        seasonal_scope = "Hanya Menu Reguler"
-
-# Keterangan aturan perhitungan Apriori dinamis sesuai cakupan
-if seasonal_scope == "Hanya Menu Reguler":
-    notice_text = (
-        '<b>Aturan Analisis Keranjang Belanja (Hanya Menu Reguler):</b> Mengekstraksi seluruh transaksi resmi multi-item (tanpa INPUT MANUAL). '
-        'Menu seasonal dan dead stock dikecualikan untuk memastikan rekomendasi bundling selalu tersedia setiap hari di dapur & bar.'
-    )
-elif seasonal_scope == "Semua Menu":
-    notice_text = (
-        '<b>Aturan Analisis Keranjang Belanja (Semua Menu):</b> Mengevaluasi seluruh transaksi multi-item termasuk varian menu musiman (seasonal) '
-        'untuk mengidentifikasi korelasi belanja silang antara produk musiman dan menu reguler.'
-    )
-else:
-    notice_text = (
-        '<b>Aturan Analisis Keranjang Belanja (Khusus Menu Seasonal):</b> Menyaring khusus aturan asosiasi yang memuat '
-        'minimal satu menu musiman (seasonal / promo event).'
-    )
-
+# Keterangan aturan perhitungan Apriori sesuai spesifikasi
 st.markdown(
-    f'<div class="dashboard-notice-box">{notice_text}</div>',
+    '<div class="dashboard-notice-box">'
+    '<b>Aturan Analisis Keranjang Belanja:</b> Algoritma Apriori mengekstraksi seluruh isi struk transaksi resmi multi-item (tanpa INPUT MANUAL). '
+    'Varian suhu (Hot/Ice), telur, dan porsi telah dikonsolidasikan, serta menu musiman (seasonal) dan dead stock otomatis disaring keluar untuk memastikan rekomendasi bundling selalu tersedia setiap hari di dapur & bar.'
+    '</div>',
     unsafe_allow_html=True
 )
 
@@ -102,11 +76,8 @@ if raw_mba_df.empty:
     st.warning("Tidak ada transaksi penjualan resmi pada periode dan metode pembayaran yang dipilih.")
     st.stop()
 
-# Flag pengecualian menu seasonal
-exclude_seasonal_flag = (seasonal_scope == "Hanya Menu Reguler")
-
-# Konsolidasi varian menu sejenis (Hot/Ice, Telur/Polos, Porsi) dan saring menu dead stock
-raw_mba_df = merge_menu_variants(raw_mba_df, exclude_seasonal=exclude_seasonal_flag)
+# Konsolidasi varian menu sejenis (Hot/Ice, Telur/Polos, Porsi) dan saring menu non-reguler (seasonal & dead stock)
+raw_mba_df = merge_menu_variants(raw_mba_df, exclude_seasonal=True)
 
 all_rules_df, total_analyzed_orders, category_map = mine_association_rules(
     raw_df=raw_mba_df,
@@ -114,14 +85,8 @@ all_rules_df, total_analyzed_orders, category_map = mine_association_rules(
     min_confidence=active_min_confidence,
     min_lift=active_min_lift,
     min_pair_count=active_min_pair_count,
-    exclude_seasonal=exclude_seasonal_flag
+    exclude_seasonal=True
 )
-
-# Jika dipilih "Hanya Menu Seasonal", saring aturan yang melibatkan menu seasonal
-if seasonal_scope == "Hanya Menu Seasonal" and not all_rules_df.empty:
-    seas_set = {s.upper() for s in config.SEASONAL_MENU_ITEMS}
-    is_seas_rule = all_rules_df["antecedent"].str.upper().isin(seas_set) | all_rules_df["consequent"].str.upper().isin(seas_set)
-    all_rules_df = all_rules_df[is_seas_rule].copy()
 
 visible_rules_df = filter_rules_by_category(
     rules_df=all_rules_df,
