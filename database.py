@@ -503,15 +503,15 @@ def get_raw_market_basket_transactions(
         SELECT
             f.id_transaksi,
             p.product_name,
-            p.product_category
+            p.product_category,
+            p.is_seasonal
         FROM warehouse.fact_sales_transaction_item f
         JOIN warehouse.dim_date d ON f.date_id = d.date_id
         JOIN warehouse.dim_product p ON f.product_id = p.product_id
         JOIN warehouse.dim_payment pay ON f.payment_id = pay.payment_id
         WHERE d.date BETWEEN :start_date AND :end_date
           AND pay.payment_method = ANY(:payment_methods)
-          AND (f.is_manual_name = false OR p.product_name IN ('TELUR (MANUAL)', 'PISANG (MANUAL)'))
-          AND p.is_seasonal = false;
+          AND (f.is_manual_name = false OR p.product_name IN ('TELUR (MANUAL)', 'PISANG (MANUAL)'));
     """)
 
     params = {

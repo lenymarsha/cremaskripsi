@@ -46,30 +46,54 @@ if filters["is_empty_state"]:
     st.info("Pilih minimal satu opsi pada filter di atas untuk menampilkan data.")
     st.stop()
 
-# Keterangan aturan perhitungan Apriori sesuai spesifikasi
-st.markdown(
-    '<div class="dashboard-notice-box">'
-    '<b>Aturan Analisis Keranjang Belanja:</b> Algoritma Apriori mengekstraksi seluruh isi struk transaksi resmi multi-item (tanpa INPUT MANUAL). '
-    'Varian suhu (Hot/Ice), telur, dan porsi telah dikonsolidasikan, serta menu musiman (seasonal) dan dead stock otomatis disaring keluar.'
-    '</div>',
-    unsafe_allow_html=True
-)
+# Kontrol Filter Cakupan Menu: Pelacakan Menu Seasonal vs Reguler & Tipe Produk
+col_seasonal, col_scope = st.columns([1.5, 1.5])
+with col_seasonal:
+    seasonal_scope = st.segmented_control(
+        "Cakupan Menu Seasonal:",
+        options=["Hanya Menu Reguler", "Semua Menu", "Hanya Menu Seasonal"],
+        default="Hanya Menu Reguler",
+        key="widget_mba_seasonal_scope",
+        help="Pilih cakupan menu: 'Hanya Menu Reguler' (default standar kasir), 'Semua Menu' (termasuk menu musiman), atau 'Hanya Menu Seasonal'."
+    )
+    if not seasonal_scope:
+        seasonal_scope = "Hanya Menu Reguler"
 
-# Pemilih Cakupan Menu Analisis (Filter Dropdown Tipe Produk)
-col_scope, _ = st.columns([1.8, 1])
 with col_scope:
     mba_scope = st.selectbox(
-        "Cakupan Menu Analisis (Filter Tipe Produk):",
+        "Cakupan Tipe Produk:",
         options=[
             "Semua Menu Aktif (Resmi + Add-on)",
             "Menu Resmi Saja (F&B Dapur & Barista)",
             "Menu Add-on Saja (Retail Olahraga)"
         ],
         index=0,
-        help="Pilih cakupan produk yang dianalisis: 'Menu Resmi Saja' untuk fokus racikan F&B kafe, 'Semua Menu Aktif' untuk menyertakan produk add-on retail olahragawan, atau 'Menu Add-on Saja' untuk fokus produk pelengkap. Menu seasonal dan dead stock otomatis disaring keluar."
+        help="Pilih cakupan produk yang dianalisis: 'Menu Resmi Saja' untuk fokus racikan F&B kafe, 'Semua Menu Aktif' untuk menyertakan produk add-on retail olahragawan, atau 'Menu Add-on Saja' untuk fokus produk pelengkap."
     )
 if not mba_scope:
     mba_scope = "Semua Menu Aktif (Resmi + Add-on)"
+
+# Keterangan aturan perhitungan Apriori dinamis sesuai cakupan
+if seasonal_scope == "Hanya Menu Reguler":
+    notice_text = (
+        '<b>Aturan Analisis Keranjang Belanja (Hanya Menu Reguler):</b> Mengekstraksi seluruh transaksi resmi multi-item (tanpa INPUT MANUAL). '
+        'Menu seasonal dan dead stock dikecualikan untuk memastikan rekomendasi bundling selalu tersedia setiap hari di dapur & bar.'
+    )
+elif seasonal_scope == "Semua Menu":
+    notice_text = (
+        '<b>Aturan Analisis Keranjang Belanja (Semua Menu):</b> Mengevaluasi seluruh transaksi multi-item termasuk varian menu musiman (seasonal) '
+        'untuk mengidentifikasi korelasi belanja silang antara produk musiman dan menu reguler.'
+    )
+else:
+    notice_text = (
+        '<b>Aturan Analisis Keranjang Belanja (Khusus Menu Seasonal):</b> Menyaring khusus aturan asosiasi yang memuat '
+        'minimal satu menu musiman (seasonal / promo event).'
+    )
+
+st.markdown(
+    f'<div class="dashboard-notice-box">{notice_text}</div>',
+    unsafe_allow_html=True
+)
 
 # Parameter resmi baku skripsi yang telah tervalidasi ilmiah:
 # Titik siku elbow support k* >= 6 transaksi (0.37%), confidence minimal 5.0%, dan lift > 1.0
@@ -89,10 +113,13 @@ if raw_mba_df.empty:
     st.warning("Tidak ada transaksi penjualan resmi pada periode dan metode pembayaran yang dipilih.")
     st.stop()
 
-# Konsolidasi varian menu sejenis (Hot/Ice, Telur/Polos, Porsi) dan saring menu dead stock
-raw_mba_df = merge_menu_variants(raw_mba_df)
+# Flag pengecualian menu seasonal
+exclude_seasonal_flag = (seasonal_scope == "Hanya Menu Reguler")
 
-# Saring produk sesuai pilihan dropdown cakupan menu
+# Konsolidasi varian menu sejenis (Hot/Ice, Telur/Polos, Porsi) dan saring menu dead stock
+raw_mba_df = merge_menu_variants(raw_mba_df, exclude_seasonal=exclude_seasonal_flag)
+
+# Saring produk sesuai pilihan dropdown cakupan tipe produk
 if mba_scope == "Menu Resmi Saja (F&B Dapur & Barista)":
     raw_mba_df = raw_mba_df[~raw_mba_df["product_name"].isin(ADD_ON_MENU_ITEMS)].copy()
 elif mba_scope == "Menu Add-on Saja (Retail Olahraga)":
@@ -103,8 +130,15 @@ all_rules_df, total_analyzed_orders, category_map = mine_association_rules(
     min_support=active_min_support,
     min_confidence=active_min_confidence,
     min_lift=active_min_lift,
-    min_pair_count=active_min_pair_count
+    min_pair_count=active_min_pair_count,
+    exclude_seasonal=exclude_seasonal_flag
 )
+
+# Jika dipilih "Hanya Menu Seasonal", saring aturan yang melibatkan menu seasonal
+if seasonal_scope == "Hanya Menu Seasonal" and not all_rules_df.empty:
+    seas_set = {s.upper() for s in config.SEASONAL_MENU_ITEMS}
+    is_seas_rule = all_rules_df["antecedent"].str.upper().isin(seas_set) | all_rules_df["consequent"].str.upper().isin(seas_set)
+    all_rules_df = all_rules_df[is_seas_rule].copy()
 
 visible_rules_df = filter_rules_by_category(
     rules_df=all_rules_df,

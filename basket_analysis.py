@@ -92,7 +92,7 @@ MBA_CATEGORY_OVERRIDE = {
 }
 
 
-def merge_menu_variants(df: pd.DataFrame) -> pd.DataFrame:
+def merge_menu_variants(df: pd.DataFrame, exclude_seasonal: bool = True) -> pd.DataFrame:
     """Menggabungkan varian menu serupa dan menyaring menu non-reguler (manual, seasonal, discontinued)."""
     if df.empty:
         return df
@@ -102,7 +102,10 @@ def merge_menu_variants(df: pd.DataFrame) -> pd.DataFrame:
         clean_names.isin(["INPUT MANUAL", "INPUT_MANUAL"])
         | df["product_name"].astype(str).str.endswith("(MANUAL)")
     )
-    is_seasonal = clean_names.isin(SEASONAL_MENU_ITEMS)
+    if exclude_seasonal:
+        is_seasonal = clean_names.isin(SEASONAL_MENU_ITEMS)
+    else:
+        is_seasonal = pd.Series(False, index=df.index)
     is_discontinued = clean_names.isin(DISCONTINUED_MENU)
 
     # Saring baris non-reguler
@@ -125,6 +128,7 @@ def mine_association_rules(
     min_lift: float = APRIORI_MIN_LIFT,
     min_pair_count: int = APRIORI_MIN_PAIR_COUNT,
     transactions_df: pd.DataFrame = None,
+    exclude_seasonal: bool = True,
     **kwargs
 ):
     """
@@ -136,7 +140,7 @@ def mine_association_rules(
     if raw_df is None or raw_df.empty:
         return pd.DataFrame(), 0, {}
 
-    clean_df = merge_menu_variants(raw_df)
+    clean_df = merge_menu_variants(raw_df, exclude_seasonal=exclude_seasonal)
     if clean_df.empty:
         return pd.DataFrame(), 0, {}
 
