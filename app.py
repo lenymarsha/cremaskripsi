@@ -1,13 +1,14 @@
 # app.py
 # Konfigurasi aplikasi dan navigasi Sales Intelligence Dashboard Crema Coffee Gandaria.
+# Pendekatan Clean Business Intelligence (Anti-AI-Slop UI/UX).
 
 from pathlib import Path
 import streamlit as st
-from ui import inject_custom_css
+from ui import inject_custom_css, render_sidebar_theme_toggle
 
 # Konfigurasi halaman Streamlit
 st.set_page_config(
-    page_title="Sales Intelligence Dashboard | Crema Coffee Gandaria",
+    page_title="Crema Coffee Sales Intelligence",
     page_icon="☕",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -26,29 +27,29 @@ if logo_path.exists():
         size="large"
     )
 
-# Definisi navigasi empat halaman utama
+# Definisi navigasi empat halaman utama (Nama ringkas & tidak terpotong di lebar 1366px)
 overview_page = st.Page(
     "pages/overview.py",
-    title="Overview",
+    title="Ringkasan",
     icon=":material/dashboard:",
     default=True
 )
 
 menu_performance_page = st.Page(
     "pages/menu_performance.py",
-    title="Menu Engineering Matrix (MEM)",
+    title="Performa Menu",
     icon=":material/restaurant_menu:"
 )
 
 market_basket_page = st.Page(
     "pages/market_basket_analysis.py",
-    title="Market Basket Analysis (MBA)",
+    title="Menu Sering Dibeli Bareng",
     icon=":material/shopping_basket:"
 )
 
 data_management_page = st.Page(
     "pages/data_management.py",
-    title="Data Management",
+    title="Data",
     icon=":material/database:"
 )
 
@@ -59,5 +60,7 @@ nav = st.navigation([
     data_management_page
 ])
 
-nav.run()
+with st.sidebar:
+    render_sidebar_theme_toggle()
 
+nav.run()
