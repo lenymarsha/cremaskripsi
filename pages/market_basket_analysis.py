@@ -49,32 +49,18 @@ if filters["is_empty_state"]:
     st.info("Pilih minimal satu opsi pada filter di atas untuk menampilkan data.")
     st.stop()
 
-# Kontrol Filter Cakupan Menu: Pelacakan Menu Seasonal vs Reguler & Tipe Produk
-col_seasonal, col_scope = st.columns([1.5, 1.5])
+# Kontrol Filter Cakupan Menu: Pelacakan Menu Seasonal vs Reguler
+col_seasonal, _ = st.columns([2.5, 1.5])
 with col_seasonal:
     seasonal_scope = st.segmented_control(
-        "Cakupan Menu Seasonal:",
+        "Cakupan Menu:",
         options=["Hanya Menu Reguler", "Semua Menu", "Hanya Menu Seasonal"],
         default="Hanya Menu Reguler",
         key="widget_mba_seasonal_scope",
-        help="Pilih cakupan menu: 'Hanya Menu Reguler' (default standar kasir), 'Semua Menu' (termasuk menu musiman), atau 'Hanya Menu Seasonal'."
+        help="Pilih cakupan menu: 'Hanya Menu Reguler' (standar operasional kedai), 'Semua Menu' (termasuk menu musiman), atau 'Hanya Menu Seasonal'."
     )
     if not seasonal_scope:
         seasonal_scope = "Hanya Menu Reguler"
-
-with col_scope:
-    mba_scope = st.selectbox(
-        "Cakupan Tipe Produk:",
-        options=[
-            "Semua Menu Aktif (Resmi + Add-on)",
-            "Menu Resmi Saja (F&B Dapur & Barista)",
-            "Menu Add-on Saja (Retail Olahraga)"
-        ],
-        index=0,
-        help="Pilih cakupan produk yang dianalisis: 'Menu Resmi Saja' untuk fokus racikan F&B kafe, 'Semua Menu Aktif' untuk menyertakan produk add-on retail olahragawan, atau 'Menu Add-on Saja' untuk fokus produk pelengkap."
-    )
-if not mba_scope:
-    mba_scope = "Semua Menu Aktif (Resmi + Add-on)"
 
 # Keterangan aturan perhitungan Apriori dinamis sesuai cakupan
 if seasonal_scope == "Hanya Menu Reguler":
@@ -121,12 +107,6 @@ exclude_seasonal_flag = (seasonal_scope == "Hanya Menu Reguler")
 
 # Konsolidasi varian menu sejenis (Hot/Ice, Telur/Polos, Porsi) dan saring menu dead stock
 raw_mba_df = merge_menu_variants(raw_mba_df, exclude_seasonal=exclude_seasonal_flag)
-
-# Saring produk sesuai pilihan dropdown cakupan tipe produk
-if mba_scope == "Menu Resmi Saja (F&B Dapur & Barista)":
-    raw_mba_df = raw_mba_df[~raw_mba_df["product_name"].isin(ADD_ON_MENU_ITEMS)].copy()
-elif mba_scope == "Menu Add-on Saja (Retail Olahraga)":
-    raw_mba_df = raw_mba_df[raw_mba_df["product_name"].isin(ADD_ON_MENU_ITEMS)].copy()
 
 all_rules_df, total_analyzed_orders, category_map = mine_association_rules(
     raw_df=raw_mba_df,
