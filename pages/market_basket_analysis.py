@@ -1,15 +1,11 @@
 # Halaman Market Basket Analysis: Penambangan asosiasi Apriori dan rekomendasi bundling.
 # Pendekatan "Business User Friendly Dashboard" dengan Design System "Espresso & Crema".
 
-import importlib
 import pandas as pd
 import streamlit as st
 
 import config
-importlib.reload(config)
-
 import basket_analysis
-importlib.reload(basket_analysis)
 
 from basket_analysis import (
     mine_association_rules,

@@ -64,7 +64,10 @@ def render_filter_bar(page_name: str) -> Dict[str, Any]:
     min_date, max_date = get_date_bounds()
     all_categories, all_payments = get_filter_options()
 
-    page_slug = re.sub(r'[^a-zA-Z0-9_]', '_', page_name.lower())
+    if page_name.lower() in ["overview", "ringkasan"]:
+        page_slug = "overview"
+    else:
+        page_slug = re.sub(r'[^a-zA-Z0-9_]', '_', page_name.lower())
 
     # Ambil nilai saat ini
     cur_start = st.session_state["filter_start_date"]
