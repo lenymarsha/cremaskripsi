@@ -1,69 +1,61 @@
-"""
-etl_pipeline.database
-=====================
-Modul manajemen koneksi basis data dan eksekusi DDL.
-Mengimplementasikan class DatabaseManager berbasis OOP.
-"""
-
 import logging
 from pathlib import Path
-from typing import Optional
 from sqlalchemy import create_engine, text
-from sqlalchemy.engine import Engine
-from etl_pipeline.config import DBConfig
+from etl_pipeline.config import DATABASE_URL, DDL_FILE, DB_NAME
 
 logger = logging.getLogger(__name__)
 
 
-class DatabaseManager:
-    """Mengelola koneksi database PostgreSQL, eksekusi DDL, dan transaksi."""
+def get_db_engine(connection_url=DATABASE_URL):
+    # Membuat koneksi ke PostgreSQL
+    return create_engine(connection_url)
 
-    def __init__(self, config: Optional[DBConfig] = None):
-        self.config = config or DBConfig()
-        self._engine: Optional[Engine] = None
+
+def test_connection(engine=None, db_name=DB_NAME):
+    if engine is None:
+        engine = get_db_engine()
+
+    try:
+        with engine.connect() as conn:
+            hasil = conn.execute(text("SELECT 1")).scalar()
+            if hasil == 1:
+                logger.info(f"Koneksi ke database '{db_name}' berhasil.")
+                return True
+            return False
+    except Exception as e:
+        logger.error(f"Gagal terhubung ke database '{db_name}': {e}")
+        raise
+
+
+def init_database_schema(engine, ddl_path=DDL_FILE):
+    ddl_file = Path(ddl_path)
+    if not ddl_file.exists():
+        raise FileNotFoundError(f"File DDL tidak ditemukan di: {ddl_file}")
+
+    with open(ddl_file, "r", encoding="utf-8") as file:
+        sql_content = file.read()
+
+    with engine.begin() as conn:
+        perintah_sql = [s.strip() for s in sql_content.split(";") if s.strip()]
+        for stmt in perintah_sql:
+            conn.execute(text(stmt))
+
+    logger.info("Skema tabel database berhasil disiapkan.")
+
+
+class DatabaseManager:
+    def __init__(self, config=None):
+        self.config = config
+        self._engine = None
 
     @property
-    def engine(self) -> Engine:
-        """Lazy initialization untuk SQLAlchemy Engine."""
+    def engine(self):
         if self._engine is None:
-            self._engine = create_engine(
-                self.config.connection_url,
-                pool_pre_ping=True,
-                echo=False
-            )
-            logger.info("SQLAlchemy Engine berhasil diinisialisasi.")
+            self._engine = get_db_engine()
         return self._engine
 
-    def test_connection(self) -> bool:
-        """Memverifikasi status koneksi ke database PostgreSQL."""
-        try:
-            with self.engine.connect() as conn:
-                result = conn.execute(text("SELECT 1")).scalar()
-                if result == 1:
-                    logger.info(f"Koneksi ke database '{self.config.name}' berhasil.")
-                    return True
-                return False
-        except Exception as e:
-            logger.error(f"Gagal terhubung ke database '{self.config.name}': {e}")
-            raise
+    def test_connection(self):
+        return test_connection(self.engine)
 
-    def init_database_schema(self, ddl_file_path: Path) -> None:
-        """
-        Mengeksekusi skrip SQL DDL untuk memastikan seluruh schema, tabel dimensi,
-        tabel fakta, dan indeks relasional telah terbentuk di PostgreSQL.
-        """
-        if not ddl_file_path.exists():
-            raise FileNotFoundError(f"Berkas DDL tidak ditemukan di: {ddl_file_path}")
-
-        logger.info(f"Mengeksekusi skrip DDL dari: {ddl_file_path}")
-        with open(ddl_file_path, "r", encoding="utf-8") as f:
-            sql_script = f.read()
-
-        # Eksekusi blok DDL dalam transaksi
-        with self.engine.begin() as conn:
-            # Pisahkan perintah berdasarkan titik koma
-            statements = [s.strip() for s in sql_script.split(";") if s.strip()]
-            for stmt in statements:
-                conn.execute(text(stmt))
-
-        logger.info("Inisialisasi skema DDL selesai dan seluruh tabel siap.")
+    def init_database_schema(self, ddl_file_path):
+        return init_database_schema(self.engine, ddl_file_path)

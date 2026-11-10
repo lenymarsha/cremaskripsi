@@ -1,10 +1,11 @@
 [client]
-showSidebarNavigation = false
+showSidebarNavigation = true
+toolbarMode = "viewer"
 
 [theme]
 base = "light"
-primaryColor = "#1B52A4"
-backgroundColor = "#EBF2FA"
-secondaryBackgroundColor = "#0F254B"
+primaryColor = "#D97706"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#0F172A"
 textColor = "#0F172A"
 font = "sans serif"

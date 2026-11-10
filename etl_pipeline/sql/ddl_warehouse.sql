@@ -80,11 +80,11 @@ CREATE TABLE warehouse.dim_date (
 );
 
 -- Dimensi Waktu (dim_time)
--- Mewakili siklus 24 jam operasional cafe & pembagian sesi kerja
+-- Mewakili 24 jam kalender (time_id 1 s/d 24, hour 0 s/d 23)
 CREATE TABLE warehouse.dim_time (
-    time_id INT PRIMARY KEY,                   -- Jam 0 s/d 23
-    hour INT NOT NULL,                         -- Jam operasional (0 s/d 23)
-    time_of_day VARCHAR(50) NOT NULL           -- Sesi: Pagi (04-10), Siang (11-14), Sore (15-17), Malam (18-03)
+    time_id INT PRIMARY KEY,                   -- Surrogate Key (1 s/d 24)
+    hour INT NOT NULL,                         -- Jam kalender (0 s/d 23)
+    time_of_day VARCHAR(50) NOT NULL           -- Sesi: Pagi (08-11), Siang (12-14), Sore (15-17), Malam (18-22), Dini Hari (23-07)
 );
 
 -- Dimensi Produk (dim_product)
@@ -96,7 +96,9 @@ CREATE TABLE warehouse.dim_product (
     catalog_price NUMERIC(15,2) NOT NULL,      -- Harga patokan resmi di buku menu
     hpp_estimate NUMERIC(15,2) NOT NULL,       -- Estimasi biaya modal bahan per porsi
     unit_margin NUMERIC(15,2) NOT NULL,        -- Margin keuntungan per porsi (catalog_price - hpp_estimate)
-    is_manual_entry BOOLEAN NOT NULL           -- True jika barang input manual kasir (non-menu)
+    is_manual_entry BOOLEAN NOT NULL,          -- True jika barang input manual kasir (non-menu)
+    is_seasonal BOOLEAN NOT NULL DEFAULT FALSE, -- True jika menu bersifat musiman / promo / seasonal
+    menu_type VARCHAR(50) DEFAULT 'Menu Resmi (F&B)' -- Klasifikasi: Menu Resmi (F&B), Menu Add-on / Retail, Menu Seasonal, Input Manual Kasir
 );
 
 -- Dimensi Pembayaran (dim_payment)
@@ -129,7 +131,23 @@ CREATE TABLE warehouse.fact_sales_transaction_item (
     gross_profit NUMERIC(15,2) NOT NULL,       -- Alias nama resmi skripsi Bab 2 & Lampiran
     is_manual_entry BOOLEAN NOT NULL,          -- Kompatibilitas modul dashboard
     is_manual_name BOOLEAN NOT NULL,           -- Penanda menu manual kasir (1.650 baris di skripsi)
-    is_manual_price BOOLEAN NOT NULL           -- Penanda harga satuan rekonsiliasi (648 baris di skripsi)
+    is_manual_price BOOLEAN NOT NULL,          -- Penanda harga satuan rekonsiliasi (648 baris di skripsi)
+    line_no INT NOT NULL DEFAULT 1             -- Penanda nomor baris per item pada struk (anti-duplikasi)
+);
+
+-- Tabel Log Unggahan Berkas POS YouTap
+CREATE TABLE IF NOT EXISTS warehouse.upload_log (
+    upload_id SERIAL PRIMARY KEY,
+    file_name VARCHAR(255) NOT NULL,
+    file_size_bytes BIGINT NOT NULL,
+    file_hash VARCHAR(64) NOT NULL,
+    row_count INT NOT NULL,
+    new_rows_count INT NOT NULL,
+    duplicate_rows_count INT NOT NULL,
+    manual_entry_count INT NOT NULL,
+    manual_price_count INT NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'SUCCESS',
+    upload_time TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
 -- View kesesuaian nama tabel dengan naskah skripsi Bab 2 (fact_sales)
@@ -144,3 +162,4 @@ CREATE INDEX idx_fact_time_id ON warehouse.fact_sales_transaction_item(time_id);
 CREATE INDEX idx_fact_product_id ON warehouse.fact_sales_transaction_item(product_id);
 CREATE INDEX idx_fact_payment_id ON warehouse.fact_sales_transaction_item(payment_id);
 CREATE INDEX idx_fact_id_transaksi ON warehouse.fact_sales_transaction_item(id_transaksi);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_fact_sales_trans_item_line ON warehouse.fact_sales_transaction_item(id_transaksi, product_id, line_no);

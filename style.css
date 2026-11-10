@@ -1,0 +1,1400 @@
+/* style.css */
+/* Design System "Modern Blue Soft Surface UI" untuk Crema Coffee Sales Intelligence */
+/* Tactile soft surfaces, high-contrast typography, royal cobalt blue branding, pillowy elevation & rim highlights */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0');
+
+/* ----------------- DESIGN TOKENS (LIGHT & DARK SOFT SURFACE) ----------------- */
+:root {
+    /* Base Font */
+    --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+    /* Light Theme (Modern Blue Soft Surface) */
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-2: #F1F5F9;
+    --surface-sunken: #E2E8F0;
+    --border: #E2E8F0;
+    --border-subtle: rgba(226, 232, 240, 0.85);
+    --text: #0F172A;
+    --text-muted: #475569;
+    
+    --brand: #2563EB;
+    --brand-hover: #1D4ED8;
+    --on-brand: #FFFFFF;
+    --brand-soft: #EFF6FF;
+    
+    --accent-2: #0284C7;
+    --accent-2-soft: #E0F2FE;
+    --focus-ring: #2563EB;
+    
+    --sidebar-bg: #0F172A;
+    --sidebar-text: #F8FAFC;
+    --sidebar-muted: #94A3B8;
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+    --sidebar-hover: rgba(255, 255, 255, 0.06);
+    --sidebar-active-bg: #2563EB;
+    --sidebar-active-text: #FFFFFF;
+    
+    --hero-bg: linear-gradient(135deg, #1D4ED8 0%, #2563EB 50%, #3B82F6 100%);
+    --hero-text: #FFFFFF;
+    --hero-num: #FFFFFF;
+    
+    /* Tactile Soft Surface Shadows & Inset Highlights */
+    --shadow-card: 0 10px 25px -5px rgba(37, 99, 235, 0.06), 0 4px 6px -2px rgba(15, 23, 42, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --shadow-card-hover: 0 14px 30px -4px rgba(37, 99, 235, 0.12), 0 6px 12px -2px rgba(15, 23, 42, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --shadow-sunken: inset 1px 2px 4px rgba(15, 23, 42, 0.05), inset -1px -1px 2px rgba(255, 255, 255, 0.85);
+    --shadow-hero: 0 14px 28px -6px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+    --success-fg: #166534;
+    --success-bg: #DCFCE7;
+    --warning-fg: #854D0E;
+    --warning-bg: #FEF3C7;
+    --danger-fg: #991B1B;
+    --danger-bg: #FEE2E2;
+    --info-fg: #1E40AF;
+    --info-bg: #DBEAFE;
+
+    /* Spacing & Radii (Pillowy Modern Curvature) */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --radius-xl: 22px;
+}
+
+/* Dark Theme Overrides (Midnight Slate & Electric Blue) */
+:root:has([data-theme="dark"]),
+.theme-dark,
+[data-theme="dark"] {
+    --bg: #0B1120;
+    --surface: #131C31;
+    --surface-2: #1E293B;
+    --surface-sunken: #0F172A;
+    --border: #1E293B;
+    --border-subtle: rgba(30, 41, 59, 0.85);
+    --text: #F8FAFC;
+    --text-muted: #94A3B8;
+    
+    --brand: #3B82F6;
+    --brand-hover: #60A5FA;
+    --on-brand: #0F172A;
+    --brand-soft: rgba(59, 130, 246, 0.16);
+    
+    --accent-2: #38BDF8;
+    --accent-2-soft: rgba(56, 189, 248, 0.16);
+    --focus-ring: #3B82F6;
+    
+    --sidebar-bg: #0B1120;
+    --sidebar-text: #F8FAFC;
+    --sidebar-muted: #94A3B8;
+    --sidebar-border: #1E293B;
+    --sidebar-hover: rgba(255, 255, 255, 0.05);
+    --sidebar-active-bg: #2563EB;
+    --sidebar-active-text: #FFFFFF;
+    
+    --hero-bg: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%);
+    --hero-text: #FFFFFF;
+    --hero-num: #FFFFFF;
+    
+    --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(59, 130, 246, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --shadow-card-hover: 0 14px 30px -4px rgba(0, 0, 0, 0.6), 0 0 12px rgba(59, 130, 246, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --shadow-sunken: inset 1px 2px 4px rgba(0, 0, 0, 0.6);
+    --shadow-hero: 0 14px 28px -6px rgba(0, 0, 0, 0.7), 0 0 22px rgba(37, 99, 235, 0.3), inset 0 1px 0 rgba(96, 165, 250, 0.4);
+
+    --success-fg: #86EFAC;
+    --success-bg: rgba(74, 222, 128, 0.14);
+    --warning-fg: #FDE047;
+    --warning-bg: rgba(250, 204, 21, 0.14);
+    --danger-fg: #FCA5A5;
+    --danger-bg: rgba(248, 113, 113, 0.14);
+    --info-fg: #7DD3FC;
+    --info-bg: rgba(56, 189, 248, 0.14);
+}
+
+/* Material Symbols Icon Protection */
+[data-testid="stIconMaterial"],
+.material-symbols-rounded,
+.material-symbols-outlined {
+    font-family: 'Material Symbols Rounded', 'Material Symbols Outlined' !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    font-size: 20px !important;
+    line-height: 1 !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    display: inline-block !important;
+    white-space: nowrap !important;
+    word-wrap: normal !important;
+    direction: ltr !important;
+    -webkit-font-smoothing: antialiased !important;
+}
+
+/* ----------------- GLOBAL STYLES ----------------- */
+html, body, .stApp {
+    font-family: var(--font-body) !important;
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    overflow-x: clip !important;
+}
+
+p, label, button, input, select, textarea, .stMarkdown, .stText,
+span:not([data-testid="stIconMaterial"]):not([class*="material-symbols"]) {
+    font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+}
+
+header[data-testid="stHeader"] {
+    background-color: transparent !important;
+    height: 54px !important;
+    min-height: 54px !important;
+    padding: 8px 24px !important;
+    overflow: visible !important;
+    z-index: 99999 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.block-container,
+[data-testid="stMainBlockContainer"] {
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    max-width: 1440px !important;
+    margin: 0 auto !important;
+}
+
+div[data-testid="stElementContainer"]:has(style),
+div[data-testid="stElementContainer"]:has(> .stMarkdown:empty),
+div[data-testid="stElementContainer"]:empty {
+    display: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 0 !important;
+}
+
+/* ----------------- SIDEBAR (DEEP SLATE NAVY SOFT SURFACE) ----------------- */
+[data-testid="stSidebar"] {
+    background-color: var(--sidebar-bg) !important;
+    border-right: 1px solid var(--sidebar-border) !important;
+    color: var(--sidebar-text) !important;
+}
+
+[data-testid="stSidebar"]:not([aria-expanded="false"]) {
+    width: 295px !important;
+    min-width: 295px !important;
+}
+
+[data-testid="stSidebar"]:not([aria-expanded="false"]) [data-testid="stSidebarContent"] {
+    padding: 0 16px 24px 16px !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background-color: var(--sidebar-bg) !important;
+}
+
+/* ----------------- LOGO CREMA COFFEE (SPACIOUS & PROMINENT) ----------------- */
+/* Memastikan logo Crema Coffee di sidebar tampil besar, lega, berwibawa, dan tidak kekecilan */
+[data-testid="stLogo"] {
+    padding: 16px 14px 18px 14px !important;
+    height: auto !important;
+    min-height: 72px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    border-bottom: 1px solid var(--sidebar-border) !important;
+    margin-bottom: 8px !important;
+}
+
+[data-testid="stLogo"] img {
+    height: 58px !important;
+    max-height: 58px !important;
+    width: auto !important;
+    min-width: 215px !important;
+    object-fit: contain !important;
+    filter: drop-shadow(0 4px 14px rgba(37, 99, 235, 0.35)) !important;
+}
+
+/* Sidebar Navigation Items */
+[data-testid="stSidebarNav"] {
+    padding-top: 4px !important;
+}
+
+[data-testid="stSidebarNavItems"] {
+    gap: 6px !important;
+}
+
+[data-testid="stSidebarNavLink"] {
+    height: 44px !important;
+    border-radius: var(--radius-md) !important;
+    padding: 0 14px !important;
+    color: var(--sidebar-muted) !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), color 160ms ease, transform 120ms ease !important;
+}
+
+[data-testid="stSidebarNavLink"]:hover {
+    background-color: var(--sidebar-hover) !important;
+    color: var(--sidebar-text) !important;
+    transform: translateX(2px);
+}
+
+[data-testid="stSidebarNavLink"][aria-current="page"] {
+    background-color: var(--sidebar-active-bg) !important;
+    color: var(--sidebar-active-text) !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+}
+
+[data-testid="stSidebarNavLink"] [data-testid="stIconMaterial"] {
+    color: inherit !important;
+    font-size: 20px !important;
+    margin-right: 12px !important;
+}
+
+/* Sidebar Filter Box */
+.sidebar-filter-box {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--sidebar-border);
+}
+
+.sidebar-filter-title {
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--sidebar-text);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+}
+
+/* ----------------- SIDEBAR FILTER CONTROLS (CLEAN DARK SOFT SURFACE) ----------------- */
+/* Sidebar Labels (Mode Periode, Preset Cepat, Rentang Tanggal, Kategori Menu, etc.) */
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+    font-family: var(--font-body) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #94A3B8 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    margin-bottom: 5px !important;
+}
+
+/* Tombol Reset 'Atur Ulang' di Sidebar */
+[data-testid="stSidebar"] .stButton > button,
+[data-testid="stSidebar"] button[kind="secondary"] {
+    height: 32px !important;
+    border-radius: 8px !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #F1F5F9 !important;
+    padding: 0 10px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+    transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+[data-testid="stSidebar"] .stButton > button:hover,
+[data-testid="stSidebar"] button[kind="secondary"]:hover {
+    background-color: rgba(239, 68, 68, 0.16) !important;
+    border-color: rgba(239, 68, 68, 0.45) !important;
+    color: #FCA5A5 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(239, 68, 68, 0.25) !important;
+}
+
+/* Mode Periode (Segmented Control di Sidebar) */
+[data-testid="stSidebar"] [data-testid="stSegmentedControl"] {
+    background-color: rgba(15, 23, 42, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 10px !important;
+    padding: 3px !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stSegmentedControl"] button {
+    height: 32px !important;
+    border-radius: 7px !important;
+    font-size: 11.5px !important;
+    font-weight: 500 !important;
+    background-color: transparent !important;
+    color: #94A3B8 !important;
+    border: none !important;
+    transition: all 160ms ease !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stSegmentedControl"] button:hover {
+    color: #F8FAFC !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stSegmentedControl"] button[aria-selected="true"] {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Preset Cepat (Pills di Sidebar) */
+[data-testid="stSidebar"] [data-testid="stPills"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stPills"] button {
+    height: 28px !important;
+    border-radius: 7px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    color: #CBD5E1 !important;
+    padding: 0 8px !important;
+    transition: all 150ms ease !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stPills"] button:hover {
+    background-color: rgba(37, 99, 235, 0.2) !important;
+    border-color: rgba(59, 130, 246, 0.4) !important;
+    color: #FFFFFF !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stPills"] button[aria-selected="true"] {
+    background-color: #2563EB !important;
+    border-color: #3B82F6 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45) !important;
+}
+
+/* Rentang Tanggal (Date Input di Sidebar) */
+[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"] {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 8px !important;
+    color: #F8FAFC !important;
+    transition: all 160ms ease !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stDateInput"] input {
+    color: #F8FAFC !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"]:focus-within {
+    border-color: #3B82F6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3) !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stDateInput"] svg {
+    color: #94A3B8 !important;
+    fill: #94A3B8 !important;
+}
+
+/* MultiSelects (Kategori Menu & Metode Pembayaran di Sidebar) */
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 8px !important;
+    min-height: 38px !important;
+    transition: all 160ms ease !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="select"] > div:focus-within {
+    border-color: #3B82F6 !important;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Chip / Tag Menu di dalam MultiSelect */
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] {
+    background-color: rgba(37, 99, 235, 0.25) !important;
+    border: 1px solid rgba(59, 130, 246, 0.45) !important;
+    border-radius: 6px !important;
+    height: 24px !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] span {
+    color: #BFDBFE !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] [data-baseweb="tag"] svg {
+    fill: #BFDBFE !important;
+    color: #BFDBFE !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stMultiSelect"] input::placeholder {
+    color: #64748B !important;
+    font-size: 11.5px !important;
+}
+
+/* ----------------- CREATIVE THEME SWITCHER (SOFT SURFACE) ----------------- */
+.theme-toggle-box {
+    margin-top: 8px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--sidebar-border);
+    border-radius: var(--radius-md);
+}
+
+.theme-toggle-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--sidebar-text);
+    margin-bottom: 8px;
+}
+
+.theme-status-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    margin-top: 8px;
+    line-height: 1.3;
+}
+
+.theme-status-light {
+    background: rgba(245, 158, 11, 0.12);
+    color: #FBBF24;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.theme-status-dark {
+    background: rgba(59, 130, 246, 0.15);
+    color: #93C5FD;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.theme-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.theme-dot-light {
+    background-color: #F59E0B;
+    box-shadow: 0 0 6px #F59E0B;
+}
+
+.theme-dot-dark {
+    background-color: #3B82F6;
+    box-shadow: 0 0 6px #3B82F6;
+}
+
+/* ----------------- EXECUTIVE PAGE HEADER ----------------- */
+.dashboard-header-clean {
+    margin-bottom: 24px;
+}
+
+.dashboard-header-topline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.dashboard-breadcrumb {
+    color: var(--brand);
+    font-weight: 700;
+}
+
+.breadcrumb-slash {
+    color: var(--border);
+}
+
+.dashboard-subsystem {
+    color: var(--text-muted);
+}
+
+.dashboard-title {
+    font-family: var(--font-display) !important;
+    font-weight: 800 !important;
+    font-size: clamp(24px, 1.25rem + 1vw, 34px) !important;
+    color: var(--text) !important;
+    margin: 0 0 4px 0 !important;
+    line-height: 1.25 !important;
+    letter-spacing: -0.03em !important;
+}
+
+.dashboard-subtitle {
+    font-size: 14px !important;
+    color: var(--text-muted) !important;
+    margin: 0 0 12px 0 !important;
+    line-height: 1.5 !important;
+}
+
+.header-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.header-chip {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    box-shadow: var(--shadow-sunken);
+}
+
+/* Section Titles */
+.section-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 28px 0 12px 0;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+/* ----------------- SOFT SURFACE CARDS & CONTAINERS ----------------- */
+div[data-testid="stVerticalBlockBorderWrapper"],
+div[data-testid="stLayoutWrapper"] > div[data-testid="stVerticalBlock"] {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    box-shadow: var(--shadow-card-hover);
+    border-color: rgba(37, 99, 235, 0.3);
+}
+
+/* ----------------- KPI CARDS (SOFT SURFACE HIERARCHY & UNIFORM GRID) ----------------- */
+div[data-testid="stHorizontalBlock"]:has(.kpi-card) {
+    align-items: stretch !important;
+    gap: 12px !important;
+}
+
+div[data-testid="stHorizontalBlock"]:has(.kpi-card) > div[data-testid="stColumn"] {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+}
+
+.kpi-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    flex: 1 1 100% !important;
+    height: 100% !important;
+    min-height: 134px !important;
+    box-sizing: border-box !important;
+    box-shadow: var(--shadow-card);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+/* Responsive KPI grid for half-screen & tablets */
+@media (max-width: 1100px) {
+    div[data-testid="stHorizontalBlock"]:has(.kpi-card) {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 12px !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(.kpi-card) > div[data-testid="stColumn"]:first-child {
+        min-width: 100% !important;
+        width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(.kpi-card) > div[data-testid="stColumn"]:not(:first-child) {
+        min-width: calc(50% - 8px) !important;
+        width: calc(50% - 8px) !important;
+        flex: 1 1 calc(50% - 8px) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    div[data-testid="stHorizontalBlock"]:has(.kpi-card) > div[data-testid="stColumn"] {
+        min-width: 100% !important;
+        width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+}
+
+/* Hero KPI: Total Revenue (Cobalt Royal Blue Soft Gradient) */
+.kpi-card-hero {
+    background: var(--hero-bg) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+    box-shadow: var(--shadow-hero) !important;
+}
+
+.kpi-card-hero:hover {
+    box-shadow: 0 18px 36px -6px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+
+.kpi-card-hero .kpi-title {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 600 !important;
+}
+
+.kpi-card-hero .kpi-value {
+    color: #FFFFFF !important;
+    font-family: var(--font-display);
+    font-size: clamp(15px, 1.1vw + 1px, 21px) !important;
+    font-weight: 800 !important;
+}
+
+.kpi-card-hero .kpi-info-icon {
+    color: #FFFFFF !important;
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.kpi-card-hero .kpi-delta-label,
+.kpi-card-hero .kpi-delta-label-standalone {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.kpi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 20px;
+    margin-bottom: 4px;
+    gap: 4px;
+}
+
+.kpi-title {
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    color: var(--text-muted) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    letter-spacing: -0.01em !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+}
+
+.kpi-info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    font-size: 10px;
+    border-radius: 50%;
+    color: var(--text-muted);
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    cursor: help;
+    flex-shrink: 0;
+}
+
+.kpi-value {
+    font-family: var(--font-display) !important;
+    font-weight: 800 !important;
+    font-size: clamp(15px, 1.1vw + 1px, 21px) !important;
+    color: var(--text) !important;
+    margin: 2px 0 8px 0 !important;
+    letter-spacing: -0.03em !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    line-height: 1.2 !important;
+}
+
+.kpi-delta-row {
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    font-size: 10.5px !important;
+    margin-top: auto !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.kpi-delta-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 2.5px !important;
+    padding: 2px 5.5px !important;
+    border-radius: 5px !important;
+    font-weight: 700 !important;
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+}
+
+.kpi-delta-arrow {
+    font-weight: 800;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.kpi-delta-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Delta Positive / Success (Peningkatan - Hijau Segar) */
+.delta-positive,
+.delta-success {
+    background-color: #DCFCE7 !important;
+    color: #15803D !important;
+    border: 1px solid rgba(22, 163, 74, 0.3) !important;
+    box-shadow: 0 1px 2px rgba(22, 163, 74, 0.08);
+}
+
+/* Delta Negative / Danger (Penurunan - Merah Jelas) */
+.delta-negative,
+.delta-danger {
+    background-color: #FEE2E2 !important;
+    color: #DC2626 !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    box-shadow: 0 1px 2px rgba(239, 68, 68, 0.08);
+}
+
+/* Delta Neutral (Datar - Abu-abu Lembut) */
+.delta-neutral {
+    background-color: var(--surface-2) !important;
+    color: var(--text-muted) !important;
+    border: 1px solid var(--border) !important;
+}
+
+/* Hero Card Badge Overrides: Kontras Tinggi pada Kartu Biru Royal */
+.kpi-card-hero .delta-positive,
+.kpi-card-hero .delta-success {
+    background-color: #DCFCE7 !important;
+    color: #14532D !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15), 0 0 10px rgba(220, 252, 231, 0.35) !important;
+}
+
+.kpi-card-hero .delta-negative,
+.kpi-card-hero .delta-danger {
+    background-color: #FEE2E2 !important;
+    color: #991B1B !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15), 0 0 10px rgba(254, 226, 226, 0.35) !important;
+}
+
+.kpi-card-hero .delta-neutral {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+.kpi-card-hero .kpi-delta-label,
+.kpi-card-hero .kpi-delta-label-standalone {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-weight: 500;
+}
+
+.kpi-delta-label,
+.kpi-delta-label-standalone {
+    color: var(--text-muted) !important;
+    font-size: 10.5px !important;
+    font-weight: 500 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    flex-shrink: 1 !important;
+}
+
+/* Dark Mode Overrides for KPI Delta Badges */
+[data-theme="dark"] .kpi-card:not(.kpi-card-hero) .delta-positive,
+[data-theme="dark"] .kpi-card:not(.kpi-card-hero) .delta-success,
+.theme-dark .kpi-card:not(.kpi-card-hero) .delta-positive,
+.theme-dark .kpi-card:not(.kpi-card-hero) .delta-success {
+    background-color: rgba(34, 197, 94, 0.2) !important;
+    color: #4ADE80 !important;
+    border: 1px solid rgba(74, 222, 128, 0.35) !important;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.18);
+}
+
+[data-theme="dark"] .kpi-card:not(.kpi-card-hero) .delta-negative,
+[data-theme="dark"] .kpi-card:not(.kpi-card-hero) .delta-danger,
+.theme-dark .kpi-card:not(.kpi-card-hero) .delta-negative,
+.theme-dark .kpi-card:not(.kpi-card-hero) .delta-danger {
+    background-color: rgba(239, 68, 68, 0.2) !important;
+    color: #F87171 !important;
+    border: 1px solid rgba(248, 113, 113, 0.35) !important;
+    box-shadow: 0 0 8px rgba(248, 113, 113, 0.18);
+}
+
+[data-theme="dark"] .kpi-card:not(.kpi-card-hero) .delta-neutral,
+.theme-dark .kpi-card:not(.kpi-card-hero) .delta-neutral {
+    background-color: rgba(148, 163, 184, 0.15) !important;
+    color: #94A3B8 !important;
+    border: 1px solid rgba(148, 163, 184, 0.25) !important;
+}
+
+[data-theme="dark"] .kpi-card-hero .delta-positive,
+[data-theme="dark"] .kpi-card-hero .delta-success,
+.theme-dark .kpi-card-hero .delta-positive,
+.theme-dark .kpi-card-hero .delta-success {
+    background-color: rgba(34, 197, 94, 0.25) !important;
+    color: #86EFAC !important;
+    border: 1px solid rgba(134, 239, 172, 0.45) !important;
+    box-shadow: 0 0 12px rgba(74, 222, 128, 0.25) !important;
+}
+
+[data-theme="dark"] .kpi-card-hero .delta-negative,
+[data-theme="dark"] .kpi-card-hero .delta-danger,
+.theme-dark .kpi-card-hero .delta-negative,
+.theme-dark .kpi-card-hero .delta-danger {
+    background-color: rgba(239, 68, 68, 0.25) !important;
+    color: #FCA5A5 !important;
+    border: 1px solid rgba(252, 165, 165, 0.45) !important;
+    box-shadow: 0 0 12px rgba(248, 113, 113, 0.25) !important;
+}
+
+/* ----------------- DATA MANAGEMENT METRICS ----------------- */
+[data-testid="stMetricValue"] {
+    font-family: var(--font-body) !important;
+    font-weight: 800 !important;
+    font-size: clamp(18px, 0.9rem + 0.6vw, 24px) !important;
+    color: var(--text) !important;
+    white-space: nowrap !important;
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: var(--text-muted) !important;
+}
+
+/* ----------------- BUTTONS & INPUTS (TACTILE SOFT SURFACE) ----------------- */
+button[data-testid="stBaseButton-secondary"],
+button[data-testid="stBaseButton-primary"] {
+    height: 42px !important;
+    border-radius: var(--radius-md) !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+button[data-testid="stBaseButton-primary"] {
+    background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%) !important;
+    border: 1px solid #1D4ED8 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+button[data-testid="stBaseButton-primary"]:hover {
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%) !important;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+    transform: translateY(-1px);
+}
+
+button[data-testid="stBaseButton-primary"]:active {
+    transform: translateY(1px);
+    box-shadow: inset 1px 1px 3px rgba(15, 23, 42, 0.3) !important;
+}
+
+button[data-testid="stBaseButton-secondary"] {
+    background-color: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+button[data-testid="stBaseButton-secondary"]:hover {
+    background-color: var(--surface-2) !important;
+    border-color: var(--brand) !important;
+    color: var(--brand) !important;
+    transform: translateY(-1px);
+}
+
+button[data-testid="stBaseButton-secondary"]:active {
+    transform: translateY(1px);
+}
+
+/* Input Fields (Sunken Well Look) */
+[data-baseweb="input"],
+[data-baseweb="select"] > div,
+input, select {
+    height: 40px !important;
+    border-radius: var(--radius-md) !important;
+    background-color: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+    color: var(--text) !important;
+    font-size: 14px !important;
+    box-shadow: var(--shadow-sunken) !important;
+}
+
+[data-baseweb="input"]:focus-within,
+[data-baseweb="select"] > div:focus-within {
+    border-color: var(--focus-ring) !important;
+    box-shadow: 0 0 0 2px var(--brand-soft) !important;
+    background-color: var(--surface) !important;
+}
+
+/* Segmented Control (Sunken Track & Elevated Active Pill) */
+[data-testid="stSegmentedControl"] {
+    border-radius: var(--radius-md) !important;
+    background-color: var(--surface-2) !important;
+    padding: 3px !important;
+    box-shadow: var(--shadow-sunken) !important;
+}
+
+[data-testid="stSegmentedControl"] button {
+    height: 36px !important;
+    border-radius: 9px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    background-color: transparent !important;
+    color: var(--text-muted) !important;
+    border: none !important;
+    transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+[data-testid="stSegmentedControl"] button[aria-selected="true"] {
+    background-color: var(--surface) !important;
+    color: var(--brand) !important;
+    border: 1px solid var(--border) !important;
+    font-weight: 700 !important;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+}
+
+/* Pills Control */
+[data-testid="stPills"] button {
+    border-radius: var(--radius-md) !important;
+    font-size: 12.5px !important;
+    font-weight: 500 !important;
+}
+
+[data-testid="stPills"] button[aria-selected="true"] {
+    background-color: var(--brand) !important;
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* Badges */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    font-size: 11.5px;
+    font-weight: 700;
+}
+
+/* Notice Box */
+.dashboard-notice-box {
+    background-color: var(--info-bg);
+    color: var(--info-fg);
+    border: 1px solid rgba(37, 99, 235, 0.25);
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-card);
+}
+
+/* ----------------- DATA MANAGEMENT SPECIAL STYLES ----------------- */
+.upload-guide-card {
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-sunken);
+}
+
+.upload-guide-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.upload-guide-item {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    line-height: 1.45;
+}
+
+.audit-meta-banner {
+    background-color: var(--success-bg);
+    border: 1px solid rgba(22, 101, 52, 0.25);
+    color: var(--success-fg);
+    border-radius: var(--radius-md);
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(22, 101, 52, 0.08);
+}
+
+/* ----------------- FORM LABELS & WIDGET LEGIBILITY ----------------- */
+label, [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] p {
+    color: var(--text) !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+}
+
+[data-testid="stFileUploader"] {
+    background-color: var(--surface-2) !important;
+    border: 1.5px dashed var(--brand) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-sunken) !important;
+}
+
+[data-testid="stFileUploader"] section {
+    background-color: transparent !important;
+    color: var(--text) !important;
+}
+
+[data-testid="stFileUploader"] section button {
+    background-color: var(--surface) !important;
+    color: var(--brand) !important;
+    border: 1px solid var(--brand) !important;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15) !important;
+}
+
+[data-testid="stFileUploader"] section small {
+    color: var(--text-muted) !important;
+}
+
+input, select, textarea, [data-baseweb="input"] input {
+    color: var(--text) !important;
+    background-color: transparent !important;
+}
+
+/* ----------------- SIDEBAR RESPONSIVENESS & MINI RAIL ARCHITECTURE ----------------- */
+/* 1. Kondisi Sidebar Terbuka (Full Sidebar: 295px) */
+[data-testid="stSidebar"]:not([aria-expanded="false"]) {
+    min-width: 295px !important;
+    max-width: 330px !important;
+    width: 295px !important;
+    visibility: visible !important;
+}
+
+/* Tombol Collapse di dalam Sidebar (Icon «) saat terbuka */
+[data-testid="stSidebarCollapseButton"] {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stSidebarCollapseButton"] button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 8px !important;
+    color: #F8FAFC !important;
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    transition: all 160ms ease !important;
+    cursor: pointer !important;
+}
+
+[data-testid="stSidebarCollapseButton"] button:hover {
+    background-color: rgba(37, 99, 235, 0.3) !important;
+    border-color: #3B82F6 !important;
+    color: #FFFFFF !important;
+    transform: scale(1.05);
+}
+
+[data-testid="stSidebarCollapseButton"] svg {
+    fill: #F8FAFC !important;
+    color: #F8FAFC !important;
+}
+
+/* Sembunyikan tombol mini filter saat sidebar terbuka */
+.sidebar-mini-filter-trigger {
+    display: none !important;
+}
+
+/* 2. Kondisi Sidebar Tertutup / Ciut (Mini Rail Mode: 68px) */
+/* Sidebar tetap terlihat di kiri sebagai dock / rail navigasi ikonik (Overview, Menu, MBA, Data Mgmt, Filter) */
+[data-testid="stSidebar"][aria-expanded="false"] {
+    transform: none !important;
+    margin-left: 0 !important;
+    width: 68px !important;
+    min-width: 68px !important;
+    max-width: 68px !important;
+    visibility: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 99999 !important;
+    background-color: #0B1329 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.35) !important;
+    overflow: visible !important;
+    transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarContent"] {
+    width: 68px !important;
+    min-width: 68px !important;
+    max-width: 68px !important;
+    padding: 62px 0 16px 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+/* Sembunyikan Logo teks besar & tombol collapse bawaan saat mode mini */
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stLogo"] {
+    display: none !important;
+}
+
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarCollapseButton"] {
+    display: none !important;
+}
+
+/* Tampilkan Nav Items sebagai Icon Rail Vertikal */
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarNav"] {
+    width: 100% !important;
+    padding: 0 !important;
+}
+
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarNavItems"] {
+    gap: 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    padding: 0 !important;
+}
+
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarNavLink"] {
+    width: 46px !important;
+    height: 46px !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    position: relative !important;
+}
+
+/* Tampilkan ikon nav dengan jelas & terang */
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarNavLink"] > span:first-child {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarNavLink"] [data-testid="stIconMaterial"] {
+    font-size: 24px !important;
+    color: #94A3B8 !important;
+    margin: 0 !important;
+    display: inline-block !important;
+    transition: all 160ms ease !important;
+}
+
+/* Sembunyikan wadah teks label di rail */
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarNavLink"] > span:last-child,
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarNavLink"] [data-testid="stMarkdownContainer"] {
+    display: none !important;
+}
+
+/* Hover state pada icon rail */
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarNavLink"]:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    transform: scale(1.08) !important;
+}
+
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarNavLink"]:hover [data-testid="stIconMaterial"] {
+    color: #F8FAFC !important;
+}
+
+/* Active link indicator dalam mini rail */
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarNavLink"][aria-current="page"] {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%) !important;
+    border: 1px solid #3B82F6 !important;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.45) !important;
+}
+
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarNavLink"][aria-current="page"] [data-testid="stIconMaterial"] {
+    color: #FFFFFF !important;
+}
+
+/* Tampilkan Ikon Filter & Pengaturan di dalam Mini Rail */
+[data-testid="stSidebar"][aria-expanded="false"] .sidebar-mini-filter-trigger {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 46px !important;
+    height: 46px !important;
+    margin: 12px auto 0 auto !important;
+    border-radius: 12px !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #94A3B8 !important;
+    cursor: pointer !important;
+    transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+[data-testid="stSidebar"][aria-expanded="false"] .sidebar-mini-filter-trigger:hover {
+    background-color: rgba(37, 99, 235, 0.25) !important;
+    border-color: #3B82F6 !important;
+    color: #FFFFFF !important;
+    transform: scale(1.08) !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35) !important;
+}
+
+[data-testid="stSidebar"][aria-expanded="false"] .sidebar-mini-filter-trigger span {
+    font-size: 24px !important;
+}
+
+/* Sembunyikan kontrol form filter & setting panjang saat di mode mini rail */
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarUserContent"] div[data-testid="stElementContainer"]:not(:has(.sidebar-mini-filter-trigger)),
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarUserContent"] [data-testid="stHorizontalBlock"],
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarUserContent"] label,
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarUserContent"] p,
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarUserContent"] span:not([class*="material-symbols"]),
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSegmentedControl"],
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stPills"],
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stDateInput"],
+[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stMultiSelect"],
+[data-testid="stSidebar"][aria-expanded="false"] .sidebar-filter-title,
+[data-testid="stSidebar"][aria-expanded="false"] .sidebar-filter-box,
+[data-testid="stSidebar"][aria-expanded="false"] .theme-toggle-box {
+    display: none !important;
+}
+
+/* Tombol Expand Sidebar (Icon ») yang berada tepat di bagian atas Mini Rail */
+header [data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapsedControl"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: fixed !important;
+    top: 14px !important;
+    left: 15px !important;
+    z-index: 1000000 !important;
+    background: #0F172A !important;
+    border: 1.5px solid #2563EB !important;
+    border-radius: 10px !important;
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 12px rgba(37, 99, 235, 0.35) !important;
+    cursor: pointer !important;
+    transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+header [data-testid="stExpandSidebarButton"]:hover,
+[data-testid="stSidebarCollapsedControl"]:hover {
+    background: #1E293B !important;
+    border-color: #3B82F6 !important;
+    transform: scale(1.06) translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 16px rgba(37, 99, 235, 0.45) !important;
+}
+
+header [data-testid="stExpandSidebarButton"] button,
+[data-testid="stSidebarCollapsedControl"] button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-color: transparent !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+}
+
+header [data-testid="stExpandSidebarButton"] svg,
+header [data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"],
+header [data-testid="stExpandSidebarButton"] span,
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapsedControl"] [data-testid="stIconMaterial"],
+[data-testid="stSidebarCollapsedControl"] span {
+    fill: #60A5FA !important;
+    color: #60A5FA !important;
+    font-size: 20px !important;
+    width: 20px !important;
+    height: 20px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Sembunyikan Header Logo duplikat saat mini rail aktif */
+[data-testid="stHeaderLogo"] {
+    display: none !important;
+}
+
+/* Penyesuaian Ruang Main Container saat Mini Rail aktif agar tidak tertimpa */
+.stApp:has([data-testid="stSidebar"][aria-expanded="false"]) [data-testid="stMainBlockContainer"],
+.stApp:has([data-testid="stSidebar"][aria-expanded="false"]) .block-container {
+    padding-left: calc(68px + 2rem) !important;
+}
+
+/* Sembunyikan duplicate logo container default yang meluap di header */
+header[data-testid="stHeader"] [data-testid="stLogo"] {
+    display: none !important;
+}
+
+@media (max-width: 767.98px) {
+    .block-container,
+    [data-testid="stMainBlockContainer"] {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        padding-top: 1.25rem !important;
+    }
+
+    .kpi-card {
+        padding: 14px 16px;
+    }
+}

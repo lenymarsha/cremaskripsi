@@ -1,2 +1,0 @@
-[1] [Normal] BAB 2 Dasar Teori, Metodologi dan Perancangan
-[2] [Normal] Bab ini menguraikan teori umum yang menjadi dasar perancangan seperti database, Database Management System (DBMS), dan Business Intelligence, serta teori khusus yang berkaitan langsung dengan topik skripsi, meliputi dashboard, data warehouse, Key Performance Indicator (KPI), Menu Engineering, dan Market Basket Analysis. Bab ini juga menguraikan peta keterkaitan antar teori tersebut dengan perancangan yang dilakukan, termasuk posisi perancangan ini terhadap penelitian-penelitian sejenis sebelumnya.

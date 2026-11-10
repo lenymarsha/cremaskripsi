@@ -236,6 +236,7 @@ def get_peak_hour(filters):
 def get_hourly_heatmap(filters):
     q = text(f"""
         SELECT d.day_name AS day_name, d.day_of_week AS day_of_week, t.hour AS hour,
+               COUNT(DISTINCT f.id_transaksi) AS orders,
                SUM(f.total_harga) AS revenue
         FROM warehouse.fact_sales_transaction_item f
         JOIN warehouse.dim_date d ON f.date_id = d.date_id
@@ -282,18 +283,23 @@ def _product_summary(start_date, end_date, categories, payment_methods):
         SELECT
             p.product_name AS product_name,
             p.product_category AS product_category,
+            p.catalog_price AS catalog_price,
+            p.hpp_estimate AS hpp_estimate,
+            p.unit_margin AS unit_margin,
             SUM(f.total_harga) AS revenue,
             SUM(f.cogs) AS cogs,
             SUM(f.profit) AS profit,
             SUM(f.quantity) AS qty,
             COUNT(DISTINCT f.id_transaksi) AS orders,
-            MAX(d.date) AS last_sold_date
+            MIN(d.date) AS first_sold_date,
+            MAX(d.date) AS last_sold_date,
+            COUNT(DISTINCT TO_CHAR(d.date, 'YYYY-MM')) AS active_months
         FROM warehouse.fact_sales_transaction_item f
         JOIN warehouse.dim_date d ON f.date_id = d.date_id
         JOIN warehouse.dim_product p ON f.product_id = p.product_id
         JOIN warehouse.dim_payment pay ON f.payment_id = pay.payment_id
         {_menu_filter_clause()}
-        GROUP BY p.product_name, p.product_category
+        GROUP BY p.product_name, p.product_category, p.catalog_price, p.hpp_estimate, p.unit_margin
     """)
     with engine.connect() as conn:
         df = pd.read_sql(q, conn, params=_menu_params(start_date, end_date, categories, payment_methods))
@@ -348,13 +354,11 @@ def get_product_combinations(filters, top_n=10):
     return combos.sort_values("count", ascending=False).head(top_n).reset_index(drop=True), total_trans
 
 
-def get_association_rules(filters, min_support_pct=0.1, min_confidence_pct=1.0, min_lift=0.0, min_pair_count=2):
+def get_association_rules(filters, min_support_pct=0.30, min_confidence_pct=5.0, min_lift=1.0, min_pair_count=5):
     """
     Menghitung Association Rules lengkap (Support, Confidence, Lift) dengan algoritma Apriori
-    berdasarkan Rumus (12), (13), dan (14) di skripsi:
-    - Support(A -> B) = Count(A and B) / Total Transaksi (Rumus 12)
-    - Confidence(A -> B) = Count(A and B) / Count(A) (Rumus 13)
-    - Lift(A -> B) = Confidence(A -> B) / Support(B) (Rumus 14)
+    berdasarkan basis N_multi (transaksi multi-item) dan 32 menu standar Crema Coffee.
+    Tersinkronisasi penuh dengan basket_analysis.py.
     """
     q = text(f"""
         SELECT f.id_transaksi AS id_transaksi, p.product_name AS product_name
@@ -375,78 +379,16 @@ def get_association_rules(filters, min_support_pct=0.1, min_confidence_pct=1.0, 
             "support_pct", "confidence_pct", "lift"
         ]), 0, 0
 
-    from itertools import combinations
-    from collections import Counter
+    from basket_analysis import mine_association_rules
 
-    # Kelompokkan item per transaksi
-    transactions = [set(items) for _, items in df.groupby("id_transaksi")["product_name"]]
-    total_trans = len(transactions)
-    multi_item_trans = [t for t in transactions if len(t) >= 2]
-    total_multi_trans = len(multi_item_trans)
-
-    if total_trans == 0 or total_multi_trans == 0:
-        return pd.DataFrame(columns=[
-            "antecedent", "consequent", "count_ab", "count_a", "count_b",
-            "support_pct", "confidence_pct", "lift"
-        ]), total_trans, total_multi_trans
-
-    item_counts = Counter()
-    pair_counts = Counter()
-
-    for t in transactions:
-        for item in t:
-            item_counts[item] += 1
-        if len(t) >= 2:
-            for a, b in combinations(sorted(t), 2):
-                pair_counts[(a, b)] += 1
-
-    rules = []
-    for (a, b), count_ab in pair_counts.items():
-        if count_ab < min_pair_count:
-            continue
-
-        count_a = item_counts[a]
-        count_b = item_counts[b]
-
-        supp_ab = count_ab / total_trans
-        supp_a = count_a / total_trans
-        supp_b = count_b / total_trans
-
-        # Rule 1: A -> B
-        conf_a_b = count_ab / count_a if count_a > 0 else 0
-        lift_a_b = conf_a_b / supp_b if supp_b > 0 else 0
-
-        if (supp_ab * 100 >= min_support_pct) and (conf_a_b * 100 >= min_confidence_pct) and (lift_a_b >= min_lift):
-            rules.append({
-                "antecedent": a,
-                "consequent": b,
-                "count_ab": count_ab,
-                "count_a": count_a,
-                "count_b": count_b,
-                "support_pct": supp_ab * 100,
-                "confidence_pct": conf_a_b * 100,
-                "lift": lift_a_b
-            })
-
-        # Rule 2: B -> A
-        conf_b_a = count_ab / count_b if count_b > 0 else 0
-        lift_b_a = conf_b_a / supp_a if supp_a > 0 else 0
-
-        if (supp_ab * 100 >= min_support_pct) and (conf_b_a * 100 >= min_confidence_pct) and (lift_b_a >= min_lift):
-            rules.append({
-                "antecedent": b,
-                "consequent": a,
-                "count_ab": count_ab,
-                "count_a": count_b,
-                "count_b": count_a,
-                "support_pct": supp_ab * 100,
-                "confidence_pct": conf_b_a * 100,
-                "lift": lift_b_a
-            })
-
-    rules_df = pd.DataFrame(rules)
-    if len(rules_df) > 0:
-        rules_df = rules_df.sort_values(["lift", "confidence_pct", "support_pct"], ascending=[False, False, False]).reset_index(drop=True)
+    rules_df, total_multi_trans, _ = mine_association_rules(
+        df,
+        min_support=min_support_pct / 100.0,
+        min_confidence=min_confidence_pct / 100.0,
+        min_lift=min_lift,
+        min_pair_count=min_pair_count
+    )
+    total_trans = df["id_transaksi"].nunique()
     return rules_df, total_trans, total_multi_trans
 
 

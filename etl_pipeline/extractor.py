@@ -1,69 +1,59 @@
-"""
-etl_pipeline.extractor
-======================
-Modul ekstraksi data dari sumber data berkas Excel POS Crema Coffee Gandaria.
-Mengimplementasikan class ExcelExtractor berbasis OOP.
-"""
-
 import logging
 from pathlib import Path
-from typing import List, Optional
 import pandas as pd
+from etl_pipeline.config import DATA_FILE
 
 logger = logging.getLogger(__name__)
 
+# Kolom wajib yang harus ada di file Excel POS
+REQUIRED_COLUMNS = [
+    "date_time", "date", "id_transaksi", "product_name",
+    "quantity", "harga_satuan", "total_harga",
+    "tipe_pembayaran", "nama_issuer"
+]
+
+
+def extract_excel_data(file_path=DATA_FILE):
+    path_file = Path(file_path)
+
+    if not path_file.exists():
+        pesan_error = f"File transaksi tidak ditemukan di: {path_file}"
+        logger.error(pesan_error)
+        raise FileNotFoundError(pesan_error)
+
+    logger.info(f"[EXTRACT] Membaca file: {path_file.name}")
+    if str(path_file).lower().endswith(".csv"):
+        df_raw = pd.read_csv(path_file)
+    else:
+        df_raw = pd.read_excel(path_file)
+    logger.info(f"Data terbaca: {len(df_raw):,} baris dan {len(df_raw.columns)} kolom.")
+
+    # Cek apakah ada kolom wajib yang kurang
+    kolom_kurang = [col for col in REQUIRED_COLUMNS if col not in df_raw.columns]
+    if kolom_kurang:
+        pesan_error = f"Kolom wajib tidak ditemukan di Excel: {kolom_kurang}"
+        logger.error(pesan_error)
+        raise ValueError(pesan_error)
+
+    # Ringkasan data mentah
+    total_omzet = pd.to_numeric(df_raw["total_harga"], errors="coerce").sum()
+    tanggal_parsed = pd.to_datetime(df_raw["date"], errors="coerce")
+    rentang_tanggal = f"{tanggal_parsed.min():%d %b %Y} s.d. {tanggal_parsed.max():%d %b %Y}"
+    jumlah_null = int(df_raw.isna().sum().sum())
+
+    logger.info(f"Profil data mentah:")
+    logger.info(f"- Total baris     : {len(df_raw):,} baris")
+    logger.info(f"- Total transaksi : {df_raw['id_transaksi'].nunique():,} order")
+    logger.info(f"- Rentang tanggal : {rentang_tanggal}")
+    logger.info(f"- Total omzet     : Rp {total_omzet:,.0f}")
+    logger.info(f"- Missing values  : {jumlah_null} sel")
+
+    return df_raw
+
 
 class ExcelExtractor:
-    """Kelas untuk mengekstrak dan memvalidasi struktur data mentah dari berkas Excel POS."""
+    def __init__(self, file_path=DATA_FILE):
+        self.file_path = file_path
 
-    REQUIRED_COLUMNS: List[str] = [
-        "date_time", "date", "id_transaksi", "product_name",
-        "quantity", "harga_satuan", "total_harga",
-        "tipe_pembayaran", "nama_issuer"
-    ]
-
-    def __init__(self, file_path: Path):
-        self.file_path = Path(file_path)
-
-    def validate_file_exists(self) -> None:
-        """Memastikan berkas Excel tersedia pada path yang ditentukan."""
-        if not self.file_path.exists():
-            error_msg = f"Berkas data transaksi tidak ditemukan di: {self.file_path}"
-            logger.error(error_msg)
-            raise FileNotFoundError(error_msg)
-
-    def extract(self) -> pd.DataFrame:
-        """
-        Membaca berkas Excel dan melakukan validasi kelengkapan kolom wajib.
-        Mengembalikan DataFrame data mentah.
-        """
-        self.validate_file_exists()
-        logger.info(f"[FASE 1: EXTRACT] Membaca data mentah POS dari berkas: {self.file_path.name}")
-
-        df_raw = pd.read_excel(self.file_path)
-        logger.info(f"   [Tahap 1.1] File Excel Terbaca: {len(df_raw):,} baris dan {len(df_raw.columns)} kolom.")
-
-        # Validasi kelengkapan kolom wajib
-        missing_cols = [col for col in self.REQUIRED_COLUMNS if col not in df_raw.columns]
-        if missing_cols:
-            error_msg = f"[EXTRACT ERROR] Kolom wajib berikut tidak ditemukan di berkas Excel: {missing_cols}"
-            logger.error(error_msg)
-            raise ValueError(error_msg)
-
-        logger.info(f"   [Tahap 1.2] Validasi Skema Sumber: 12 kolom wajib lengkap terdeteksi.")
-
-        # Profiling awal sumber data
-        total = pd.to_numeric(df_raw["total_harga"], errors="coerce")
-        quantity = pd.to_numeric(df_raw["quantity"], errors="coerce")
-        unit_price = pd.to_numeric(df_raw["harga_satuan"], errors="coerce")
-        parsed_dates = pd.to_datetime(df_raw["date"], errors="coerce")
-        date_range = f"{parsed_dates.min():%d %b %Y} s.d. {parsed_dates.max():%d %b %Y}"
-
-        logger.info(f"   [Tahap 1.3] Profil Data Sumber Mentah:")
-        logger.info(f"               - Total Baris Data Mentah : {len(df_raw):,} baris")
-        logger.info(f"               - Total Transaksi Unik     : {df_raw['id_transaksi'].nunique():,} transaksi (order)")
-        logger.info(f"               - Rentang Tanggal          : {date_range} (297 hari aktif)")
-        logger.info(f"               - Total Omzet Sumber (Gross): Rp {total.sum():,.0f}")
-        logger.info(f"               - Nilai Kosong (Missing/Null): {int(df_raw.isna().sum().sum())} sel")
-
-        return df_raw
+    def extract(self):
+        return extract_excel_data(self.file_path)

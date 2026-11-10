@@ -1,215 +1,265 @@
-/* style.css — tema Crema Coffee (navy + cream + gold), dipakai lewat st.markdown(unsafe_allow_html=True) */
+/* style.css — Tema Profesional Business Intelligence Crema Coffee Gandaria */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    --crema-navy: #211D5E;
-    --crema-navy-2: #2E2A7D;
-    --crema-cream: #F7F4EC;
-    --crema-white: #FFFFFF;
-    --crema-gold: #D9A15B;
-    --crema-gold-dark: #A8722F;
-    --text-dark: #1E1B4B;
-    --text-muted: #6B6A85;
-    --positive: #16a34a;
-    --negative: #dc2626;
+    --bg-main: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --navy-dark: #0F172A;
+    --navy-mid: #1E293B;
+    --amber-brand: #D97706;
+    --amber-light: #F59E0B;
+    --text-primary: #0F172A;
+    --text-muted: #64748B;
+    --border-subtle: #E2E8F0;
+    --positive: #059669;
+    --positive-bg: #ECFDF5;
+    --negative: #DC2626;
+    --negative-bg: #FEF2F2;
 }
 
 html, body, [class*="css"] {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-primary);
 }
 
 /* ---------------------------------------------------------------- */
-/* HALAMAN UTAMA                                                     */
+/* PENGATURAN HALAMAN                                                */
 /* ---------------------------------------------------------------- */
 .stApp {
-    background-color: var(--crema-cream);
+    background-color: var(--bg-main);
+}
+
+/* Sembunyikan tombol Deploy, Kebab Menu, Toolbar, dan Footer */
+[data-testid="stToolbarActions"],
+.stDeployButton,
+#MainMenu,
+[data-testid="stMainMenu"],
+button[aria-label="Main menu"],
+footer {
+    display: none !important;
+}
+
+header[data-testid="stHeader"] {
+    background: transparent !important;
 }
 
 /* ---------------------------------------------------------------- */
-/* HEADER BAND ala poster "YOUR #1 SPORTS BUDDY"                     */
+/* HEADER HALAMAN                                                    */
 /* ---------------------------------------------------------------- */
 .crema-header {
-    background: var(--crema-navy);
-    background: linear-gradient(135deg, var(--crema-navy) 0%, var(--crema-navy-2) 100%);
-    border-radius: 16px;
-    padding: 1.75rem 2rem 1.5rem 2rem;
-    margin-bottom: 1.5rem;
-    position: relative;
-    overflow: hidden;
-}
-
-.crema-header::after {
-    content: "";
-    position: absolute;
-    right: -40px;
-    top: -40px;
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    background: rgba(217, 161, 91, 0.15);
+    background-color: var(--navy-dark);
+    border-radius: 8px;
+    border: 1px solid var(--navy-mid);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.25rem;
 }
 
 .crema-eyebrow {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--crema-gold);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--amber-light);
     text-transform: uppercase;
     margin: 0 0 4px 0;
 }
 
 .crema-title {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 1.9rem;
-    line-height: 1.15;
-    color: var(--crema-white);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #FFFFFF;
     margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: -0.2px;
+    line-height: 1.25;
 }
 
 .crema-subtitle {
-    color: #C9C7E8;
-    font-size: 0.95rem;
-    margin: 6px 0 0 0;
-    font-weight: 500;
+    color: #94A3B8;
+    font-size: 0.88rem;
+    margin: 4px 0 0 0;
+    font-weight: 400;
 }
 
 /* ---------------------------------------------------------------- */
-/* SIDEBAR (navy, ngikutin identitas brand)                          */
+/* SIDEBAR                                                           */
 /* ---------------------------------------------------------------- */
 [data-testid="stSidebar"] {
-    background-color: var(--crema-navy);
+    background-color: var(--navy-dark);
+    border-right: 1px solid var(--navy-mid);
 }
 
 [data-testid="stSidebar"] * {
-    color: var(--crema-white) !important;
+    color: #F1F5F9 !important;
 }
 
-[data-testid="stSidebar"] h2, [data-testid="stSidebar"] .stMarkdown p {
-    color: var(--crema-white) !important;
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #FFFFFF !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
 }
 
-/* label widget (Periode, Kategori Menu, dst) */
-[data-testid="stSidebar"] label, [data-testid="stSidebar"] .stSelectbox label {
-    color: #C9C7E8 !important;
-    font-weight: 600;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+/* Label Widget Filter di Sidebar */
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] .stSelectbox label,
+[data-testid="stSidebar"] .stMultiSelect label,
+[data-testid="stSidebar"] .stDateInput label {
+    color: #94A3B8 !important;
+    font-weight: 600 !important;
+    font-size: 0.72rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
 }
 
-/* kotak input (date picker, multiselect, dsb) */
+/* Input Fields di Sidebar */
 [data-testid="stSidebar"] [data-baseweb="select"] > div,
 [data-testid="stSidebar"] input {
-    background-color: rgba(255, 255, 255, 0.08) !important;
-    border-color: rgba(255, 255, 255, 0.25) !important;
-    color: var(--crema-white) !important;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    color: #FFFFFF !important;
+    border-radius: 6px !important;
+    font-size: 0.85rem !important;
 }
 
-/* chip / tag hasil multiselect -> emas, bukan merah default */
+/* Multiselect Tag */
 [data-testid="stSidebar"] span[data-baseweb="tag"] {
-    background-color: var(--crema-gold) !important;
-    color: var(--crema-navy) !important;
-    font-weight: 600;
-    border-radius: 6px;
+    background-color: var(--navy-mid) !important;
+    color: #F8FAFC !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    font-weight: 500;
+    font-size: 0.78rem;
+    border-radius: 4px;
 }
 
-[data-testid="stSidebar"] span[data-baseweb="tag"] svg {
-    fill: var(--crema-navy) !important;
-}
-
-/* checkbox & tombol reset di sidebar */
-[data-testid="stSidebar"] .stCheckbox label span {
-    color: var(--crema-white) !important;
-}
-
+/* Tombol Reset Filter di Sidebar */
 [data-testid="stSidebar"] button {
-    background-color: rgba(255, 255, 255, 0.08) !important;
-    color: var(--crema-white) !important;
-    border: 1px solid rgba(255, 255, 255, 0.3) !important;
-    border-radius: 8px !important;
+    background-color: transparent !important;
+    color: #CBD5E1 !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 6px !important;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
 }
 
 [data-testid="stSidebar"] button:hover {
-    background-color: var(--crema-gold) !important;
-    color: var(--crema-navy) !important;
-    border-color: var(--crema-gold) !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #FFFFFF !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Sidebar Navigasi Menu */
+[data-testid="stSidebarNav"] a,
+[data-testid="stSidebarNavItems"] a {
+    font-size: 0.88rem !important;
+    font-weight: 500 !important;
+    color: #94A3B8 !important;
+    border-radius: 6px !important;
+    padding: 0.5rem 0.75rem !important;
+    transition: all 0.15s ease-in-out;
+}
+
+[data-testid="stSidebarNav"] a:hover,
+[data-testid="stSidebarNavItems"] a:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: #FFFFFF !important;
+}
+
+[data-testid="stSidebarNav"] a[aria-current="page"],
+[data-testid="stSidebarNavItems"] a[aria-current="page"] {
+    background-color: rgba(217, 119, 6, 0.12) !important;
+    color: #F59E0B !important;
+    border-left: 3px solid var(--amber-brand) !important;
+    font-weight: 600 !important;
 }
 
 /* ---------------------------------------------------------------- */
-/* KPI CARD                                                           */
+/* KPI CARD & CONTAINERS                                             */
 /* ---------------------------------------------------------------- */
 div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: var(--crema-white);
-    border-radius: 14px !important;
-    border: 1px solid rgba(33, 29, 94, 0.08) !important;
-    box-shadow: 0 2px 10px rgba(33, 29, 94, 0.06);
-}
-
-.kpi-icon-chip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: rgba(217, 161, 91, 0.18);
-    font-size: 1.1rem;
-    margin-bottom: 8px;
+    background: var(--card-bg);
+    border-radius: 8px !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    padding: 0.85rem 1rem !important;
 }
 
 .kpi-label {
-    font-size: 0.82rem;
+    font-size: 0.72rem;
     color: var(--text-muted);
     font-weight: 600;
-    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
 }
 
 .kpi-value {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: 1.55rem;
-    color: var(--crema-navy);
-    margin-bottom: 4px;
-    letter-spacing: 0.2px;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--navy-dark);
+    line-height: 1.2;
+    margin-bottom: 6px;
+    letter-spacing: -0.2px;
 }
 
 .kpi-growth-up {
-    background: rgba(22, 163, 74, 0.12);
+    background: var(--positive-bg);
     color: var(--positive);
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 20px;
+    border: 1px solid #A7F3D0;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
 }
 
 .kpi-growth-down {
-    background: rgba(220, 38, 38, 0.12);
+    background: var(--negative-bg);
     color: var(--negative);
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 20px;
+    border: 1px solid #FECACA;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    display: inline-block;
 }
 
 .kpi-growth-caption {
     color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 400;
     margin-left: 4px;
 }
 
 /* ---------------------------------------------------------------- */
-/* CAPTION / INFO BOX                                                 */
+/* ALERT & NOTIFICATION BOX                                          */
 /* ---------------------------------------------------------------- */
-.crema-caption {
-    color: var(--text-muted);
+div[data-testid="stAlert"] {
+    border-radius: 6px;
+    border: 1px solid var(--border-subtle);
+    padding: 0.75rem 1rem;
     font-size: 0.85rem;
 }
 
-div[data-testid="stAlert"] {
-    background-color: rgba(217, 161, 91, 0.12);
-    border-radius: 10px;
-    border: 1px solid rgba(217, 161, 91, 0.35);
+/* ---------------------------------------------------------------- */
+/* TABS STYLING                                                      */
+/* ---------------------------------------------------------------- */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 8px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 2px;
+}
+
+.stTabs [data-baseweb="tab"] {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-radius: 6px 6px 0 0;
+    padding: 8px 16px;
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--amber-brand) !important;
+    font-weight: 600;
+    border-bottom: 2px solid var(--amber-brand) !important;
 }

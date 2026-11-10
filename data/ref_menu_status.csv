@@ -1,0 +1,79 @@
+product_name,status,sumber,catatan
+ALL ROTI ANEKA RASA,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+AMERICANO 250ML,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+AQUA SATU KARDUS (MANUAL),INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+BANANA DATES MILK,MUSIMAN,Observasi Kedai / POS,Dikeluarkan: tidak tercantum pada papan menu reguler [konfirmasi pemilik]
+BANANA ESPRESSO DATES MILK,MUSIMAN,Observasi Kedai / POS,Dikeluarkan: tidak tercantum pada papan menu reguler [konfirmasi pemilik]
+BANANA MILK,MUSIMAN,Observasi Kedai / POS,Dikeluarkan: tidak tercantum pada papan menu reguler [konfirmasi pemilik]
+CHI (MANUAL),INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+CLEAR COFFEE ICE,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+COCONUT JELLY (MANUAL),INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+CREMASSANT,MUSIMAN,Observasi Kedai / POS,Dikeluarkan: tidak tercantum pada papan menu reguler [konfirmasi pemilik]
+DIRTY CREMA,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ES &CUP (MANUAL),INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+ES BATU (MANUAL),INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+ESPRESSO DOUBLE SHOOT,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ESPRESSO SINGLE SHOOT,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+FRENCH FRIES,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+FRENCH FRIES 140 GRAM,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+FRENCH FRIES 200 GRAM,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+GO DATES,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+HOT AMERICANO,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+HOT CAPPUCINO,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+HOT CHOCOLITE,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+HOT KOPI SUSU CARAMEL,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+HOT KOPSUREN,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+HOT LATTE,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+HOT MATCHA,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+HOT OVALTINE,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+HOT TEA,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE (MANUAL),INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+ICE AMERICANO,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE AMERICANO WITH SODA,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE AMERICANO WITH VANILLA,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE CAPPUCINO,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE CHOCOLITE,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE FREDDO ESPRESSO,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE KOPI SUSU CARAMEL,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE KOPI SUSU SPECIAL,MUSIMAN,Observasi Kedai / POS,Dikeluarkan: tidak tercantum pada papan menu reguler [konfirmasi pemilik]
+ICE KOPSUREN,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE LATTE,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE LATTE FLAVOUR,MUSIMAN,Observasi Kedai / POS,Dikeluarkan: tidak tercantum pada papan menu reguler [konfirmasi pemilik]
+ICE LEMON TEA,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE LYCHEE TEA,MUSIMAN,Observasi Kedai / POS,Dikeluarkan: tidak tercantum pada papan menu reguler [konfirmasi pemilik]
+ICE MATCHA,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE OVALTINE,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE TEA,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE TEA BESAR,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE TEA KECIL,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ICE VANILLA TEA W/ BASIL SEEDS,MUSIMAN,Observasi Kedai / POS,Dikeluarkan: tidak tercantum pada papan menu reguler [konfirmasi pemilik]
+INPUT MANUAL,INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+INPUT_MANUAL,INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+KACANG,DIHENTIKAN,Konfirmasi Pemilik,Dikeluarkan: dead stock / discontinued sejak 17 Jan 2026
+KOPI LECHY (MANUAL),INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+KOPI TUBRUK,MUSIMAN,Observasi Kedai / POS,Dikeluarkan: tidak tercantum pada papan menu reguler [konfirmasi pemilik]
+KOPSUREN 1L,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+LEMON TEA HOT,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+LYCHEE SQUASH,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+MIE GORENG/REBUS,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+MIE GORENG/REBUS TELUR,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+"MINERAL 1,5L",REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+MINERAL 600ML,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+PISANG,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+PISANG (MANUAL),INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+POCARI/IONESIA,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+POWER KICK,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ROTI BAKAR COKLAT,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ROTI BAKAR KEJU,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+ROTI BAKAR SPESIAL COKLAT KEJU,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+SO NICE! SHAKE,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+SODA YAKULT,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+TELUR  (MANUAL),INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+TELUR (MANUAL),INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+TORIMISO,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+TORIMISO TELUR,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+TUBRUK JAHE LEMON,MUSIMAN,Observasi Kedai / POS,Dikeluarkan: tidak tercantum pada papan menu reguler [konfirmasi pemilik]
+TUKER CASH 30 (MANUAL),INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+V60/ICE JAPANESE COFFEE,REGULER,Papan Menu / POS,Dianalisis: menu reguler aktif
+YAKULT (MANUAL),INPUT MANUAL,Sistem POS,Dikeluarkan: entri bebas/manual tanpa master katalog
+YOGURTO,MUSIMAN,Observasi Kedai / POS,Dikeluarkan: tidak tercantum pada papan menu reguler [konfirmasi pemilik]
