@@ -71,60 +71,12 @@ with col_scope:
 if not mba_scope:
     mba_scope = "Semua Menu Aktif (Resmi + Add-on)"
 
-# Panel Pengaturan & Eksperimen Parameter Apriori Interaktif (Live Tuning)
-with st.expander("⚙️ Panel Pengaturan Parameter Apriori (Eksperimen Interaktif)", expanded=False):
-    st.markdown(
-        "<div style='font-size:12.5px; color:var(--text-muted); margin-bottom:10px;'>"
-        "Uji berbagai kombinasi ambang batas secara <i>real-time</i> tanpa me-restart server. "
-        "Nilai awal (default) tersinkronisasi langsung dari <code>config.py</code>."
-        "</div>",
-        unsafe_allow_html=True
-    )
-    col_p1, col_p2, col_p3 = st.columns(3)
-    
-    # Antisipasi konversi nilai default dari config.py jika ditulis desimal (0.001) atau persen (0.1)
-    raw_sup = float(config.APRIORI_MIN_SUPPORT)
-    default_sup_pct = (raw_sup * 100.0) if raw_sup < 1.0 else min(raw_sup, 1.0)
-    
-    raw_conf = float(config.APRIORI_MIN_CONFIDENCE)
-    default_conf_pct = (raw_conf * 100.0) if raw_conf <= 1.0 else min(raw_conf, 100.0)
-    
-    default_lift = float(config.APRIORI_MIN_LIFT)
-
-    with col_p1:
-        param_support_pct = st.slider(
-            "Minimum Support (%)",
-            min_value=0.01,
-            max_value=1.00,
-            value=float(min(max(default_sup_pct, 0.01), 1.00)),
-            step=0.01,
-            format="%.2f%%",
-            help="Ambang persentase minimal kemunculan pasangan item dari total nota belanja multi-item."
-        )
-    with col_p2:
-        param_confidence_pct = st.slider(
-            "Minimum Confidence (%)",
-            min_value=1.0,
-            max_value=100.0,
-            value=float(min(max(default_conf_pct, 1.0), 100.0)),
-            step=1.0,
-            format="%.1f%%",
-            help="Tingkat kepastian: jika pelanggan membeli item A, seberapa persen kemungkinan membeli item B."
-        )
-    with col_p3:
-        param_lift = st.slider(
-            "Minimum Lift Ratio",
-            min_value=1.0,
-            max_value=10.0,
-            value=float(min(max(default_lift, 1.0), 10.0)),
-            step=0.1,
-            format="%.1fx",
-            help="Kekuatan asosiasi: Lift > 1.0 menandakan hubungan saling melengkapi (komplementer) positif."
-        )
-
-active_min_support = param_support_pct / 100.0
-active_min_confidence = param_confidence_pct / 100.0
-active_min_lift = param_lift
+# Parameter resmi baku skripsi yang telah tervalidasi ilmiah:
+# Titik siku elbow support k >= 6 transaksi (0.30%), confidence minimal 5.0%, dan lift > 1.0
+active_min_pair_count = int(config.APRIORI_MIN_PAIR_COUNT)
+active_min_support = float(config.APRIORI_MIN_SUPPORT)
+active_min_confidence = float(config.APRIORI_MIN_CONFIDENCE)
+active_min_lift = float(config.APRIORI_MIN_LIFT)
 
 # 1. Eksekusi Penambangan Aturan Apriori
 raw_mba_df = get_raw_market_basket_transactions(
@@ -150,7 +102,8 @@ all_rules_df, total_analyzed_orders, category_map = mine_association_rules(
     raw_df=raw_mba_df,
     min_support=active_min_support,
     min_confidence=active_min_confidence,
-    min_lift=active_min_lift
+    min_lift=active_min_lift,
+    min_pair_count=active_min_pair_count
 )
 
 visible_rules_df = filter_rules_by_category(
@@ -302,6 +255,7 @@ with st.container(border=True):
             )
 
     st.caption(
-        f"Parameter Apriori aktif: Minimum Support = {format_decimal(active_min_support*100, 2)}%, "
-        f"Minimum Confidence = {format_decimal(active_min_confidence*100, 1)}%, Syarat Lift > {format_decimal(active_min_lift, 1)}."
+        f"Parameter Apriori baku skripsi: Ambang batas pasangan k ≥ {active_min_pair_count} transaksi, "
+        f"Minimum Support = {format_decimal(active_min_support*100, 2)}%, "
+        f"Minimum Confidence = {format_decimal(active_min_confidence*100, 1)}%, dan Syarat Lift > {format_decimal(active_min_lift, 1)}."
     )
