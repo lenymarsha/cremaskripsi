@@ -195,16 +195,7 @@ st.write("")
 
 # Tabel aturan asosiasi
 with st.container(border=True):
-    col_tbl_title, col_tbl_filter = st.columns([2, 1.2])
-    with col_tbl_title:
-        st.markdown('<div class="section-title" style="margin-top:0;">Tabel Aturan Asosiasi (Association Rules)</div>', unsafe_allow_html=True)
-    with col_tbl_filter:
-        st.write("")
-        hide_similar_variants = st.checkbox(
-            "Saring varian menu sejenis",
-            value=False,
-            help="Centang untuk menyaring pasangan menu yang merupakan variasi dari masakan yang sama (misal Mie Polos vs Mie Telur), sehingga fokus pada kombinasi lintas menu yang berbeda."
-        )
+    st.markdown('<div class="section-title" style="margin-top:0;">Tabel Aturan Asosiasi (Association Rules)</div>', unsafe_allow_html=True)
 
     st.caption(
         f"Ditemukan **{len(visible_rules_df)} aturan asosiasi** dari {format_integer(total_analyzed_orders)} total struk transaksi multi-item, "
@@ -214,13 +205,6 @@ with st.container(border=True):
     table_display = visible_rules_df[[
         "antecedent", "consequent", "support", "confidence", "lift"
     ]].copy()
-
-    if hide_similar_variants:
-        def is_diff_dish(row):
-            clean_a = str(row["antecedent"]).upper().strip()
-            clean_b = str(row["consequent"]).upper().strip()
-            return not (clean_a in clean_b or clean_b in clean_a)
-        table_display = table_display[table_display.apply(is_diff_dish, axis=1)].reset_index(drop=True)
 
     table_display.insert(0, "No", range(1, len(table_display) + 1))
 

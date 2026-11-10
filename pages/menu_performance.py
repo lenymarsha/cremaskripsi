@@ -1,3 +1,4 @@
+# pages/menu_performance.py
 # Halaman Menu Performance: Item Movement, Menu Engineering Matrix, dan Tabel Klasifikasi.
 # Design System "Espresso & Crema" (60/30/10) tanpa ungu/indigo.
 
@@ -291,10 +292,6 @@ with st.container(border=True):
     margin_thresh = matrix_res["margin_threshold"]
 
     # Identifikasi menu yang akan ditampilkan label permanen (anti-tabrakan)
-    # Aturan Bagian 10: Tampilkan label permanen HANYA untuk:
-    # 1. Semua Stars
-    # 2. Top 5 popularitas tertinggi
-    # 3. Top 3 margin tertinggi
     stars_set = set(matrix_df[matrix_df["quadrant"] == "Stars"]["product_name"])
     top_pop_set = set(matrix_df.sort_values(by="menu_mix_pct", ascending=False).head(5)["product_name"])
     top_margin_set = set(matrix_df.sort_values(by="unit_margin", ascending=False).head(3)["product_name"])
@@ -302,7 +299,6 @@ with st.container(border=True):
 
     fig_matrix = go.Figure()
 
-    # Warna kuadran dari konfigurasi resmi
     quad_colors = {
         "Stars": QUADRANT_CONFIG["Stars"]["color"],
         "Plowhorses": QUADRANT_CONFIG["Plowhorses"]["color"],

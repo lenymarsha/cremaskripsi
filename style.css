@@ -1398,3 +1398,15 @@ header[data-testid="stHeader"] [data-testid="stLogo"] {
         padding: 14px 16px;
     }
 }
+
+/* Sembunyikan toolbar unduh/CSV pada tabel data agar murni hanya untuk dilihat (view only) */
+[data-testid="stElementToolbar"],
+[data-testid="stDataFrameToolbar"],
+[data-testid="stElementToolbarButton"],
+button[data-testid="baseButton-header"],
+div[data-testid="stDataFrame"] div:has(> [data-testid="stElementToolbar"]) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
