@@ -232,8 +232,8 @@ def render_kpi_grid(kpi_items: List[Dict[str, Any]]):
     if not kpi_items:
         return
 
-    # Layout responsif 5 kolom rata & berkesinambungan (20% per kartu dengan gap rapat)
-    cols = st.columns(5, gap="small")
+    # Layout responsif per kartu dengan gap rapat
+    cols = st.columns(len(kpi_items), gap="small")
 
     for idx, (col, item) in enumerate(zip(cols, kpi_items)):
         with col:

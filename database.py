@@ -439,10 +439,17 @@ def get_hourly_heatmap_distribution(
 def get_menu_performance_data(
     start_date: dt.date,
     end_date: dt.date,
-    categories: Tuple[str, ...],
-    payment_methods: Tuple[str, ...]
+    categories: Tuple[str, ...] = None,
+    payment_methods: Tuple[str, ...] = None
 ) -> pd.DataFrame:
     """Mengambil data performa per menu resmi (tanpa input manual)."""
+    if categories is None or payment_methods is None:
+        all_cats, all_pays = get_filter_options()
+        if categories is None:
+            categories = tuple(all_cats)
+        if payment_methods is None:
+            payment_methods = tuple(all_pays)
+
     engine = get_engine()
     query = text("""
         SELECT
@@ -484,9 +491,13 @@ def get_menu_performance_data(
 def get_raw_market_basket_transactions(
     start_date: dt.date,
     end_date: dt.date,
-    payment_methods: Tuple[str, ...]
+    payment_methods: Tuple[str, ...] = None
 ) -> pd.DataFrame:
     """Mengambil pasangan nota dan nama produk tanpa input manual untuk Apriori."""
+    if payment_methods is None:
+        _, all_pays = get_filter_options()
+        payment_methods = tuple(all_pays)
+
     engine = get_engine()
     query = text("""
         SELECT

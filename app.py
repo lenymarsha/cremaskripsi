@@ -1,10 +1,11 @@
-# Konfigurasi aplikasi dan navigasi dashboard Crema Coffee Gandaria.
+# app.py
+# Konfigurasi aplikasi dan navigasi Sales Intelligence Dashboard Crema Coffee Gandaria.
 
 from pathlib import Path
 import streamlit as st
 from ui import inject_custom_css
 
-# Konfigurasi halaman
+# Konfigurasi halaman Streamlit
 st.set_page_config(
     page_title="Sales Intelligence Dashboard | Crema Coffee Gandaria",
     page_icon="☕",
@@ -15,7 +16,7 @@ st.set_page_config(
 # Injeksi CSS kustom
 inject_custom_css()
 
-# Logo sidebar
+# Logo kedai di sidebar
 logo_path = Path("assets/crema_logo.svg")
 icon_path = Path("assets/crema_icon.svg")
 if logo_path.exists():
@@ -25,7 +26,7 @@ if logo_path.exists():
         size="large"
     )
 
-# Definisi navigasi aplikasi
+# Definisi navigasi empat halaman utama
 overview_page = st.Page(
     "pages/overview.py",
     title="Overview",
@@ -35,13 +36,13 @@ overview_page = st.Page(
 
 menu_performance_page = st.Page(
     "pages/menu_performance.py",
-    title="Menu Performance",
+    title="Menu Engineering Matrix (MEM)",
     icon=":material/restaurant_menu:"
 )
 
 market_basket_page = st.Page(
     "pages/market_basket_analysis.py",
-    title="Market Basket Analysis",
+    title="Market Basket Analysis (MBA)",
     icon=":material/shopping_basket:"
 )
 
@@ -59,3 +60,4 @@ nav = st.navigation([
 ])
 
 nav.run()
+

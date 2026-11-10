@@ -1,13 +1,14 @@
-# Logika bisnis Menu Engineering Matrix (Kasavana & Smith) dan Item Movement.
+# menu_engineering.py
+# Modul Menu Engineering Matrix (Metode Kasavana & Smith, 1982) dan Item Movement.
+# Mengklasifikasikan menu ke dalam 4 kuadran: Stars, Plowhorses, Puzzles, dan Dogs.
 
-from typing import Dict, Any, Tuple
 import numpy as np
 import pandas as pd
 from config import QUADRANT_CONFIG
 
 
-def calculate_item_movement(menu_df: pd.DataFrame) -> Tuple[pd.DataFrame, float]:
-    """Menghitung klasifikasi Fast Moving dan Slow Moving berdasarkan rata-rata kuantitas terjual."""
+def calculate_item_movement(menu_df: pd.DataFrame):
+    """Menghitung status Fast Moving dan Slow Moving berdasarkan rata-rata volume penjualan."""
     if menu_df.empty:
         empty_df = menu_df.copy()
         empty_df["movement_status"] = []
@@ -18,6 +19,7 @@ def calculate_item_movement(menu_df: pd.DataFrame) -> Tuple[pd.DataFrame, float]
     n_menus = len(df)
     avg_quantity = float(total_qty / n_menus) if n_menus > 0 else 0.0
 
+    # Menu di atas atau sama dengan rata-rata dikategorikan Fast Moving
     df["movement_status"] = np.where(
         df["total_sold"] >= avg_quantity,
         "Fast Moving",
@@ -26,8 +28,12 @@ def calculate_item_movement(menu_df: pd.DataFrame) -> Tuple[pd.DataFrame, float]
     return df, avg_quantity
 
 
-def calculate_menu_engineering_matrix(menu_df: pd.DataFrame) -> Dict[str, Any]:
-    """Menghitung matriks 4 kuadran Kasavana & Smith berdasarkan popularitas dan margin per unit."""
+def calculate_menu_engineering_matrix(menu_df: pd.DataFrame):
+    """
+    Menghitung matriks 4 kuadran Kasavana & Smith berdasarkan popularitas dan margin kontribusi per unit.
+    - Popularitas tinggi: Menu Mix % >= 70% / N (Hurdle Rate Kasavana & Smith)
+    - Margin tinggi: Unit Margin >= Rata-rata margin kontribusi seluruh menu
+    """
     if menu_df.empty:
         return {
             "df": pd.DataFrame(),
@@ -46,20 +52,20 @@ def calculate_menu_engineering_matrix(menu_df: pd.DataFrame) -> Dict[str, Any]:
     total_sold = df["total_sold"].sum()
     total_revenue = df["revenue"].sum()
 
-    # 1. Tingkat Popularitas (Menu Mix %)
+    # 1. Hitung Popularitas (Menu Mix %)
     df["menu_mix_pct"] = (df["total_sold"] / total_sold * 100) if total_sold > 0 else 0.0
 
-    # Batas Ambang Popularitas Kasavana & Smith (Hurdle Rate: 70% / N)
+    # Batas ambang popularitas Kasavana & Smith (70% dari rata-rata pangsa pasar)
     popularity_threshold = (0.70 / n_menus * 100) if n_menus > 0 else 0.0
 
-    # 2. Tingkat Profitabilitas (Contribution Margin per unit)
-    # Ambang batas profitabilitas = rata-rata kontribusi margin per unit dari seluruh menu aktif
+    # 2. Batas ambang margin kontribusi per unit (rata-rata CM seluruh menu aktif)
     margin_threshold = float(df["unit_margin"].mean()) if n_menus > 0 else 0.0
 
-    # 3. Penentuan Kuadran
+    # 3. Klasifikasi ke 4 kuadran
     def assign_quadrant(row):
         high_pop = row["menu_mix_pct"] >= popularity_threshold
         high_margin = row["unit_margin"] >= margin_threshold
+
         if high_pop and high_margin:
             return "Stars"
         elif high_pop and not high_margin:
@@ -71,21 +77,21 @@ def calculate_menu_engineering_matrix(menu_df: pd.DataFrame) -> Dict[str, Any]:
 
     df["quadrant"] = df.apply(assign_quadrant, axis=1)
 
-    # 4. Margin Persentase per Menu: (unit_margin / catalog_price) * 100
+    # 4. Margin persentase per menu
     df["margin_pct"] = np.where(
         df["catalog_price"] > 0,
         (df["unit_margin"] / df["catalog_price"] * 100),
         0.0
     )
 
-    # Ringkasan per kuadran
+    # Agregasi jumlah dan pendapatan per kuadran
     counts = df["quadrant"].value_counts().to_dict()
     quadrant_counts = {k: int(counts.get(k, 0)) for k in QUADRANT_CONFIG.keys()}
 
     rev_by_quad = df.groupby("quadrant")["revenue"].sum().to_dict()
     quadrant_revenues = {k: float(rev_by_quad.get(k, 0.0)) for k in QUADRANT_CONFIG.keys()}
 
-    # Kuadran hanya bermakna jika jumlah variasi menu minimal 4
+    # Analisis kuadran bermakna jika terdapat minimal 4 menu aktif
     is_meaningful = n_menus >= 4
 
     return {
@@ -99,4 +105,3 @@ def calculate_menu_engineering_matrix(menu_df: pd.DataFrame) -> Dict[str, Any]:
         "quadrant_revenues": quadrant_revenues,
         "is_meaningful": is_meaningful
     }
-
