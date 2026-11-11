@@ -46,3 +46,22 @@ def test_filter_presets_and_date_change():
     assert len(at.exception) == 0
     assert at.session_state["filter_preset"] == "Bulan Lalu"
     assert at.session_state["filter_start_date"] <= at.session_state["filter_end_date"]
+
+
+def test_custom_date_filter_no_exception():
+    """Memverifikasi bahwa saat pengguna memilih tanggal kustom ('Kustom'), st.pills tidak error StreamlitAPIException."""
+    import datetime as dt
+    abs_path = str(BASE_DIR / "pages/overview.py")
+    at = AppTest.from_file(abs_path, default_timeout=30)
+    at.run()
+    assert len(at.exception) == 0
+
+    # Simulasikan pemilihan tanggal kustom
+    custom_start = dt.date(2026, 1, 1)
+    custom_end = dt.date(2026, 3, 31)
+    date_input = at.date_input(key="w_date_overview")
+    date_input.set_value((custom_start, custom_end)).run()
+    assert len(at.exception) == 0
+    assert at.session_state["filter_preset"] == "Kustom"
+    assert at.session_state["filter_start_date"] == custom_start
+    assert at.session_state["filter_end_date"] == custom_end

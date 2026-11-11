@@ -1,55 +1,59 @@
 # pages/menu_performance.py
-# Halaman Menu Performance: Item Movement, Menu Engineering Matrix, dan Tabel Klasifikasi.
-# Design System "Espresso & Crema" (60/30/10) tanpa ungu/indigo.
+# Halaman Performa Menu Crema Coffee Gandaria.
+# Clean Business Intelligence: 4 kartu kuadran Kasavana & Smith, bar horizontal terlaris (Top 10),
+# scatter matrix dengan 4 area arsir dan marker unik, serta tabel 6 kolom rapi.
 
 import math
 import numpy as np
 import pandas as pd
-import plotly.graph_objects as go
 import streamlit as st
 
 from config import (
-    COLOR_CHART_FAST,
-    COLOR_CHART_SLOW,
-    COLOR_CHART_AVG_LINE,
-    COLOR_CHART_THRESHOLD,
-    QUADRANT_CONFIG,
-    SEASONAL_MENU_ITEMS
+    SEASONAL_MENU_ITEMS,
+    QUADRANT_CONFIG
 )
+from core.tema import t
+from core.format import (
+    rp, rp_jt, format_integer, format_decimal, format_date_id
+)
+from core.chart import (
+    svg_hb, svg_scat
+)
+from core.aset import MOTIF_UAP
 from database import get_date_bounds, get_menu_performance_data
 from filters import render_filter_bar
 from menu_engineering import calculate_item_movement, calculate_menu_engineering_matrix
-from metrics import (
-    format_rupiah,
-    format_rupiah_compact,
-    format_integer,
-    format_decimal,
-    format_title_case
-)
-from ui import inject_custom_css, render_executive_header, apply_chart_theme, is_dark_mode
+from metrics import format_title_case
+from ui import inject_custom_css, render_executive_header, is_dark_mode
 
 inject_custom_css()
-dark = is_dark_mode()
+tok = t()
 
-# Header & Filter Sidebar
+# 1. Header & Filter Dock 1 Kartu
 min_data_date, max_data_date = get_date_bounds()
-filters = render_filter_bar("Menu Performance")
+filters = render_filter_bar("Performa Menu")
 
 start_date = filters["start_date"]
 end_date = filters["end_date"]
 total_days = filters["total_days"]
 
 render_executive_header(
-    title="Menu Performance",
-    subtitle=f"Analisis popularitas Item Movement dan kuadran margin Kasavana & Smith ({total_days} hari aktif)",
-    meta_pills=filters["meta_pills"]
+    title="Performa Menu",
+    subtitle=f"Analisis profitabilitas dan popularitas menu untuk optimasi penawaran ({total_days} hari aktif)."
+)
+
+st.markdown(
+    "<div style='font-size:12px; color:var(--mu); margin:-10px 0 16px 0;'>"
+    "Catatan: Hanya menu resmi YouTap, tanpa transaksi input manual kasir."
+    "</div>",
+    unsafe_allow_html=True
 )
 
 if filters["is_empty_state"]:
     st.info("Pilih minimal satu opsi pada filter di atas untuk menampilkan data.")
     st.stop()
 
-# Ambil data menu resmi (tanpa input manual)
+# 2. Ambil data menu resmi (tanpa input manual)
 raw_menu_df = get_menu_performance_data(
     start_date=start_date,
     end_date=end_date,
@@ -58,402 +62,309 @@ raw_menu_df = get_menu_performance_data(
 )
 
 if raw_menu_df.empty:
-    st.info("Tidak ada data transaksi menu pada filter yang dipilih.")
+    st.markdown(
+        f"""<div style='text-align:center; padding:40px 20px; background:var(--card); border:1px solid var(--border); border-radius:14px; margin:20px 0;'>
+            <div style='color:var(--amber); margin-bottom:12px;'>{MOTIF_UAP}</div>
+            <h3 style='margin:0 0 8px 0; color:var(--text);'>Tidak ada transaksi menu pada periode ini</h3>
+            <p style='color:var(--mu); font-size:13.5px;'>Silakan sesuaikan pilihan tanggal atau kategori pada filter dock di atas.</p>
+        </div>""",
+        unsafe_allow_html=True
+    )
     st.stop()
 
-# Kontrol Filter Khusus Cakupan Menu: Pelacakan Menu Seasonal vs Reguler
-col_status_info, col_seasonal_toggle = st.columns([2.5, 2.2])
-with col_seasonal_toggle:
+# Kontrol Cakupan Menu: Semua | Reguler | Musiman
+col_space, col_scope = st.columns([2.5, 1.5], vertical_alignment="center")
+with col_scope:
     scope_menu = st.segmented_control(
         "Cakupan Menu:",
-        options=["Semua Menu", "Hanya Menu Reguler", "Hanya Menu Seasonal"],
-        default="Semua Menu",
-        key="widget_scope_menu",
-        help="Pilih cakupan menu untuk melacak menu musiman (seasonal) atau fokus hanya pada menu reguler."
+        options=["Semua", "Reguler", "Musiman"],
+        default="Semua",
+        key="widget_scope_menu"
     )
     if scope_menu is None:
-        scope_menu = "Semua Menu"
+        scope_menu = "Semua"
 
-if scope_menu == "Hanya Menu Reguler":
+if scope_menu == "Reguler":
     raw_menu_df = raw_menu_df[~raw_menu_df["is_seasonal"]].copy()
-elif scope_menu == "Hanya Menu Seasonal":
+elif scope_menu == "Musiman":
     raw_menu_df = raw_menu_df[raw_menu_df["is_seasonal"]].copy()
 
-with col_status_info:
-    if scope_menu == "Semua Menu":
-        n_seas = int(raw_menu_df["is_seasonal"].sum())
-        st.markdown(
-            f'<div style="font-size:13.5px; color:var(--text-muted); padding-top:6px;">'
-            f'Menampilkan seluruh menu: <b>{len(raw_menu_df) - n_seas}</b> Menu Reguler & <b>{n_seas}</b> Menu Seasonal / Promo'
-            f'</div>',
-            unsafe_allow_html=True
-        )
-    elif scope_menu == "Hanya Menu Reguler":
-        st.markdown(
-            f'<div style="font-size:13.5px; color:var(--text-muted); padding-top:6px;">'
-            f'Menampilkan hanya <b>Menu Reguler Resmi</b> ({len(raw_menu_df)} varian menu; menu seasonal dikecualikan)'
-            f'</div>',
-            unsafe_allow_html=True
-        )
-    else:
-        st.markdown(
-            f'<div style="font-size:13.5px; color:var(--text-muted); padding-top:6px;">'
-            f'Melacak khusus <b>Menu Seasonal / Promo</b> ({len(raw_menu_df)} varian menu musiman dianalisis)'
-            f'</div>',
-            unsafe_allow_html=True
-        )
+if raw_menu_df.empty:
+    st.info(f"Tidak ada menu untuk cakupan {scope_menu} pada filter yang dipilih.")
+    st.stop()
 
-# Hitung Item Movement & Kuadran Kasavana & Smith
+# 3. Hitung Item Movement & Kuadran Kasavana & Smith
 movement_df, avg_qty_sold = calculate_item_movement(raw_menu_df)
 matrix_res = calculate_menu_engineering_matrix(raw_menu_df)
 matrix_df = matrix_res["df"]
 
-# Tambahkan kolom Nama Menu Title Case
 movement_df["product_name_display"] = movement_df["product_name"].apply(format_title_case)
 matrix_df["product_name_display"] = matrix_df["product_name"].apply(format_title_case)
 
-# 1. Analisis Item Movement
-with st.container(border=True):
-    col_t, col_ctl = st.columns([2.5, 2])
-    with col_t:
-        st.markdown('<div class="section-title" style="margin-top:0;">Item Movement Analysis</div>', unsafe_allow_html=True)
-        st.caption("Klasifikasi menu laris (Fast Moving) dan kurang laku (Slow Moving) berdasarkan rata-rata kuantitas terjual.")
+# Gabungkan info kuadran ke movement_df
+matrix_map = dict(zip(matrix_df["product_name"], matrix_df["quadrant"]))
+matrix_margin = dict(zip(matrix_df["product_name"], matrix_df.get("unit_margin", matrix_df.get("contribution_margin", 0.0))))
+movement_df["kuadran"] = movement_df["product_name"].map(matrix_map).fillna("Dogs")
+movement_df["margin_per_unit"] = movement_df["product_name"].map(matrix_margin).fillna(0.0)
 
-    with col_ctl:
-        c_mode, c_scope = st.columns(2)
-        with c_mode:
-            movement_mode = st.segmented_control(
-                "Urutkan:",
-                options=["By Sales", "By Revenue"],
-                default="By Sales",
-                key="widget_movement_mode"
-            )
-            if movement_mode is None:
-                movement_mode = "By Sales"
+# Hitung jumlah menu per kuadran
+q_counts = matrix_df["quadrant"].value_counts().to_dict()
+count_stars = q_counts.get("Stars", 0)
+count_plow = q_counts.get("Plowhorses", 0)
+count_puzzle = q_counts.get("Puzzles", 0)
+count_dogs = q_counts.get("Dogs", 0)
 
-        with c_scope:
-            scope_mode = st.segmented_control(
-                "Tampilan:",
-                options=["Top 15", "Semua"],
-                default="Top 15",
-                key="widget_movement_scope"
-            )
-            if scope_mode is None:
-                scope_mode = "Top 15"
+if "selected_quadrant_filter" not in st.session_state:
+    st.session_state["selected_quadrant_filter"] = "Semua"
 
-    if movement_mode == "By Sales":
-        sorted_df = movement_df.sort_values(by="total_sold", ascending=True).copy()
-        val_col = "total_sold"
-    else:
-        sorted_df = movement_df.sort_values(by="revenue", ascending=True).copy()
-        val_col = "revenue"
+# 4. Empat Kartu Kuadran Kasavana & Smith (.sc)
+col_q1, col_q2, col_q3, col_q4 = st.columns(4, gap="small")
 
-    if scope_mode == "Top 15":
-        chart_data = sorted_df.tail(15).copy()
-    else:
-        chart_data = sorted_df.copy()
-
-    # Warna batang: Fast Moving (Cobalt Blue #2563EB) vs Slow Moving (Muted Slate #94A3B8)
-    fast_color = COLOR_CHART_FAST
-    slow_color = COLOR_CHART_SLOW
-    bar_colors = [
-        fast_color if status == "Fast Moving" else slow_color
-        for status in chart_data["movement_status"]
-    ]
-
-    fig_move = go.Figure()
-    fig_move.add_trace(go.Bar(
-        y=chart_data["product_name_display"],
-        x=chart_data[val_col],
-        orientation="h",
-        marker_color=bar_colors,
-        text=chart_data[val_col].apply(lambda v: format_integer(v) if val_col == "total_sold" else format_rupiah_compact(v)),
-        textposition="outside",
-        textfont=dict(size=11, color="#94A3B8" if dark else "#475569"),
-        hovertemplate=(
-            "<b>%{y}</b><br>"
-            "Kategori: %{customdata[0]}<br>"
-            "Terjual: %{customdata[1]:,d} porsi<br>"
-            "Omzet: Rp %{customdata[2]:,.0f}<br>"
-            "Status: %{customdata[3]}<extra></extra>"
-        ),
-        customdata=list(zip(
-            chart_data["product_category"],
-            chart_data["total_sold"],
-            chart_data["revenue"],
-            chart_data["movement_status"]
-        ))
-    ))
-
-    # Garis rata-rata pada mode By Sales
-    if movement_mode == "By Sales":
-        avg_line_color = COLOR_CHART_AVG_LINE
-        fig_move.add_vline(
-            x=avg_qty_sold,
-            line_dash="dash",
-            line_color=avg_line_color,
-            line_width=1.5,
-            annotation_text=f"Rata-rata {format_decimal(avg_qty_sold, 1)} porsi",
-            annotation_position="bottom right",
-            annotation_font=dict(color=avg_line_color, size=11, family="Figtree, sans-serif"),
-            annotation_bgcolor="rgba(255, 255, 255, 0.85)" if not dark else "rgba(19, 28, 49, 0.85)"
-        )
-
-    chart_height = max(380, len(chart_data) * 26)
-    apply_chart_theme(fig_move, height=chart_height)
-    fig_move.update_layout(
-        xaxis=dict(title=None, showgrid=True),
-        yaxis=dict(title=None, tickfont=dict(size=11)),
-        margin=dict(l=180, r=60, t=25, b=25)
-    )
-    st.plotly_chart(fig_move, width="stretch", config={"displayModeBar": False})
-
-    # Slot Temuan
-    top5_df = movement_df.sort_values(by="total_sold", ascending=False).head(5)
-    top5_pct = (top5_df["total_sold"].sum() / movement_df["total_sold"].sum() * 100) if movement_df["total_sold"].sum() > 0 else 0
-    st.markdown(
-        f'<div style="background-color: var(--surface-2); border-radius: var(--radius-md); padding: 8px 14px; font-size: 13px; color: var(--text-muted);">'
-        f'<b>Temuan:</b> 5 menu terlaris menyumbang <b>{format_decimal(top5_pct, 1)}%</b> dari seluruh volume pesanan terjual.'
-        f'</div>',
-        unsafe_allow_html=True
-    )
-    st.caption("Porsi penjualan menu dibandingkan garis ambang batas rata-rata kedai.")
-
-# 2. Matriks Menu Engineering (Kasavana & Smith)
-with st.container(border=True):
-    col_mem_t, col_scale_t = st.columns([3, 1])
-    with col_mem_t:
-        st.markdown('<div class="section-title" style="margin-top:0;">Menu Engineering Matrix (Kasavana & Smith)</div>', unsafe_allow_html=True)
-    with col_scale_t:
-        x_scale_mode = st.segmented_control(
-            "Sumbu X:",
-            options=["Linear", "Log"],
-            default="Linear",
-            key="widget_scatter_x_scale",
-            help="Gunakan skala Log jika titik menu berkumpul padat di dekat nilai nol."
-        )
-
-    st.caption(
-        f"Pemetaan portofolio produk Kasavana & Smith (1982) berdasarkan Popularitas Menu (%) "
-        f"dan Margin Kontribusi per unit untuk periode aktif ({total_days} hari). "
-        f"Total volume teranalisis: **{format_integer(matrix_res['total_sold'])} porsi** (Total Omzet: **{format_rupiah(matrix_res['total_revenue'])}**)."
-    )
-
-    if not matrix_res["is_meaningful"]:
-        st.warning("Jumlah menu aktif kurang dari 4 variasi. Analisis kuadran tidak bermakna secara statistik pada jumlah menu yang terlalu sedikit.")
-
-    # 4 Kartu Ringkasan Kuadran (Desain Rapi dengan Bentuk Geometri Konsisten)
-    counts = matrix_df["quadrant"].value_counts().to_dict()
-    q_col1, q_col2, q_col3, q_col4 = st.columns(4)
-    with q_col1:
-        st.markdown(
-            f'<div style="background-color:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-lg); padding:16px; box-shadow:var(--shadow-card);">'
-            f'<div style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#10B981; margin-bottom:4px;">'
-            f'<span style="font-size:14px;">●</span> STARS'
-            f'</div>'
-            f'<div style="font-size:22px; font-weight:800; color:var(--text); margin-bottom:2px;">{counts.get("Stars", 0)} <span style="font-size:12px; font-weight:500; color:var(--text-muted);">menu</span></div>'
-            f'<div style="font-size:11.5px; color:var(--text-muted);">Tinggi Popularitas & Margin</div>'
-            f'</div>', unsafe_allow_html=True
-        )
-    with q_col2:
-        st.markdown(
-            f'<div style="background-color:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-lg); padding:16px; box-shadow:var(--shadow-card);">'
-            f'<div style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#3B82F6; margin-bottom:4px;">'
-            f'<span style="font-size:14px;">■</span> PLOWHORSES'
-            f'</div>'
-            f'<div style="font-size:22px; font-weight:800; color:var(--text); margin-bottom:2px;">{counts.get("Plowhorses", 0)} <span style="font-size:12px; font-weight:500; color:var(--text-muted);">menu</span></div>'
-            f'<div style="font-size:11.5px; color:var(--text-muted);">Tinggi Volume, Rendah Margin</div>'
-            f'</div>', unsafe_allow_html=True
-        )
-    with q_col3:
-        st.markdown(
-            f'<div style="background-color:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-lg); padding:16px; box-shadow:var(--shadow-card);">'
-            f'<div style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#8B5CF6; margin-bottom:4px;">'
-            f'<span style="font-size:14px;">◆</span> PUZZLES'
-            f'</div>'
-            f'<div style="font-size:22px; font-weight:800; color:var(--text); margin-bottom:2px;">{counts.get("Puzzles", 0)} <span style="font-size:12px; font-weight:500; color:var(--text-muted);">menu</span></div>'
-            f'<div style="font-size:11.5px; color:var(--text-muted);">Rendah Volume, Tinggi Margin</div>'
-            f'</div>', unsafe_allow_html=True
-        )
-    with q_col4:
-        st.markdown(
-            f'<div style="background-color:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-lg); padding:16px; box-shadow:var(--shadow-card);">'
-            f'<div style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#F59E0B; margin-bottom:4px;">'
-            f'<span style="font-size:14px;">▲</span> DOGS'
-            f'</div>'
-            f'<div style="font-size:22px; font-weight:800; color:var(--text); margin-bottom:2px;">{counts.get("Dogs", 0)} <span style="font-size:12px; font-weight:500; color:var(--text-muted);">menu</span></div>'
-            f'<div style="font-size:11.5px; color:var(--text-muted);">Rendah Volume & Margin</div>'
-            f'</div>', unsafe_allow_html=True
-        )
-
-    st.write("")
-
-    pop_thresh = matrix_res["popularity_threshold"]
-    margin_thresh = matrix_res["margin_threshold"]
-
-    # Identifikasi menu yang akan ditampilkan label permanen (anti-tabrakan)
-    stars_set = set(matrix_df[matrix_df["quadrant"] == "Stars"]["product_name"])
-    top_pop_set = set(matrix_df.sort_values(by="menu_mix_pct", ascending=False).head(5)["product_name"])
-    top_margin_set = set(matrix_df.sort_values(by="unit_margin", ascending=False).head(3)["product_name"])
-    labeled_menus = stars_set | top_pop_set | top_margin_set
-
-    fig_matrix = go.Figure()
-
-    quad_colors = {
-        "Stars": QUADRANT_CONFIG["Stars"]["color"],
-        "Plowhorses": QUADRANT_CONFIG["Plowhorses"]["color"],
-        "Puzzles": QUADRANT_CONFIG["Puzzles"]["color"],
-        "Dogs": QUADRANT_CONFIG["Dogs"]["color"]
+quadrants_meta = [
+    {
+        "key": "Stars",
+        "title": "Andalan",
+        "color": "var(--am)",
+        "count": count_stars,
+        "meaning": "Laris manis dan untung tinggi. Pertahankan konsistensi rasa.",
+        "tooltip": "Stars: Popularitas tinggi (di atas rata-rata), margin tinggi."
+    },
+    {
+        "key": "Plowhorses",
+        "title": "Laris, Untung Tipis",
+        "color": "var(--bl)",
+        "count": count_plow,
+        "meaning": "Sangat disukai pelanggan. Naikkan margin bertahap via bundling.",
+        "tooltip": "Plowhorses: Popularitas tinggi, margin rendah."
+    },
+    {
+        "key": "Puzzles",
+        "title": "Untung Besar, Kurang Laku",
+        "color": "var(--te)",
+        "count": count_puzzle,
+        "meaning": "Margin tinggi tapi jarang dibeli. Beri sorotan promo / kasir.",
+        "tooltip": "Puzzles: Popularitas rendah, margin tinggi."
+    },
+    {
+        "key": "Dogs",
+        "title": "Perlu Dievaluasi",
+        "color": "var(--sl)",
+        "count": count_dogs,
+        "meaning": "Penjualan dan keuntungan rendah. Pertimbangkan ganti menu.",
+        "tooltip": "Dogs: Popularitas rendah, margin rendah."
     }
+]
 
-    for quad_name, cfg in QUADRANT_CONFIG.items():
-        sub_df = matrix_df[matrix_df["quadrant"] == quad_name].copy()
-        if not sub_df.empty:
-            sub_df["label_text"] = sub_df.apply(
-                lambda r: r["product_name_display"] if r["product_name"] in labeled_menus else None,
-                axis=1
-            )
-            fig_matrix.add_trace(go.Scatter(
-                x=sub_df["menu_mix_pct"],
-                y=sub_df["unit_margin"],
-                mode="markers+text",
-                name=cfg["label"],
-                text=sub_df["label_text"],
-                textposition="top center",
-                textfont=dict(size=10, color="#F8FAFC" if dark else "#0F172A", family="Figtree, sans-serif"),
-                marker=dict(
-                    symbol=cfg["symbol"],
-                    size=10,
-                    color=quad_colors[quad_name],
-                    line=dict(width=1, color="#131C31" if dark else "#FFFFFF")
-                ),
-                hovertemplate=(
-                    "<b>%{customdata[0]}</b> (%{customdata[3]})<br>"
-                    "Kategori: %{customdata[1]}<br>"
-                    "Kuadran: " + quad_name + "<br>"
-                    "Popularitas Menu: %{x:.2f}% (Menu Mix)<br>"
-                    "Margin / unit: Rp %{y:,.0f}<br>"
-                    "Kuantitas Terjual: %{customdata[2]:,d} porsi<extra></extra>"
-                ),
-                customdata=list(zip(
-                    sub_df["product_name_display"],
-                    sub_df["product_category"],
-                    sub_df["total_sold"],
-                    sub_df["is_seasonal"].apply(lambda s: "Seasonal" if s else "Reguler")
-                ))
-            ))
+active_q = st.session_state["selected_quadrant_filter"]
 
-    # Garis Ambang Batas Putus-putus
-    thresh_color = COLOR_CHART_THRESHOLD
-    fig_matrix.add_vline(
-        x=pop_thresh,
-        line_dash="dash",
-        line_color=thresh_color,
-        line_width=1.5,
-        annotation_text=f"Ambang popularitas {format_decimal(pop_thresh, 2)}%",
-        annotation_position="top left",
-        annotation_font=dict(size=10.5, color=thresh_color, family="Figtree, sans-serif")
-    )
-    fig_matrix.add_hline(
-        y=margin_thresh,
-        line_dash="dash",
-        line_color=thresh_color,
-        line_width=1.5,
-        annotation_text=f"Ambang margin {format_rupiah(margin_thresh)}",
-        annotation_position="bottom right",
-        annotation_font=dict(size=10.5, color=thresh_color, family="Figtree, sans-serif")
-    )
-
-    apply_chart_theme(fig_matrix, height=450, is_scatter=True)
-    x_type = "log" if x_scale_mode == "Log" else "linear"
-    fig_matrix.update_layout(
-        xaxis=dict(
-            title=dict(text="Popularitas menu (%)", font=dict(size=12)),
-            type=x_type,
-            tickformat=",.1f" if x_type == "linear" else None
-        ),
-        yaxis=dict(
-            title=dict(text="Margin per unit (Rp)", font=dict(size=12))
-        ),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
-        margin=dict(l=60, r=40, t=35, b=45)
-    )
-    st.plotly_chart(fig_matrix, width="stretch", config={"displayModeBar": True})
-    st.caption("Tingkat Popularitas Menu (%) mengukur persentase porsi penjualan menu dibanding total seluruh pesanan (Menu Mix %).")
-
-# 3. Tabel Detail Kinerja Menu
-with st.container(border=True):
-    st.markdown('<div class="section-title" style="margin-top:0;">Tabel Detail Kinerja Seluruh Menu</div>', unsafe_allow_html=True)
-
-    col_search, col_fquad, col_ftipe = st.columns([2, 1, 1])
-    with col_search:
-        search_kw = st.text_input("Cari nama menu:", placeholder="Ketik nama menu untuk menyaring...", key="search_menu_input")
-    with col_fquad:
-        quad_filter = st.selectbox(
-            "Filter Kuadran:",
-            options=["Semua Kuadran", "Stars", "Plowhorses", "Puzzles", "Dogs"],
-            key="filter_quad_select"
+for col, q in zip([col_q1, col_q2, col_q3, col_q4], quadrants_meta):
+    with col:
+        is_sel = (active_q == q["key"])
+        bg_card = tok["card_raised"] if is_sel else tok["card"]
+        
+        st.markdown(
+            f"""<div class='sc' style='border-top:3px solid {q["color"]}; border-radius:16px 16px 0 0; border-bottom:none; background:{bg_card};'>
+                <div class='sc-body' style='padding:18px 20px;'>
+                    <div style='display:flex; justify-content:space-between; align-items:center;'>
+                        <h4 style='color:{q["color"]}; font-size:14px; margin:0;'>{q["title"]}</h4>
+                        <i class='inf' title='{q["tooltip"]}'>i</i>
+                    </div>
+                    <b style='font-size:26px; margin:8px 0; color:var(--tx);'>{q["count"]} menu</b>
+                    <p style='font-size:12.5px; line-height:1.45; color:var(--mu);'>{q["meaning"]}</p>
+                </div>
+            </div>""",
+            unsafe_allow_html=True
         )
-    with col_ftipe:
-        tipe_filter = st.selectbox(
-            "Filter Tipe Menu:",
-            options=["Semua Tipe", "Reguler Saja", "Seasonal Saja"],
-            key="filter_tipe_select"
+        btn_label = f"✓ Terpilih" if is_sel else f"Pilih {q['title']}"
+        st.markdown("<div class='quadrant-action-btn'>", unsafe_allow_html=True)
+        if st.button(btn_label, key=f"btn_filter_q_{q['key']}", use_container_width=True, type="primary" if is_sel else "secondary"):
+            st.session_state["selected_quadrant_filter"] = "Semua" if is_sel else q["key"]
+            st.rerun()
+        st.markdown("</div>", unsafe_allow_html=True)
+
+st.markdown("<div style='height:16px;'></div>", unsafe_allow_html=True)
+
+# 5. Bar Horizontal Menu Terlaris (Top 10 / Semua) dengan Pure Responsive SVG
+col_bt, col_bctl = st.columns([2.5, 2], vertical_alignment="center")
+with col_bt:
+    pass
+with col_bctl:
+    c_mode, c_scope = st.columns(2)
+    with c_mode:
+        metric_toggle = st.segmented_control(
+            "Metrik:",
+            options=["Jumlah terjual", "Pendapatan"],
+            default="Jumlah terjual",
+            key="widget_metric_toggle"
         )
+        if metric_toggle is None:
+            metric_toggle = "Jumlah terjual"
+    with c_scope:
+        view_scope = st.segmented_control(
+            "Tampilan:",
+            options=["Top 10", "Semua"],
+            default="Top 10",
+            key="widget_view_scope"
+        )
+        if view_scope is None:
+            view_scope = "Top 10"
 
-    # Gabungkan metrik Item Movement dan Matrix
-    merged_detail = pd.merge(
-        matrix_df,
-        movement_df[["product_name", "movement_status"]],
-        on="product_name",
-        how="left"
+metric_key = "revenue" if metric_toggle == "Pendapatan" else "qty"
+top_count = 10 if view_scope == "Top 10" else len(movement_df)
+
+val_col = "total_sold" if metric_toggle == "Jumlah terjual" else "revenue"
+sorted_hb = movement_df.sort_values(by=val_col, ascending=False).copy()
+sorted_hb["total_quantity"] = sorted_hb["total_sold"]
+sorted_hb["total_revenue"] = sorted_hb["revenue"]
+
+top1_menu = sorted_hb.iloc[0]["product_name_display"]
+top1_val = sorted_hb.iloc[0][val_col]
+val_str = f"{format_integer(int(top1_val))} porsi" if val_col == "total_sold" else rp_jt(top1_val)
+desc_hb = f"Menu terlaris nomor 1 adalah {top1_menu} dengan {val_str}."
+
+svg_hb_code = svg_hb(sorted_hb, metric=metric_key, top_n=top_count)
+
+st.markdown(
+    f"""<div class='cd'>
+        <div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;'>
+            <h3>Menu Terlaris</h3>
+        </div>
+        <p class='ds' style='margin:4px 0 12px 0;'>{desc_hb}</p>
+        <div id='c5'>{svg_hb_code}</div>
+    </div>""",
+    unsafe_allow_html=True
+)
+
+st.markdown("<div style='height:16px;'></div>", unsafe_allow_html=True)
+
+# 6. Scatter Matrix Menu Engineering (Kasavana & Smith)
+col_mt, col_mctl = st.columns([2.5, 1.5], vertical_alignment="center")
+with col_mt:
+    pass
+with col_mctl:
+    scale_mode = st.segmented_control(
+        "Skala Sumbu:",
+        options=["Ringkas", "Normal"],
+        default="Ringkas",
+        key="widget_scale_mode",
+        help="Skala ringkas merapatkan sebaran menu agar tidak menumpuk di pojok."
+    )
+    if scale_mode is None:
+        scale_mode = "Ringkas"
+
+pop_series = matrix_df["menu_mix_pct"] if "menu_mix_pct" in matrix_df.columns else matrix_df.get("sales_share_pct", 0.0)
+margin_series = matrix_df["unit_margin"] if "unit_margin" in matrix_df.columns else matrix_df.get("contribution_margin", 0.0)
+scatter_df = pd.DataFrame({
+    "menu": matrix_df["product_name_display"],
+    "pop": pop_series,
+    "margin": margin_series,
+    "kuadran": matrix_df["quadrant"]
+})
+
+ambang_pop = matrix_res.get("popularity_threshold", matrix_res.get("avg_popularity", 0.0))
+ambang_margin = matrix_res.get("margin_threshold", matrix_res.get("avg_margin", 0.0))
+
+svg_scat_code = svg_scat(
+    df=scatter_df,
+    ambang_pop=ambang_pop,
+    ambang_margin=ambang_margin,
+    ringkas=(scale_mode == "Ringkas")
+)
+
+st.markdown(
+    f"""<div class='cd'>
+        <div style='display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;'>
+            <h3>Peta Profitabilitas Menu (Kasavana &amp; Smith)</h3>
+        </div>
+        <p class='ds' style='margin:4px 0 12px 0;'>Memetakan seberapa sering menu dipesan vs keuntungan per porsi.</p>
+        <div id='c6'>{svg_scat_code}</div>
+    </div>""",
+    unsafe_allow_html=True
+)
+
+st.markdown("<div style='height:16px;'></div>", unsafe_allow_html=True)
+
+# 7. Tabel Rincian Menu 6 Kolom
+st.markdown("<h2 class='sec'>Daftar Rincian Menu</h2>", unsafe_allow_html=True)
+
+col_search, col_f_quad = st.columns([2, 1.5], vertical_alignment="center")
+with col_search:
+    search_menu = st.text_input("Cari Menu", placeholder="Ketik nama menu...", label_visibility="collapsed").strip().lower()
+with col_f_quad:
+    filter_quad_opt = st.selectbox(
+        "Saring Kuadran:",
+        options=["Semua", "Stars", "Plowhorses", "Puzzles", "Dogs"],
+        format_func=lambda x: "Semua Kelompok" if x == "Semua" else {
+            "Stars": "Andalan",
+            "Plowhorses": "Laris, Untung Tipis",
+            "Puzzles": "Untung Besar, Kurang Laku",
+            "Dogs": "Perlu Dievaluasi"
+        }.get(x, x),
+        index=["Semua", "Stars", "Plowhorses", "Puzzles", "Dogs"].index(st.session_state["selected_quadrant_filter"]) if st.session_state["selected_quadrant_filter"] in ["Semua", "Stars", "Plowhorses", "Puzzles", "Dogs"] else 0
     )
 
-    merged_detail["Tipe Menu"] = merged_detail.get("is_seasonal", merged_detail["product_name"].isin(SEASONAL_MENU_ITEMS)).apply(
-        lambda x: "Seasonal" if x else "Reguler"
-    )
+filtered_tbl = movement_df.copy()
+if filter_quad_opt != "Semua":
+    filtered_tbl = filtered_tbl[filtered_tbl["kuadran"] == filter_quad_opt]
 
-    if search_kw:
-        merged_detail = merged_detail[
-            merged_detail["product_name"].str.contains(search_kw, case=False, na=False) |
-            merged_detail["product_name_display"].str.contains(search_kw, case=False, na=False)
-        ]
+if search_menu:
+    filtered_tbl = filtered_tbl[filtered_tbl["product_name_display"].str.lower().str.contains(search_menu)]
 
-    if quad_filter != "Semua Kuadran":
-        merged_detail = merged_detail[merged_detail["quadrant"] == quad_filter]
+# Render tabel HTML dengan styling .tw persis reference.html
+def get_quad_badge(q):
+    if q == "Stars":
+        return "<span class='bd a'>Andalan</span>"
+    elif q == "Plowhorses":
+        return "<span class='bd b'>Laris, Untung Tipis</span>"
+    elif q == "Puzzles":
+        return "<span class='bd te'>Untung Besar, Kurang Laku</span>"
+    else:
+        return "<span class='bd sl'>Perlu Dievaluasi</span>"
 
-    if tipe_filter == "Reguler Saja":
-        merged_detail = merged_detail[merged_detail["Tipe Menu"] == "Reguler"]
-    elif tipe_filter == "Seasonal Saja":
-        merged_detail = merged_detail[merged_detail["Tipe Menu"] == "Seasonal"]
+if filtered_tbl.empty:
+    tbody_html = "<tr><td colspan='6' style='color:var(--mu);text-align:center;height:80px;'>Tidak ada menu yang cocok.</td></tr>"
+else:
+    rows = []
+    for i, (_, row) in enumerate(filtered_tbl.iterrows()):
+        r_delay = min(i, 12)
+        rows.append(
+            f"<tr style='--r:{r_delay};'>"
+            f"<td>{row['product_name_display']}</td>"
+            f"<td>{row['product_category']}</td>"
+            f"<td class='r'>{format_integer(int(row['total_sold']))}</td>"
+            f"<td class='r'>{rp(row['revenue'])}</td>"
+            f"<td class='r'>{rp(row['margin_per_unit'])}</td>"
+            f"<td>{get_quad_badge(row['kuadran'])}</td>"
+            f"</tr>"
+        )
+    tbody_html = "".join(rows)
 
-    # Simbol kuadran
-    quad_symbols = {
-        "Stars": "● Stars",
-        "Plowhorses": "■ Plowhorses",
-        "Puzzles": "◆ Puzzles",
-        "Dogs": "▲ Dogs"
-    }
+table_full_html = f"""
+<div class='tw'>
+    <table>
+        <thead>
+            <tr>
+                <th>Menu</th>
+                <th>Kategori</th>
+                <th class='r'>Terjual</th>
+                <th class='r'>Pendapatan</th>
+                <th class='r'>Untung per Porsi</th>
+                <th>Kelompok</th>
+            </tr>
+        </thead>
+        <tbody>
+            {tbody_html}
+        </tbody>
+    </table>
+</div>
+"""
+st.markdown(table_full_html, unsafe_allow_html=True)
 
-    display_tbl = pd.DataFrame()
-    display_tbl["Nama Menu"] = merged_detail["product_name_display"]
-    display_tbl["Tipe"] = merged_detail["Tipe Menu"]
-    display_tbl["Kategori"] = merged_detail["product_category"]
-    display_tbl["Terjual (Porsi)"] = merged_detail["total_sold"].apply(format_integer)
-    display_tbl["Total Omzet"] = merged_detail["revenue"].apply(format_rupiah)
-    display_tbl["Item Movement"] = merged_detail["movement_status"]
-    display_tbl["Margin per Unit"] = merged_detail["unit_margin"].apply(format_rupiah)
-    display_tbl["Popularitas Menu (%)"] = merged_detail["menu_mix_pct"].apply(lambda x: f"{x:.2f}%".replace(".", ","))
-    display_tbl["Kuadran"] = merged_detail["quadrant"].map(quad_symbols)
-
-    st.dataframe(
-        display_tbl,
-        column_config={
-            "Popularitas Menu (%)": st.column_config.TextColumn(
-                "Popularitas Menu (%)",
-                help="Persentase porsi penjualan menu ini terhadap seluruh menu terjual (istilah teknis: Menu Mix %)"
-            ),
-        },
-        width="stretch",
-        hide_index=True
-    )
+# 8. Metodologi Analisis dalam Details Accordion
+st.markdown(
+    """<details>
+        <summary>Tentang Analisis Menu Engineering &amp; Parameter Perhitungan</summary>
+        <p>Menu dipetakan berdasarkan popularitas penjualan dan untung per porsi, lalu dibagi menjadi empat kelompok: Andalan, Laris Untung Tipis, Untung Besar Kurang Laku, dan Perlu Dievaluasi.</p>
+    </details>""",
+    unsafe_allow_html=True
+)

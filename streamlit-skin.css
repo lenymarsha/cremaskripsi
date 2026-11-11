@@ -1,0 +1,358 @@
+/* streamlit-skin.css */
+/* Lapisan kedua dimuat setelah reference.css untuk menimpa elemen bawaan Streamlit secara presisi */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Bricolage+Grotesque:wght@500;700&family=Dancing+Script:wght@600&display=swap');
+
+:root {
+  /* Alias token lama ke token resmi reference.css */
+  --border: var(--bd);
+  --text: var(--tx);
+  --text2: var(--mu);
+  --text3: var(--sl);
+  --amber: var(--am);
+  --blue: var(--bl);
+  --blue-soft: var(--bls);
+  --teal: var(--te);
+  --slate: var(--sl);
+  --up-bg: var(--upb);
+  --down-bg: var(--dnb);
+  --card-raised: var(--raised);
+  --card_raised: var(--raised);
+  --sidebar: var(--sb);
+}
+
+/* Sembunyikan elemen framework Streamlit yang tidak diperlukan */
+#MainMenu, header[data-testid="stHeader"], footer, div[data-testid="stToolbar"], #pal, .pal {
+  display: none !important;
+}
+
+/* Reset wadah aplikasi utama */
+html, body, .stApp, [data-testid="stAppViewContainer"], section[data-testid="stMain"] {
+  background: var(--bg) !important;
+  color: var(--tx) !important;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* Padding & max-width container utama sesuai SPEC.md */
+.block-container, div[data-testid="stMainBlockContainer"] {
+  padding: 0 8px 56px 8px !important;
+  max-width: 1380px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+}
+
+/* Gap stVerticalBlock dan stHorizontalBlock menjadi 20px */
+div[data-testid="stVerticalBlock"] {
+  gap: 20px !important;
+}
+div[data-testid="stHorizontalBlock"] {
+  gap: 20px !important;
+}
+
+/* Netralkan wrapper heading Emotion bawaan Streamlit */
+div.st-emotion-cache-1pzq0zb, [class*="st-emotion-cache"]:has(> :is(h1,h2,h3)) {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: contents !important;
+}
+span[data-testid="stHeaderActionElements"], [class*="st-emotion-cache-gi0tri"], [class*="st-emotion-cache-he7b90"] {
+  display: none !important;
+}
+
+/* Tipografi Heading */
+h1, .pg h1 {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  line-height: normal !important;
+  letter-spacing: -.02em !important;
+  margin: 0 0 6px 0 !important;
+  color: var(--tx) !important;
+}
+h2.sec {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.01em !important;
+  margin: 28px 0 12px 0 !important;
+  color: var(--tx) !important;
+}
+h3, .cd h3 {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: normal !important;
+  margin: 0 !important;
+  color: var(--tx) !important;
+}
+.ds {
+  font-size: 13.5px !important;
+  color: var(--mu) !important;
+  margin: 6px 0 20px 0 !important;
+}
+.fr {
+  display: inline-block !important;
+  margin-left: 10px !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  background: var(--card) !important;
+  border: 1px solid var(--bd) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--mu) !important;
+}
+[data-theme="light"] .fr {
+  border-color: transparent !important;
+  box-shadow: 0 1px 4px rgba(15,31,61,.08) !important;
+}
+
+/* Delta Comparison Badges */
+.badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 3px 8px !important;
+  border-radius: 6px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: .02em !important;
+  font-variant-numeric: tabular-nums !important;
+}
+.badge.up {
+  background: var(--upb) !important;
+  color: var(--up) !important;
+}
+.badge.dn {
+  background: var(--dnb) !important;
+  color: var(--dn) !important;
+}
+.badge.neu {
+  background: var(--raised) !important;
+  color: var(--mu) !important;
+}
+.kc.m .badge.up {
+  background: rgba(31,169,113,.22) !important;
+  color: #4EE2A8 !important;
+}
+.kc.m .badge.dn {
+  background: rgba(229,72,77,.22) !important;
+  color: #FFA2A5 !important;
+}
+.kc.m .badge.neu {
+  background: rgba(255,255,255,.15) !important;
+  color: #DCE6F7 !important;
+}
+
+/* Sidebar Floating Styling Sesuai SPEC.md */
+section[data-testid="stSidebar"] {
+  background: var(--sb) !important;
+  color: #DCE6F7 !important;
+  border-right: 1px solid rgba(255,255,255,.06) !important;
+  box-shadow: 0 8px 24px rgba(11,42,92,.14) !important;
+  width: 280px !important;
+  min-width: 280px !important;
+  position: sticky !important;
+  top: 16px !important;
+  height: calc(100vh - 32px) !important;
+  border-radius: 16px !important;
+  padding: 0 !important;
+  margin: 16px 0 16px 16px !important;
+  overflow: hidden !important;
+  transition: width .2s ease !important;
+  z-index: 100 !important;
+}
+section[data-testid="stSidebar"] > div:first-child {
+  padding: 20px 16px !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+}
+section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+
+/* Nav Item 48px Radius 10px Sesuai SPEC.md */
+[data-testid="stPageLink-NavLink"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  height: 48px !important;
+  padding: 0 14px !important;
+  border-radius: 10px !important;
+  color: #DCE6F7 !important;
+  text-decoration: none !important;
+  margin-bottom: 6px !important;
+  font-weight: 500 !important;
+  font-size: 14px !important;
+  transition: all .15s ease !important;
+}
+[data-testid="stPageLink-NavLink"]:hover {
+  background: rgba(255,255,255,.07) !important;
+  color: #fff !important;
+}
+[data-testid="stPageLink-NavLink"]:hover svg {
+  transform: translateX(2px) !important;
+}
+[data-testid="stPageLink-NavLink"][aria-current="page"],
+[data-testid="stPageLink-NavLink"]:has([aria-current="page"]) {
+  background: var(--nav2) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  position: relative !important;
+}
+[data-testid="stPageLink-NavLink"][aria-current="page"]::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 12px !important;
+  bottom: 12px !important;
+  width: 3px !important;
+  border-radius: 3px !important;
+  background: #fff !important;
+  animation: gy .25s ease-out !important;
+}
+
+/* 3D Theme Toggle Pill Sesuai SPEC.md */
+.st-key-theme_toggle button {
+  position: relative !important;
+  width: 100% !important;
+  height: 52px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  cursor: pointer !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  letter-spacing: .07em !important;
+  transition: 0.15s ease !important;
+  background: linear-gradient(180deg,#fff,#E4EBF7) !important;
+  box-shadow: 0 6px 16px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.9) !important;
+  color: #0E3A54 !important;
+  margin-top: 12px !important;
+}
+.st-key-theme_toggle button:hover {
+  transform: translateY(-1px) !important;
+}
+[data-theme="dark"] .st-key-theme_toggle button {
+  background: linear-gradient(180deg,#34375C,#1F2240) !important;
+  box-shadow: 0 10px 24px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.05) inset,0 0 18px rgba(120,110,255,.25) !important;
+  color: #D9DCF5 !important;
+}
+
+/* Filter Dock Top Bar Sesuai SPEC.md */
+div.st-key-filter_dock {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+div.st-key-filter_dock [data-testid="stPopover"] > button {
+  background: var(--card) !important;
+  border: 1px solid var(--bd) !important;
+  border-radius: 8px !important;
+  color: var(--tx) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  height: 40px !important;
+  padding: 0 12px !important;
+  box-shadow: 0 1px 4px rgba(15,31,61,.08) !important;
+  transition: all .15s ease !important;
+}
+[data-theme="light"] div.st-key-filter_dock [data-testid="stPopover"] > button {
+  border-color: transparent !important;
+}
+div.st-key-filter_dock [data-testid="stPopover"] > button:hover {
+  border-color: var(--bl) !important;
+}
+
+/* Preset Pills Sesuai SPEC.md */
+[data-testid="stPills"] {
+  background: var(--card) !important;
+  border: 1px solid var(--bd) !important;
+  border-radius: 10px !important;
+  padding: 4px !important;
+  gap: 2px !important;
+  box-shadow: 0 1px 4px rgba(15,31,61,.08) !important;
+  display: inline-flex !important;
+}
+[data-theme="light"] [data-testid="stPills"] {
+  border-color: transparent !important;
+}
+[data-testid="stPills"] button {
+  border-radius: 8px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 0 16px !important;
+  height: 32px !important;
+  border: none !important;
+  color: var(--tx) !important;
+  background: transparent !important;
+  transition: background-color .15s, color .15s, transform .1s !important;
+}
+[data-testid="stPills"] button:hover {
+  border-color: var(--bl) !important;
+}
+[data-testid="stPills"] button[aria-selected="true"] {
+  background: var(--navy) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+[data-theme="dark"] [data-testid="stPills"] button[aria-selected="true"] {
+  background: var(--bl) !important;
+  color: #0A101E !important;
+}
+
+/* Sembunyikan elemen tambahan yang tidak ada di referensi */
+.seg-label .dot, .bar-mini, .meta-pills-row {
+  display: none !important;
+}
+
+/* Segmented Control diskin menjadi .seg */
+[data-testid="stSegmentedControl"] {
+  background: var(--raised) !important;
+  border: 1px solid var(--bd) !important;
+  border-radius: 8px !important;
+  padding: 2px !important;
+}
+[data-testid="stSegmentedControl"] button {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  height: 32px !important;
+  border-radius: 6px !important;
+  border: none !important;
+}
+[data-testid="stSegmentedControl"] button[aria-selected="true"] {
+  background: var(--card) !important;
+  color: var(--tx) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 3px rgba(15,31,61,.08) !important;
+}
+
+/* Dropzone Dashed Kartu Unggah Data Management */
+div.st-key-dz_upload {
+  border: 1.5px dashed var(--bd) !important;
+  border-radius: 12px !important;
+  padding: 16px 20px !important;
+  background: var(--raised) !important;
+}
+div.st-key-dz_upload [data-testid="stFileUploader"] {
+  padding: 0 !important;
+}
+
+/* Kartu Ekspor .ex2 di Data Management */
+div.st-key-card_export button[data-testid="stBaseButton-primary"] {
+  width: 360px !important;
+  height: 48px !important;
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+}

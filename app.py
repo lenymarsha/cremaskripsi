@@ -1,10 +1,11 @@
 # app.py
 # Konfigurasi aplikasi dan navigasi Sales Intelligence Dashboard Crema Coffee Gandaria.
-# Pendekatan Clean Business Intelligence (Anti-AI-Slop UI/UX).
+# Clean Business Intelligence terpadu dengan design tokens Petrol (Light & Dark),
+# routing 4 halaman aktif, filter dock reaktif, dan backend database SQLite.
 
 from pathlib import Path
 import streamlit as st
-from ui import inject_custom_css, render_sidebar_theme_toggle
+from ui import inject_custom_css, render_sidebar_content
 
 # Konfigurasi halaman Streamlit
 st.set_page_config(
@@ -14,24 +15,14 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Injeksi CSS kustom
+# Injeksi CSS kustom terpadu
 inject_custom_css()
 
-# Logo kedai di sidebar
-logo_path = Path("assets/crema_logo.svg")
-icon_path = Path("assets/crema_icon.svg")
-if logo_path.exists():
-    st.logo(
-        str(logo_path),
-        icon_image=str(icon_path) if icon_path.exists() else None,
-        size="large"
-    )
-
-# Definisi navigasi empat halaman utama (Nama ringkas & tidak terpotong di lebar 1366px)
+# Definisi navigasi empat halaman utama
 overview_page = st.Page(
     "pages/overview.py",
     title="Ringkasan",
-    icon=":material/dashboard:",
+    icon=":material/space_dashboard:",
     default=True
 )
 
@@ -43,7 +34,7 @@ menu_performance_page = st.Page(
 
 market_basket_page = st.Page(
     "pages/market_basket_analysis.py",
-    title="Menu Sering Dibeli Bareng",
+    title="Sering Dibeli Bareng",
     icon=":material/shopping_basket:"
 )
 
@@ -53,14 +44,24 @@ data_management_page = st.Page(
     icon=":material/database:"
 )
 
+pages_dict = {
+    "overview": overview_page,
+    "menu": menu_performance_page,
+    "mba": market_basket_page,
+    "data": data_management_page
+}
+
+# Sembunyikan navigasi default Streamlit agar digantikan oleh sidebar kustom kita
 nav = st.navigation([
     overview_page,
     menu_performance_page,
     market_basket_page,
     data_management_page
-])
+], position="hidden")
 
+# Render sidebar kustom dengan brand, link halaman, kartu data terakhir, dan toggle tema 3D
 with st.sidebar:
-    render_sidebar_theme_toggle()
+    render_sidebar_content(pages_dict)
 
+# Jalankan halaman aktif
 nav.run()
