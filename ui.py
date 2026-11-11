@@ -84,24 +84,25 @@ def render_sidebar_content(pages_dict: Dict[str, Any]):
 
     is_collapsed = st.session_state["sb_collapsed"]
 
-    # 1. Blok Brand + Tombol Collapse « / »
-    col_brand, col_btn = st.columns([4, 1], vertical_alignment="center")
-    with col_brand:
-        st.markdown(
-            """<div class='brand'>
-                <div class='lg'>C</div>
-                <div class='lb'>
-                    <div class='bn'>Crema Coffee</div>
-                    <div class='bs'>GANDARIA</div>
-                </div>
-            </div>""",
-            unsafe_allow_html=True
-        )
+    # 1. Baris Tombol Collapse « / » di kanan atas (Sesuai .sbt reference.html)
+    col_sp, col_btn = st.columns([4, 1])
     with col_btn:
         collapse_icon = "»" if is_collapsed else "«"
         if st.button(collapse_icon, key="btn_sidebar_collapse", help="Perkecil / Perluas Bilah Sisi"):
             st.session_state["sb_collapsed"] = not is_collapsed
             st.rerun()
+
+    # Blok Brand Penuh (Lebar Penuh, Tidak Terpotong)
+    st.markdown(
+        """<div class='brand'>
+<div class='lg'>C</div>
+<div class='lb'>
+<div class='bn'>Crema Coffee</div>
+<div class='bs'>GANDARIA</div>
+</div>
+</div>""",
+        unsafe_allow_html=True
+    )
 
     # 2. Navigasi Halaman menggunakan st.page_link (48px tinggi, 10px radius)
     st.page_link(pages_dict["overview"], label="Ringkasan", icon=":material/space_dashboard:")
@@ -192,27 +193,27 @@ def render_kpi_hero(
             b_txt = f"{d.get('arrow', '')} {d.get('val', '')} {d.get('label', '')}".strip()
             rev_delta_html = f"<div style='margin:6px 0 2px 0;'><span class='badge {b_cls}'>{b_txt}</span></div>"
 
-        st.markdown(
-            f"""<div class='kc m'>
-                <svg class='wv w1' viewBox='0 0 1200 120' preserveAspectRatio='none' aria-hidden='true'>
-                    <path d='M0 70C100 30 200 110 300 70C400 30 500 110 600 70C700 30 800 110 900 70C1000 30 1100 110 1200 70V120H0Z'/>
-                </svg>
-                <svg class='wv w2' viewBox='0 0 1200 120' preserveAspectRatio='none' aria-hidden='true'>
-                    <path d='M0 70C100 30 200 110 300 70C400 30 500 110 600 70C700 30 800 110 900 70C1000 30 1100 110 1200 70V120H0Z'/>
-                </svg>
-                <svg class='wv w3' viewBox='0 0 1200 120' preserveAspectRatio='none' aria-hidden='true'>
-                    <path d='M0 70C100 30 200 110 300 70C400 30 500 110 600 70C700 30 800 110 900 70C1000 30 1100 110 1200 70V120H0Z'/>
-                </svg>
-                <span>Total Pendapatan <i class='inf' title='Jumlah seluruh nilai penjualan pada periode yang dipilih.'>i</i></span>
-                <b>{rp(total_rev)}</b>
-                {rev_delta_html}
-                <div class='ms'>
-                    <div><small>Rata-rata per hari</small><strong>{rp(daily_avg)}</strong></div>
-                    <div><small>Bulan tertinggi</small><strong>{peak_label}</strong></div>
-                </div>
-            </div>""",
-            unsafe_allow_html=True
+        hero_html = (
+            f"<div class='kc m'>"
+            f"<svg class='wv w1' viewBox='0 0 1200 120' preserveAspectRatio='none' aria-hidden='true'>"
+            f"<path d='M0 70C100 30 200 110 300 70C400 30 500 110 600 70C700 30 800 110 900 70C1000 30 1100 110 1200 70V120H0Z'/>"
+            f"</svg>"
+            f"<svg class='wv w2' viewBox='0 0 1200 120' preserveAspectRatio='none' aria-hidden='true'>"
+            f"<path d='M0 70C100 30 200 110 300 70C400 30 500 110 600 70C700 30 800 110 900 70C1000 30 1100 110 1200 70V120H0Z'/>"
+            f"</svg>"
+            f"<svg class='wv w3' viewBox='0 0 1200 120' preserveAspectRatio='none' aria-hidden='true'>"
+            f"<path d='M0 70C100 30 200 110 300 70C400 30 500 110 600 70C700 30 800 110 900 70C1000 30 1100 110 1200 70V120H0Z'/>"
+            f"</svg>"
+            f"<span>Total Pendapatan <i class='inf' title='Jumlah seluruh nilai penjualan pada periode yang dipilih.'>i</i></span>"
+            f"<b>{rp(total_rev)}</b>"
+            f"{rev_delta_html}"
+            f"<div class='ms'>"
+            f"<div><small>Rata-rata per hari</small><strong>{rp(daily_avg)}</strong></div>"
+            f"<div><small>Bulan tertinggi</small><strong>{peak_label}</strong></div>"
+            f"</div>"
+            f"</div>"
         )
+        st.markdown(hero_html, unsafe_allow_html=True)
 
     with col_compact:
         r1_c1, r1_c2 = st.columns(2, gap="small")
@@ -225,11 +226,11 @@ def render_kpi_hero(
                 ord_sub = f"<span class='badge {b_cls}'>{b_txt}</span>"
 
             st.markdown(
-                f"""<div class='kc'>
-                    <span>Jumlah Transaksi <i class='inf' title='Banyaknya nota transaksi yang tercatat.'>i</i></span>
-                    <b>{format_integer(orders)}</b>
-                    <small>{ord_sub}</small>
-                </div>""",
+                f"<div class='kc'>"
+                f"<span>Jumlah Transaksi <i class='inf' title='Banyaknya nota transaksi yang tercatat.'>i</i></span>"
+                f"<b>{format_integer(orders)}</b>"
+                f"<small>{ord_sub}</small>"
+                f"</div>",
                 unsafe_allow_html=True
             )
         with r1_c2:
@@ -241,11 +242,11 @@ def render_kpi_hero(
                 aov_sub = f"<span class='badge {b_cls}'>{b_txt}</span>"
 
             st.markdown(
-                f"""<div class='kc'>
-                    <span>Rata-rata Belanja <i class='inf' title='Total pendapatan dibagi jumlah transaksi.'>i</i></span>
-                    <b>{rp(aov)}</b>
-                    <small>{aov_sub}</small>
-                </div>""",
+                f"<div class='kc'>"
+                f"<span>Rata-rata Belanja <i class='inf' title='Total pendapatan dibagi jumlah transaksi.'>i</i></span>"
+                f"<b>{rp(aov)}</b>"
+                f"<small>{aov_sub}</small>"
+                f"</div>",
                 unsafe_allow_html=True
             )
 
@@ -261,11 +262,11 @@ def render_kpi_hero(
                 bs_sub = f"<span class='badge {b_cls}'>{b_txt}</span>"
 
             st.markdown(
-                f"""<div class='kc'>
-                    <span>Rata-rata Item <i class='inf' title='Rata-rata jumlah item dalam satu transaksi.'>i</i></span>
-                    <b>{format_decimal(basket_size)} item</b>
-                    <small>{bs_sub}</small>
-                </div>""",
+                f"<div class='kc'>"
+                f"<span>Rata-rata Item <i class='inf' title='Rata-rata jumlah item dalam satu transaksi.'>i</i></span>"
+                f"<b>{format_decimal(basket_size)} item</b>"
+                f"<small>{bs_sub}</small>"
+                f"</div>",
                 unsafe_allow_html=True
             )
         with r2_c2:
@@ -277,11 +278,11 @@ def render_kpi_hero(
                 is_sub = f"<span class='badge {b_cls}'>{b_txt}</span>"
 
             st.markdown(
-                f"""<div class='kc'>
-                    <span>Total Item Terjual <i class='inf' title='Jumlah seluruh porsi dan item yang terjual.'>i</i></span>
-                    <b>{format_integer(items_sold)}</b>
-                    <small>{is_sub}</small>
-                </div>""",
+                f"<div class='kc'>"
+                f"<span>Total Item Terjual <i class='inf' title='Jumlah seluruh porsi dan item yang terjual.'>i</i></span>"
+                f"<b>{format_integer(items_sold)}</b>"
+                f"<small>{is_sub}</small>"
+                f"</div>",
                 unsafe_allow_html=True
             )
 

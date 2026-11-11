@@ -56,10 +56,14 @@ def test_custom_date_filter_no_exception():
     at.run()
     assert len(at.exception) == 0
 
-    # Simulasikan pemilihan tanggal kustom
+    # Simulasikan pemilihan periode Rentang Kustom
     custom_start = dt.date(2026, 1, 1)
     custom_end = dt.date(2026, 3, 31)
-    date_input = at.date_input(key="w_date_overview")
+    sel_period = at.selectbox(key="w_sel_period_overview")
+    sel_period.select("Rentang Kustom...").run()
+    assert len(at.exception) == 0
+
+    date_input = at.date_input(key="w_custom_date_overview")
     date_input.set_value((custom_start, custom_end)).run()
     assert len(at.exception) == 0
     assert at.session_state["filter_preset"] == "Kustom"
