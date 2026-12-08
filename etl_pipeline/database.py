@@ -1,14 +1,19 @@
 import logging
 from pathlib import Path
 from sqlalchemy import create_engine, text
-from etl_pipeline.config import DATABASE_URL, DDL_FILE, DB_NAME
+from etl_pipeline.config import get_database_url, normalize_db_url, DDL_FILE, DB_NAME
 
 logger = logging.getLogger(__name__)
 
 
-def get_db_engine(connection_url=DATABASE_URL):
-    # Membuat koneksi ke PostgreSQL
-    return create_engine(connection_url)
+def get_db_engine(connection_url=None):
+    """Membuat koneksi SQLAlchemy ke PostgreSQL dengan pool_pre_ping untuk stabilitas cloud."""
+    url = normalize_db_url(connection_url) if connection_url else get_database_url()
+    return create_engine(url, pool_pre_ping=True, pool_size=5, max_overflow=10)
+
+
+# Alias untuk keseragaman panggilan database
+get_engine = get_db_engine
 
 
 def test_connection(engine=None, db_name=DB_NAME):

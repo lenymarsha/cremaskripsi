@@ -6,8 +6,12 @@ import os
 import pytest
 import pandas as pd
 from sqlalchemy import text
-from etl import validate_file, compute_file_hash, execute_incremental_etl
-from database import get_engine
+try:
+    from etl_pipeline import validate_file, compute_file_hash, execute_incremental_etl
+    from etl_pipeline.database import get_engine
+except ImportError:
+    from etl import validate_file, compute_file_hash, execute_incremental_etl
+    from database import get_engine
 
 
 class MockUploadedFile:

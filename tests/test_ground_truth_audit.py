@@ -11,19 +11,35 @@ import io
 import sqlite3
 import pandas as pd
 
-from database import (
-    get_overview_kpis,
-    get_kpi_comparison,
-    get_date_bounds,
-    get_filter_options,
-    get_menu_performance_data,
-    get_raw_market_basket_transactions,
-    get_all_transaction_audit_data
-)
-from menu_engineering import calculate_menu_engineering_matrix
-from basket_analysis import mine_association_rules, merge_menu_variants
-from excel_export import generate_three_sheet_excel
-import config
+try:
+    from core.database import (
+        get_overview_kpis,
+        get_kpi_comparison,
+        get_date_bounds,
+        get_filter_options,
+        get_menu_performance_data,
+        get_raw_market_basket_transactions,
+        get_all_transaction_audit_data
+    )
+    from core.menu_engineering import calculate_menu_engineering_matrix
+    from core.basket_analysis import mine_association_rules, merge_menu_variants
+    from core.excel_export import generate_three_sheet_excel
+    from etl_pipeline import config
+except ImportError:
+    from database import (
+        get_overview_kpis,
+        get_kpi_comparison,
+        get_date_bounds,
+        get_filter_options,
+        get_menu_performance_data,
+        get_raw_market_basket_transactions,
+        get_all_transaction_audit_data
+    )
+    from menu_engineering import calculate_menu_engineering_matrix
+    from basket_analysis import mine_association_rules, merge_menu_variants
+    from excel_export import generate_three_sheet_excel
+    import config
+
 
 
 def test_ground_truth_kpis():
@@ -31,7 +47,10 @@ def test_ground_truth_kpis():
     min_d, max_d = get_date_bounds()
     cats, pays = get_filter_options()
 
-    from database import get_engine
+    try:
+        from etl_pipeline.database import get_engine
+    except ImportError:
+        from database import get_engine
     from sqlalchemy import text
     engine = get_engine()
 

@@ -1,13 +1,18 @@
 # app.py
-# Konfigurasi aplikasi dan navigasi Sales Intelligence Dashboard Crema Coffee Gandaria.
-# Clean Business Intelligence terpadu dengan design tokens Petrol (Light & Dark),
-# routing 4 halaman aktif, filter dock reaktif, dan backend database SQLite.
+# File utama untuk menjalankan aplikasi dashboard Crema Coffee Gandaria
 
+import sys
 from pathlib import Path
-import streamlit as st
-from ui import inject_custom_css, render_sidebar_content
 
-# Konfigurasi halaman Streamlit
+ROOT_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT_DIR / "core"))
+sys.path.insert(0, str(ROOT_DIR / "etl_pipeline"))
+sys.path.insert(0, str(ROOT_DIR))
+
+import streamlit as st
+from core.ui import inject_custom_css, render_sidebar_content
+
+# Mengatur konfigurasi dasar tampilan halaman website
 st.set_page_config(
     page_title="Crema Coffee Sales Intelligence",
     page_icon="☕",
@@ -15,53 +20,58 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Injeksi CSS kustom terpadu
+# Memasang gaya tampilan visual (CSS) agar antarmuka terlihat rapi dan elegan
 inject_custom_css()
 
-# Definisi navigasi empat halaman utama
-overview_page = st.Page(
+# Mendaftarkan setiap file halaman yang ada di dalam folder pages
+halaman_ringkasan = st.Page(
     "pages/overview.py",
     title="Ringkasan",
     icon=":material/space_dashboard:",
     default=True
 )
 
-menu_performance_page = st.Page(
+halaman_performa_menu = st.Page(
     "pages/menu_performance.py",
     title="Performa Menu",
-    icon=":material/restaurant_menu:"
+    icon=":material/flatware:"
 )
 
-market_basket_page = st.Page(
+halaman_sering_dibeli_bareng = st.Page(
     "pages/market_basket_analysis.py",
     title="Sering Dibeli Bareng",
     icon=":material/shopping_basket:"
 )
 
-data_management_page = st.Page(
+halaman_kelola_data = st.Page(
     "pages/data_management.py",
     title="Data",
     icon=":material/database:"
 )
 
-pages_dict = {
-    "overview": overview_page,
-    "menu": menu_performance_page,
-    "mba": market_basket_page,
-    "data": data_management_page
+# Mengelompokkan semua objek halaman ke dalam satu list untuk navigasi aplikasi
+daftar_semua_halaman = [
+    halaman_ringkasan,
+    halaman_performa_menu,
+    halaman_sering_dibeli_bareng,
+    halaman_kelola_data
+]
+
+# Menyiapkan dictionary agar fungsi sidebar dapat mengenali rute tiap halaman
+kamus_halaman = {
+    "overview": halaman_ringkasan,
+    "menu": halaman_performa_menu,
+    "mba": halaman_sering_dibeli_bareng,
+    "data": halaman_kelola_data
 }
 
-# Sembunyikan navigasi default Streamlit agar digantikan oleh sidebar kustom kita
-nav = st.navigation([
-    overview_page,
-    menu_performance_page,
-    market_basket_page,
-    data_management_page
-], position="hidden")
+# Mengatur navigasi Streamlit dengan posisi tersembunyi karena menu dibuat khusus di sidebar
+navigasi_aplikasi = st.navigation(daftar_semua_halaman, position="hidden")
 
-# Render sidebar kustom dengan brand, link halaman, kartu data terakhir, dan toggle tema 3D
+# Menampilkan logo, menu navigasi, kartu info data, dan tombol ganti tema di panel sidebar kiri
 with st.sidebar:
-    render_sidebar_content(pages_dict)
+    render_sidebar_content(kamus_halaman)
 
-# Jalankan halaman aktif
-nav.run()
+# Menjalankan halaman yang sedang aktif dipilih pengguna
+navigasi_aplikasi.run()
+

@@ -5,7 +5,7 @@ import datetime as dt
 import calendar
 import pytest
 from sqlalchemy import text
-from database import (
+from core.database import (
     get_engine,
     get_date_bounds,
     get_filter_options,
@@ -14,7 +14,7 @@ from database import (
     get_excluded_manual_revenue,
     get_monthly_revenue_trend
 )
-from config import (
+from etl_pipeline.config import (
     QUADRANT_CONFIG,
     COLOR_PRIMARY,
     COLOR_PRIMARY_HOVER,
@@ -111,17 +111,17 @@ def test_quadrant_marker_shapes_differ():
     unique_symbols = set(symbols)
     assert len(unique_symbols) == 4, f"Bentuk marker harus unik untuk keempat kuadran: {symbols}"
     assert "circle" in symbols
-    assert "square" in symbols
+    assert "star" in symbols
     assert "diamond" in symbols
     assert "triangle-up" in symbols
 
 
 def test_palette_tailwind_strictness():
-    """Uji konsistensi palet: Seluruh kode warna utama menggunakan palet resmi Tailwind CSS."""
-    assert COLOR_PRIMARY == "#2563EB"       # blue-600
-    assert COLOR_PRIMARY_HOVER == "#1D4ED8" # blue-700
-    assert COLOR_SIDEBAR_BG == "#0F172A"    # slate-900
-    assert COLOR_PAGE_BG == "#F8FAFC"       # slate-50
+    """Uji konsistensi palet: Seluruh kode warna utama sesuai konfigurasi tema Crema Coffee."""
+    assert COLOR_PRIMARY == "#0B2240"       # Deep Navy
+    assert COLOR_PRIMARY_HOVER == "#1B3A60" # Lighter Navy
+    assert COLOR_SIDEBAR_BG == "#0B2240"    # Navy Gelap
+    assert COLOR_PAGE_BG == "#F5F7FB"       # Off-white / Soft Gray
     assert COLOR_CARD_BG == "#FFFFFF"       # white
     assert COLOR_BORDER == "#E2E8F0"        # slate-200
     assert COLOR_TEXT_PRIMARY == "#0F172A"  # slate-900

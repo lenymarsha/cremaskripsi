@@ -13,13 +13,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from basket_analysis import (
+from core.basket_analysis import (
     ADD_ON_MENU_ITEMS,
     MBA_PRODUCT_MERGE_MAP,
     merge_menu_variants,
     mine_association_rules,
 )
-from config import (
+from etl_pipeline.config import (
     APRIORI_MIN_CONFIDENCE,
     APRIORI_MIN_LIFT,
     APRIORI_MIN_PAIR_COUNT,

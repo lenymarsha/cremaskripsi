@@ -1,7 +1,7 @@
 import sys
-sys.path.insert(0, ".")
-import database, pandas as pd
-from basket_analysis import mine_association_rules
+import pandas as pd
+from core import database
+from core.basket_analysis import mine_association_rules
 
 eng = database.get_engine()
 with eng.connect() as conn:

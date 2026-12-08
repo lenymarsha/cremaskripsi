@@ -5,7 +5,7 @@
 import datetime as dt
 import pytest
 from sqlalchemy import text
-from database import (
+from core.database import (
     get_engine,
     get_date_bounds,
     get_filter_options,
@@ -280,8 +280,8 @@ def test_scenario_10_single_sided_date():
     # filters.py dirancang menjaga rentang sebelumnya bila tuple hanya berukuran 1
     # Ini mencegah ValueError atau dashboard berkedip saat memilih tanggal pertama di kalender
     import streamlit as st
-    from database import get_date_bounds
-    from filters import render_filter_bar, init_filter_state
+    from core.database import get_date_bounds
+    from core.filters import render_filter_bar, init_filter_state
 
     # Pastikan bounds tanggal valid
     min_date, max_date = get_date_bounds()

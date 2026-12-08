@@ -49,21 +49,17 @@ def test_filter_presets_and_date_change():
 
 
 def test_custom_date_filter_no_exception():
-    """Memverifikasi bahwa saat pengguna memilih tanggal kustom ('Kustom'), st.pills tidak error StreamlitAPIException."""
+    """Memverifikasi bahwa saat pengguna memilih rentang tanggal kustom di date_input ('Kustom'), st.pills tidak error StreamlitAPIException."""
     import datetime as dt
     abs_path = str(BASE_DIR / "pages/overview.py")
     at = AppTest.from_file(abs_path, default_timeout=30)
     at.run()
     assert len(at.exception) == 0
 
-    # Simulasikan pemilihan periode Rentang Kustom
+    # Simulasikan pemilihan rentang tanggal langsung di Rentang Waktu
     custom_start = dt.date(2026, 1, 1)
     custom_end = dt.date(2026, 3, 31)
-    sel_period = at.selectbox(key="w_sel_period_overview")
-    sel_period.select("Rentang Kustom...").run()
-    assert len(at.exception) == 0
-
-    date_input = at.date_input(key="w_custom_date_overview")
+    date_input = at.date_input(key="w_date_overview")
     date_input.set_value((custom_start, custom_end)).run()
     assert len(at.exception) == 0
     assert at.session_state["filter_preset"] == "Kustom"

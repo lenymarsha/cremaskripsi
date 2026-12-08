@@ -40,6 +40,14 @@ htmlcov/
 *.sqlite3
 etl.log
 
+# Scratch and temporary testing artifacts
+scratch/
+tests/screenshots/
+tests/screenshots_*/
+*.tmp
+laporan_terunduh*.xlsx
+downloaded_report*.xlsx
+
 # Streamlit
 .streamlit/secrets.toml
 
@@ -53,3 +61,11 @@ etl.log
 Thumbs.db
 Desktop.ini
 ~$*
+
+# Dokumen Skripsi, Jurnal, Panduan & Aset Laporan (tetap aman di lokal, tidak di-push ke GitHub)
+*.docx
+*.pdf
+*.pptx
+assets/skripsi_bab4/
+assets/gambar_4_*.png
+assets/gambar_gabungan_parameter_mba.png

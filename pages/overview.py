@@ -1,63 +1,112 @@
 # pages/overview.py
-# Halaman Ringkasan Penjualan Crema Coffee Gandaria.
-# Clean Business Intelligence: KPI hero asimetris (tanpa sparkline sesuai request),
-# bar pendapatan bulanan SVG responsif + MA 3 bulan, donut hari kerja vs akhir pekan,
-# tren rata-rata belanja, dan heatmap jam sibuk dengan animasi keyframes.
+# Halaman Ringkasan Penjualan Crema Coffee Gandaria
 
-import datetime as dt
 import numpy as np
 import pandas as pd
 import streamlit as st
 
-from config import (
-    COLOR_PRIMARY,
-    MONTH_SHORT_NAMES_ID,
-    DAY_NAMES_ID
-)
-from core.tema import t
-from core.format import (
-    rp, rp_jt, format_integer, format_decimal, format_date_id, label_bulan, HARI
-)
-from core.chart import (
-    svg_bars, svg_line, svg_donut, svg_heat
-)
+try:
+    from etl_pipeline.config import MONTH_SHORT_NAMES_ID, DAY_NAMES_ID
+except ImportError:
+    from config import MONTH_SHORT_NAMES_ID, DAY_NAMES_ID
+
+from core.format import rp_jt, format_integer, format_decimal
+from core.chart import svg_bars, svg_line, svg_donut, svg_heat
 from core.aset import MOTIF_UAP
-from database import (
-    get_date_bounds,
-    get_overview_kpis,
-    get_kpi_comparison,
-    get_excluded_manual_revenue,
-    get_monthly_revenue_trend,
-    get_daily_revenue_trend,
-    get_weekday_weekend_distribution,
-    get_hourly_heatmap_distribution
-)
-from filters import render_filter_bar, reset_filters_to_default
-from ui import (
-    inject_custom_css,
-    render_executive_header,
-    render_kpi_hero
-)
 
+try:
+    from core.database import (
+        get_overview_kpis,
+        get_kpi_comparison,
+        get_excluded_manual_revenue,
+        get_monthly_revenue_trend,
+        get_daily_revenue_trend,
+        get_weekday_weekend_distribution,
+        get_hourly_heatmap_distribution
+    )
+except ImportError:
+    from database import (
+        get_overview_kpis,
+        get_kpi_comparison,
+        get_excluded_manual_revenue,
+        get_monthly_revenue_trend,
+        get_daily_revenue_trend,
+        get_weekday_weekend_distribution,
+        get_hourly_heatmap_distribution
+    )
+
+try:
+    from core.filters import render_filter_bar, reset_filters_to_default
+    from core.ui import inject_custom_css, render_executive_header, render_kpi_hero
+except ImportError:
+    from filters import render_filter_bar, reset_filters_to_default
+    from ui import inject_custom_css, render_executive_header, render_kpi_hero
+
+
+# Pasang gaya visual CSS terpadu
 inject_custom_css()
-tok = t()
 
-# 1. Filter Dock 1 Kartu Terpadu (Sticky Top Bar)
-min_data_date, max_data_date = get_date_bounds()
-filters = render_filter_bar("Ringkasan")
 
-start_date = filters["start_date"]
-end_date = filters["end_date"]
-total_days = filters["total_days"]
+def format_tanggal_singkat(nilai_tanggal):
+    """Mengubah objek tanggal menjadi teks singkatan tanggal dan bulan (contoh: 24 Agu)."""
+    if hasattr(nilai_tanggal, "strftime"):
+        return nilai_tanggal.strftime("%d %b")
+    return str(nilai_tanggal)
 
-# 2. Header Eksekutif
+
+def cari_puncak_penjualan_bulanan(tabel_bulanan):
+    """Menemukan bulan dengan pendapatan tertinggi untuk teks ringkasan kartu."""
+    if tabel_bulanan.empty:
+        return "Jan ’26", 30500000.0, "Rp 30,5 jt · Jan ’26"
+
+    posisi_tertinggi = tabel_bulanan["revenue"].idxmax()
+    baris_puncak = tabel_bulanan.iloc[posisi_tertinggi]
+
+    nomor_bulan = int(baris_puncak["month"])
+    nama_bulan = MONTH_SHORT_NAMES_ID.get(nomor_bulan, str(nomor_bulan))
+    digit_tahun = str(int(baris_puncak["year"]))[2:]
+    label_puncak = f"{nama_bulan} ’{digit_tahun}"
+
+    pendapatan_puncak = float(baris_puncak["revenue"])
+    teks_puncak = f"{rp_jt(pendapatan_puncak)} · {label_puncak}"
+    return label_puncak, pendapatan_puncak, teks_puncak
+
+
+def susun_matriks_jam_operasional(tabel_jam):
+    """Menyusun matriks hari dan jam 07.00 sampai 22.00 untuk visualisasi peta panas."""
+    tabel_bersih = tabel_jam[tabel_jam["hour"].between(7, 22)].copy()
+    matriks_pivot = tabel_bersih.pivot(
+        index="day_of_week",
+        columns="hour",
+        values="orders"
+    ).fillna(0)
+
+    # Memastikan ketujuh hari (Senin sampai Minggu) selalu ada di dalam tabel
+    for nomor_hari in range(7):
+        if nomor_hari not in matriks_pivot.index:
+            matriks_pivot.loc[nomor_hari] = 0
+
+    matriks_urut = matriks_pivot.sort_index()
+    daftar_nama_hari = [DAY_NAMES_ID[hari] for hari in matriks_urut.index]
+    matriks_urut.index = daftar_nama_hari
+    return matriks_urut
+
+
+# 1. Tarik filter aktif dari bar atas (tanggal, kategori, pembayaran) supaya semua KPI dan grafik di bawah sinkron
+filter_aktif = render_filter_bar("Ringkasan")
+tanggal_awal = filter_aktif["start_date"]
+tanggal_akhir = filter_aktif["end_date"]
+jumlah_hari = filter_aktif["total_days"]
+
+# 2. Render judul halaman beserta ringkasan jumlah hari aktif dari filter
+subjudul_halaman = f"Performa pendapatan, volume pesanan, dan pola konsumen ({jumlah_hari} hari aktif)."
 render_executive_header(
     title="Ringkasan Penjualan",
-    subtitle=f"Performa pendapatan, volume pesanan, dan pola konsumen ({total_days} hari aktif)."
+    subtitle=subjudul_halaman
 )
 
-# State Data Kosong
-if filters["is_empty_state"]:
+# 3. Tampilkan empty state + tombol reset jika kombinasi filter tidak menghasilkan data sama sekali
+if filter_aktif["is_empty_state"]:
     st.markdown(
         f"""<div style='text-align:center; padding:40px 20px; background:var(--card); border:1px solid var(--border); border-radius:14px; margin:20px 0;'>
             <div style='color:var(--amber); margin-bottom:12px;'>{MOTIF_UAP}</div>
@@ -71,217 +120,251 @@ if filters["is_empty_state"]:
         st.rerun()
     st.stop()
 
-# 3. Baris KPI Asimetris (Hero ~45% + 2x2 Kompak)
-kpi_data = get_overview_kpis(
-    start_date=start_date,
-    end_date=end_date,
-    categories=filters["categories"],
-    payment_methods=filters["payment_methods"],
-    include_manual=filters["include_manual"],
-    categories_is_all=filters["categories_is_all"]
+# 4. Hitung 5 KPI utama & delta perbandingan periode untuk mengisi 5 kartu hero beserta bar targetnya
+data_kpi = get_overview_kpis(
+    start_date=tanggal_awal,
+    end_date=tanggal_akhir,
+    categories=filter_aktif["categories"],
+    payment_methods=filter_aktif["payment_methods"],
+    include_manual=filter_aktif["include_manual"],
+    categories_is_all=filter_aktif["categories_is_all"]
 )
 
-# Hitung perbandingan terhadap periode sebelumnya (bulan lalu / 30 hari lalu)
-deltas = get_kpi_comparison(
-    start_date=start_date,
-    end_date=end_date,
-    categories=filters["categories"],
-    payment_methods=filters["payment_methods"],
-    include_manual=filters["include_manual"],
-    categories_is_all=filters["categories_is_all"],
-    curr_kpi=kpi_data
+selisih_periode_lalu = get_kpi_comparison(
+    start_date=tanggal_awal,
+    end_date=tanggal_akhir,
+    categories=filter_aktif["categories"],
+    payment_methods=filter_aktif["payment_methods"],
+    include_manual=filter_aktif["include_manual"],
+    categories_is_all=filter_aktif["categories_is_all"],
+    curr_kpi=data_kpi
 )
 
-is_short_range = (total_days < 90)
+# Menentukan apakah rentang waktu tergolong pendek (kurang dari 90 hari)
+rentang_pendek = (jumlah_hari < 90)
 
-monthly_df = get_monthly_revenue_trend(
-    start_date=start_date,
-    end_date=end_date,
-    categories=filters["categories"],
-    payment_methods=filters["payment_methods"],
-    include_manual=filters["include_manual"],
-    categories_is_all=filters["categories_is_all"]
+tabel_bulanan = get_monthly_revenue_trend(
+    start_date=tanggal_awal,
+    end_date=tanggal_akhir,
+    categories=filter_aktif["categories"],
+    payment_methods=filter_aktif["payment_methods"],
+    include_manual=filter_aktif["include_manual"],
+    categories_is_all=filter_aktif["categories_is_all"]
 )
 
-peak_str = "Rp 30,5 jt · Jan ’26"
-peak_rev = 30500000.0
-peak_label = "Jan ’26"
-if not monthly_df.empty:
-    max_m_idx = monthly_df["revenue"].idxmax()
-    peak_m = monthly_df.iloc[max_m_idx]
-    peak_label = f"{MONTH_SHORT_NAMES_ID[int(peak_m['month'])]} ’{str(int(peak_m['year']))[2:]}"
-    peak_rev = float(peak_m["revenue"])
-    peak_str = f"{rp_jt(peak_rev)} · {peak_label}"
+label_puncak, omzet_puncak, teks_puncak = cari_puncak_penjualan_bulanan(tabel_bulanan)
+
+# Menghitung nilai rata-rata harian secara aman
+rata_rata_harian = 0.0
+rata_rata_nota = 0.0
+if jumlah_hari > 0:
+    rata_rata_harian = float(data_kpi["revenue"]) / jumlah_hari
+    rata_rata_nota = int(data_kpi["orders"]) / jumlah_hari
 
 render_kpi_hero(
-    total_rev=float(kpi_data["revenue"]),
-    orders=int(kpi_data["orders"]),
-    aov=float(kpi_data["aov"]),
-    basket_size=float(kpi_data["basket_size"]),
-    items_sold=int(kpi_data["items_sold"]),
-    daily_avg=(float(kpi_data["revenue"]) / total_days) if total_days > 0 else 0.0,
-    peak_label=peak_str,
-    nota_per_hari=(int(kpi_data["orders"]) / total_days) if total_days > 0 else 0.0,
+    total_rev=float(data_kpi["revenue"]),
+    orders=int(data_kpi["orders"]),
+    aov=float(data_kpi["aov"]),
+    basket_size=float(data_kpi["basket_size"]),
+    items_sold=int(data_kpi["items_sold"]),
+    daily_avg=rata_rata_harian,
+    peak_label=teks_puncak,
+    nota_per_hari=rata_rata_nota,
     menu_count=64,
-    deltas=deltas
+    deltas=selisih_periode_lalu,
+    total_days=jumlah_hari
 )
 
-# Catatan Kaki Nominal Input Manual Kasir
-is_manual_excluded = not (filters["include_manual"] and filters["categories_is_all"])
-if is_manual_excluded:
-    excluded_rev = get_excluded_manual_revenue(start_date, end_date, filters["payment_methods"])
-    if excluded_rev > 0:
+# Catatan kaki jika ada transaksi input manual kasir yang tidak diikutsertakan
+manual_tidak_masuk = not (filter_aktif["include_manual"] and filter_aktif["categories_is_all"])
+if manual_tidak_masuk:
+    omzet_manual = get_excluded_manual_revenue(
+        tanggal_awal,
+        tanggal_akhir,
+        filter_aktif["payment_methods"]
+    )
+    if omzet_manual > 0:
         st.markdown(
             f"<div style='font-size:12px; color:var(--mu); margin-top:8px;'>"
-            f"Belum termasuk {rp_jt(excluded_rev)} input manual."
+            f"Belum termasuk {rp_jt(omzet_manual)} input manual."
             f"</div>",
             unsafe_allow_html=True
         )
 
-# 4. Baris 1: Tren Pendapatan Bulanan (span 8) & Pola Hari Belanja (span 4)
-col_rev, col_donut = st.columns([8, 4], gap="medium")
+# 5. Baris Grafik 1: Tren Omzet (otomatis harian jika <90 hari agar detail, bulanan jika >=90 hari) & Donat Hari Kerja vs Akhir Pekan
+kolom_grafik_omzet, kolom_grafik_donut = st.columns([8, 4], gap="medium")
 
-with col_rev:
-    if is_short_range:
-        daily_df = get_daily_revenue_trend(
-            start_date=start_date,
-            end_date=end_date,
-            categories=filters["categories"],
-            payment_methods=filters["payment_methods"],
-            include_manual=filters["include_manual"],
-            categories_is_all=filters["categories_is_all"]
+with kolom_grafik_omzet:
+    if rentang_pendek:
+        tabel_harian = get_daily_revenue_trend(
+            start_date=tanggal_awal,
+            end_date=tanggal_akhir,
+            categories=filter_aktif["categories"],
+            payment_methods=filter_aktif["payment_methods"],
+            include_manual=filter_aktif["include_manual"],
+            categories_is_all=filter_aktif["categories_is_all"]
         )
-        if daily_df.empty:
-            svg_content = "<p style='color:var(--mu);'>Tidak ada data transaksi.</p>"
-            sub_desc = "Tidak ada data pada periode ini."
+        if tabel_harian.empty:
+            konten_svg_bar = "<p style='color:var(--mu);'>Tidak ada data transaksi.</p>"
+            deskripsi_omzet = "Tidak ada data pada periode ini."
         else:
-            daily_df["date_str"] = daily_df["date"].apply(lambda d: d.strftime("%d %b"))
-            max_daily_idx = daily_df["revenue"].idxmax()
-            max_daily_date = daily_df.loc[max_daily_idx, "date_str"]
-            max_daily_rev = daily_df.loc[max_daily_idx, "revenue"]
-            sub_desc = f"Puncak penjualan harian pada {max_daily_date} sebesar {rp_jt(max_daily_rev)}."
-            df_for_chart = pd.DataFrame({
-                "revenue": daily_df["revenue"].tolist(),
-                "date": daily_df["date"].tolist()
+            daftar_teks_tanggal = []
+            for tgl in tabel_harian["date"]:
+                daftar_teks_tanggal.append(format_tanggal_singkat(tgl))
+            tabel_harian["date_str"] = daftar_teks_tanggal
+
+            posisi_harian_tertinggi = tabel_harian["revenue"].idxmax()
+            tanggal_rekor = tabel_harian.loc[posisi_harian_tertinggi, "date_str"]
+            omzet_rekor = tabel_harian.loc[posisi_harian_tertinggi, "revenue"]
+            deskripsi_omzet = f"Puncak penjualan harian pada {tanggal_rekor} sebesar {rp_jt(omzet_rekor)}."
+
+            data_chart_harian = pd.DataFrame({
+                "revenue": tabel_harian["revenue"].tolist(),
+                "date": tabel_harian["date"].tolist()
             })
-            svg_content = svg_bars(df_for_chart)
+            konten_svg_bar = svg_bars(data_chart_harian)
     else:
-        sub_desc = f"Puncak penjualan di {peak_label} sebesar {rp_jt(peak_rev)}."
-        svg_content = svg_bars(monthly_df)
+        deskripsi_omzet = f"Puncak penjualan di {label_puncak} sebesar {rp_jt(omzet_puncak)}."
+        konten_svg_bar = svg_bars(tabel_bulanan)
 
     st.markdown(
         f"""<div class='cd'>
             <h3>Tren Pendapatan Bulanan</h3>
-            <p class='ds'>{sub_desc}</p>
-            <div id='c1'>{svg_content}</div>
+            <p class='ds'>{deskripsi_omzet}</p>
+            <div id='c1'>{konten_svg_bar}</div>
             <p class='nt'>* Bar berwarna pucat pada Agu ’25 dan Agu ’26 menandakan periode data bulan belum penuh.</p>
         </div>""",
         unsafe_allow_html=True
     )
 
-with col_donut:
-    split_df = get_weekday_weekend_distribution(
-        start_date=start_date,
-        end_date=end_date,
-        categories=filters["categories"],
-        payment_methods=filters["payment_methods"],
-        include_manual=filters["include_manual"],
-        categories_is_all=filters["categories_is_all"]
+with kolom_grafik_donut:
+    tabel_pola_hari = get_weekday_weekend_distribution(
+        start_date=tanggal_awal,
+        end_date=tanggal_akhir,
+        categories=filter_aktif["categories"],
+        payment_methods=filter_aktif["payment_methods"],
+        include_manual=filter_aktif["include_manual"],
+        categories_is_all=filter_aktif["categories_is_all"]
     )
-    if split_df.empty:
-        donut_svg = "<p style='color:var(--mu);'>Tidak ada data.</p>"
-        donut_desc = "Tidak ada data hari belanja."
-        wday_rev, wend_rev = 0.0, 0.0
+    if tabel_pola_hari.empty:
+        svg_donut_konten = "<p style='color:var(--mu);'>Tidak ada data.</p>"
+        deskripsi_donut = "Tidak ada data hari belanja."
+        omzet_hari_kerja = 0.0
+        omzet_akhir_pekan = 0.0
     else:
-        tot_rev = split_df["revenue"].sum()
-        wday_rev = split_df[~split_df["is_weekend"]]["revenue"].sum()
-        wend_rev = split_df[split_df["is_weekend"]]["revenue"].sum()
-        wend_pct = (wend_rev / tot_rev * 100.0) if tot_rev > 0 else 0.0
-        donut_desc = f"Akhir pekan menyumbang {format_decimal(wend_pct, 1)}% total omzet penjualan."
-        donut_svg = svg_donut(float(wday_rev), float(wend_rev))
+        total_omzet_hari = tabel_pola_hari["revenue"].sum()
+        baris_hari_kerja = tabel_pola_hari[~tabel_pola_hari["is_weekend"]]
+        baris_akhir_pekan = tabel_pola_hari[tabel_pola_hari["is_weekend"]]
+
+        omzet_hari_kerja = baris_hari_kerja["revenue"].sum()
+        omzet_akhir_pekan = baris_akhir_pekan["revenue"].sum()
+
+        persentase_akhir_pekan = 0.0
+        if total_omzet_hari > 0:
+            persentase_akhir_pekan = (omzet_akhir_pekan / total_omzet_hari) * 100.0
+
+        persen_teks = format_decimal(persentase_akhir_pekan, 1)
+        deskripsi_donut = f"Akhir pekan menyumbang {persen_teks}% total omzet penjualan."
+        svg_donut_konten = svg_donut(float(omzet_hari_kerja), float(omzet_akhir_pekan))
 
     st.markdown(
         f"""<div class='cd'>
             <h3>Pola Hari Belanja</h3>
-            <p class='ds'>{donut_desc}</p>
-            <div id='c3'>{donut_svg}</div>
+            <p class='ds'>{deskripsi_donut}</p>
+            <div id='c3'>{svg_donut_konten}</div>
             <div style='display:flex; justify-content:space-between; font-size:13px; margin-top:8px;'>
-                <span>Hari Kerja: <b>{rp_jt(wday_rev)}</b></span>
-                <span>Akhir Pekan: <b style='color:var(--amber);'>{rp_jt(wend_rev)}</b></span>
+                <span>Hari Kerja: <b>{rp_jt(omzet_hari_kerja)}</b></span>
+                <span>Akhir Pekan: <b style='color:var(--amber);'>{rp_jt(omzet_akhir_pekan)}</b></span>
             </div>
         </div>""",
         unsafe_allow_html=True
     )
 
-# 5. Baris 2: Tren Rata-rata Belanja (span 5) & Jam Operasional Tersibuk (span 7)
-col_aov, col_heat = st.columns([5, 7], gap="medium")
+# 6. Baris Grafik 2: Tren Rata-rata Belanja per Nota (AOV) & Heatmap Jam Sibuk (Senin-Minggu x 07.00-22.00)
+kolom_grafik_aov, kolom_grafik_jam = st.columns([5, 7], gap="medium")
 
-with col_aov:
-    df_aov_src = monthly_df.copy() if not is_short_range and not monthly_df.empty else get_daily_revenue_trend(
-        start_date=start_date,
-        end_date=end_date,
-        categories=filters["categories"],
-        payment_methods=filters["payment_methods"],
-        include_manual=filters["include_manual"],
-        categories_is_all=filters["categories_is_all"]
-    )
-    if df_aov_src.empty:
-        line_svg = "<p style='color:var(--mu);'>Tidak ada data.</p>"
-        aov_desc = "Tidak ada data transaksi."
+with kolom_grafik_aov:
+    # Memilih sumber data garis: bulanan jika rentang panjang, harian jika rentang pendek
+    if (not rentang_pendek) and (not tabel_bulanan.empty):
+        tabel_aov = tabel_bulanan.copy()
     else:
-        df_aov_src["aov"] = np.where(df_aov_src["orders"] > 0, df_aov_src["revenue"] / df_aov_src["orders"], 0.0)
-        avg_aov_val = df_aov_src["aov"].mean()
-        aov_desc = f"Rata-rata belanja stabil di kisaran {rp_jt(avg_aov_val)} per transaksi."
-        if "month" in df_aov_src.columns:
-            df_aov_src["x_label"] = [f"{MONTH_SHORT_NAMES_ID[int(r['month'])]} ’{str(int(r['year']))[2:]}" for _, r in df_aov_src.iterrows()]
+        tabel_aov = get_daily_revenue_trend(
+            start_date=tanggal_awal,
+            end_date=tanggal_akhir,
+            categories=filter_aktif["categories"],
+            payment_methods=filter_aktif["payment_methods"],
+            include_manual=filter_aktif["include_manual"],
+            categories_is_all=filter_aktif["categories_is_all"]
+        )
+
+    if tabel_aov.empty:
+        svg_garis_aov = "<p style='color:var(--mu);'>Tidak ada data.</p>"
+        deskripsi_aov = "Tidak ada data transaksi."
+    else:
+        # Menghitung AOV (Omzet dibagi Pesanan)
+        tabel_aov["aov"] = np.where(
+            tabel_aov["orders"] > 0,
+            tabel_aov["revenue"] / tabel_aov["orders"],
+            0.0
+        )
+        rata_rata_aov = tabel_aov["aov"].mean()
+        deskripsi_aov = f"Rata-rata belanja stabil di kisaran {rp_jt(rata_rata_aov)} per transaksi."
+
+        daftar_label_sumbu_x = []
+        if "month" in tabel_aov.columns:
+            for baris in tabel_aov.itertuples():
+                nm_bln = MONTH_SHORT_NAMES_ID[int(baris.month)]
+                thn = str(int(baris.year))[2:]
+                daftar_label_sumbu_x.append(f"{nm_bln} ’{thn}")
         else:
-            df_aov_src["x_label"] = df_aov_src["date"].apply(lambda d: d.strftime("%d %b"))
-        line_svg = svg_line(df_aov_src)
+            for tgl in tabel_aov["date"]:
+                daftar_label_sumbu_x.append(format_tanggal_singkat(tgl))
+
+        tabel_aov["x_label"] = daftar_label_sumbu_x
+        svg_garis_aov = svg_line(tabel_aov)
 
     st.markdown(
         f"""<div class='cd'>
             <h3>Tren Rata-rata Belanja</h3>
-            <p class='ds'>{aov_desc}</p>
-            <div id='c2'>{line_svg}</div>
+            <p class='ds'>{deskripsi_aov}</p>
+            <div id='c2'>{svg_garis_aov}</div>
         </div>""",
         unsafe_allow_html=True
     )
 
-with col_heat:
-    heat_df = get_hourly_heatmap_distribution(
-        start_date=start_date,
-        end_date=end_date,
-        categories=filters["categories"],
-        payment_methods=filters["payment_methods"],
-        include_manual=filters["include_manual"],
-        categories_is_all=filters["categories_is_all"]
+with kolom_grafik_jam:
+    tabel_jam_transaksi = get_hourly_heatmap_distribution(
+        start_date=tanggal_awal,
+        end_date=tanggal_akhir,
+        categories=filter_aktif["categories"],
+        payment_methods=filter_aktif["payment_methods"],
+        include_manual=filter_aktif["include_manual"],
+        categories_is_all=filter_aktif["categories_is_all"]
     )
 
-    if heat_df.empty:
-        heat_svg = "<p style='color:var(--mu);'>Tidak ada data jam transaksi.</p>"
-        heat_desc = "Tidak ada data jam transaksi."
+    if tabel_jam_transaksi.empty:
+        svg_peta_panas = "<p style='color:var(--mu);'>Tidak ada data jam transaksi.</p>"
+        deskripsi_jam = "Tidak ada data jam transaksi."
     else:
-        heat_clean = heat_df[heat_df["hour"].between(7, 22)].copy()
-        top3_slots = heat_clean.sort_values(by="orders", ascending=False).head(3)
-        top1 = top3_slots.iloc[0]
-        top1_day = DAY_NAMES_ID[int(top1["day_of_week"])]
-        top1_hr = f"{int(top1['hour']):02d}.00"
-        top1_cnt = int(top1["orders"])
-        heat_desc = f"Paling ramai {top1_day} jam {top1_hr} dengan {format_integer(top1_cnt)} transaksi."
+        jam_operasional = tabel_jam_transaksi[tabel_jam_transaksi["hour"].between(7, 22)].copy()
+        tiga_slot_teramai = jam_operasional.sort_values(by="orders", ascending=False).head(3)
 
-        pivot_heat = heat_clean.pivot(index="day_of_week", columns="hour", values="orders").fillna(0)
-        for d in range(7):
-            if d not in pivot_heat.index:
-                pivot_heat.loc[d] = 0
-        pivot_heat = pivot_heat.sort_index()
-        pivot_heat.index = [DAY_NAMES_ID[d] for d in pivot_heat.index]
-        heat_svg = svg_heat(pivot_heat)
+        slot_juara = tiga_slot_teramai.iloc[0]
+        hari_juara = DAY_NAMES_ID[int(slot_juara["day_of_week"])]
+        jam_juara = f"{int(slot_juara['hour']):02d}.00"
+        jumlah_transaksi_juara = int(slot_juara["orders"])
+        transaksi_teks = format_integer(jumlah_transaksi_juara)
+
+        deskripsi_jam = f"Paling ramai {hari_juara} jam {jam_juara} dengan {transaksi_teks} transaksi."
+
+        matriks_pivot_jam = susun_matriks_jam_operasional(tabel_jam_transaksi)
+        svg_peta_panas = svg_heat(matriks_pivot_jam)
 
     st.markdown(
         f"""<div class='cd'>
             <h3>Jam Operasional Tersibuk</h3>
-            <p class='ds'>{heat_desc}</p>
-            <div id='c4'>{heat_svg}</div>
+            <p class='ds'>{deskripsi_jam}</p>
+            <div id='c4'>{svg_peta_panas}</div>
             <p class='nt'>* Angka berlatar amber menandai 3 slot jam dan hari dengan volume transaksi tertinggi kedai.</p>
         </div>""",
         unsafe_allow_html=True

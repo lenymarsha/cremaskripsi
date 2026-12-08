@@ -1,0 +1,5 @@
+# requirements-dev.txt
+# Dependensi tambahan untuk pengujian lokal (tidak diperlukan saat deploy ke Streamlit Cloud).
+-r requirements.txt
+pytest>=8.0.0
+playwright>=1.40.0
